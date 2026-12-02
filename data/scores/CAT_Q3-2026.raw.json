@@ -1,0 +1,31 @@
+{
+  "overall_sentiment_score": 6.6,
+  "tone_breakdown": {
+    "positive": 48,
+    "neutral": 34,
+    "cautious": 18
+  },
+  "hedge_word_count": 4,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 4.0,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "So we're not seeing anything different in the business that we would say would impact the fourth quarter, but it is hand to mouth, right? The teams are working really hard. We had a test cell go down for a little bit in the third quarter that we were able to overcome, but there's no slack in the system.",
+      "speaker": "Joseph Creed",
+      "timestamp": null
+    },
+    {
+      "quote": "At the same time, we are aware of potential headwinds presented by higher cost inflation, which we continue to monitor closely. For the fourth quarter, we anticipate moderate sales growth versus the prior year. As a reminder, we are lapping a strong quarter last year, which creates a tougher comparison this year.",
+      "speaker": "Kyle Epley",
+      "timestamp": null
+    },
+    {
+      "quote": "The sales are growing at a really good clip, which is a good thing, and we've been able to, as best we can keep up with customer demand, and it's a progressive target. So as our margins are going up, the target continues to increase. So we're kind of skipping along the bottom.",
+      "speaker": "Joseph Creed",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus the Q2-2026 beat-and-raise, management shifted to an in-line-and-reaffirm posture, emphasizing execution constraints (capacity 'hand to mouth' with 'no slack in the system', Resource Industries ramp inefficiencies and commissioning delays), higher freight and cost inflation, only moderate fourth-quarter growth, and deferral of any 2027 commentary to January."
+}

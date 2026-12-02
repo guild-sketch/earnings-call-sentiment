@@ -1,0 +1,53 @@
+{
+  "ticker": "MSFT",
+  "label": "FQ4-2026",
+  "call_date": "2026-07-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 7.4,
+    "tone_breakdown": {
+      "positive": 56,
+      "neutral": 30,
+      "cautious": 14
+    },
+    "hedge_word_count": 0,
+    "guidance_direction": "reaffirmed",
+    "capex_tone": "accelerating",
+    "q_and_a_defensiveness_score": 3.0,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "Bookings growth in ERP remains healthy, while CRM continued to moderate with longer sales cycles.",
+        "speaker": "Amy Hood",
+        "timestamp": null
+      },
+      {
+        "quote": "When it comes to Xbox, we are making the necessary decisions required across our content portfolio, platform, and operations to reset the business for long-term growth.",
+        "speaker": "Satya Nadella",
+        "timestamp": null
+      },
+      {
+        "quote": "Even as we invest to meet growing demand, full fiscal year operating margins should be down less than 1 point.",
+        "speaker": "Amy Hood",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Where the prior quarter centered on the seats-plus-consumption transition and supply constraints, this call pivoted to model independence (first-party MAI models and a harness that makes 'every model substitutable') and an accounting change extending data center useful lives to 25 years that cuts the calendar-2026 CapEx figure to ~$175B via lease reclassification."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 0,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

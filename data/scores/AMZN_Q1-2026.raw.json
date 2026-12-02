@@ -1,0 +1,31 @@
+{
+  "overall_sentiment_score": 7.3,
+  "tone_breakdown": {
+    "positive": 60,
+    "neutral": 28,
+    "cautious": 12
+  },
+  "hedge_word_count": 0,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 3.0,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "where the CapEx growth meaningfully outpaces the revenue growth, the early years’ free cash flow is challenged until these initial tranches of capacity are being monetized",
+      "speaker": "Andrew R. Jassy",
+      "timestamp": null
+    },
+    {
+      "quote": "I think everybody knows that the cost of components, particularly memory, has skyrocketed. We are in a stage where there is just not enough capacity for the amount of demand.",
+      "speaker": "Andrew R. Jassy",
+      "timestamp": null
+    },
+    {
+      "quote": "Third, our guidance anticipates higher transportation costs related to fuel inflation, which is partially offset by the recently implemented fuel- and logistics-related FBA surcharge.",
+      "speaker": "Brian T. Olsavsky",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (Q4-2025), the framing shifted from defending the roughly $200 billion capex plan's ROIC to showcasing the custom chips business (over $20 billion run rate, $50 billion if standalone, over $225 billion in Trainium commitments) while openly conceding early-years free cash flow is challenged and memory costs have skyrocketed."
+}

@@ -1,0 +1,9 @@
+requests
+beautifulsoup4
+yfinance
+pandas
+numpy
+scipy
+statsmodels
+matplotlib
+anthropic

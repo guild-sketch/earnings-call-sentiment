@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 6.0,
+  "tone_breakdown": {
+    "positive": 55,
+    "neutral": 25,
+    "cautious": 20
+  },
+  "hedge_word_count": 9,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 3.0,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "being a degree of prudence, some of the weaknesses would need to resolve themselves and bounce back",
+      "context": "But we are just being a little more realistic as we always are on where we need to improve to get that volume in '26 and being a degree of prudence, some of the weaknesses would need to resolve themselves and bounce back, India, China, some of the Aseana countries in Europe, and then we've got the kind of the Mexican tax headwind starting now.",
+      "speaker": "James Quincey",
+      "timestamp": null
+    },
+    {
+      "quote": "driven primarily by softer consumer spending, weaker industry performance",
+      "context": "Volume growth in Japan was offset by declines elsewhere, driven primarily by softer consumer spending, weaker industry performance and cycling a strong growth in the prior year.",
+      "speaker": "Henrique Braun",
+      "timestamp": null
+    },
+    {
+      "quote": "I think we're being prudent going into '26 given the dynamics at the top line level",
+      "context": "So we're being -- I think we're being prudent going into '26 given the dynamics at the top line level and given the work that's underway in a number of key markets to get momentum",
+      "speaker": "John Murphy",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "No prior transcript supplied; within the call, management reframed Q4's weak 1% price/mix as a one-off (three unusual mix drags in one quarter) while pivoting the 2026 narrative from price-led growth toward a more balanced ~50-50 volume/price algorithm that depends on India, China and Mexico recovering under a new CEO."
+}

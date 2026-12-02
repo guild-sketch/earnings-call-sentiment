@@ -1,0 +1,31 @@
+{
+  "overall_sentiment_score": 6.4,
+  "tone_breakdown": {
+    "positive": 50,
+    "neutral": 33,
+    "cautious": 17
+  },
+  "hedge_word_count": 3,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 3.0,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "the number of gallons that customers fill up with when they come to our fuel stations fell below 10 for the first time since 2022. That's an indication of stress.",
+      "speaker": "John Rainey",
+      "timestamp": null
+    },
+    {
+      "quote": "That said, these are real impacts to cost of goods sold for us and our suppliers. And if the current elevated cost environment persists, we'd expect somewhat higher retail price inflation in Q2 and the second half of the year.",
+      "speaker": "John Rainey",
+      "timestamp": null
+    },
+    {
+      "quote": "But we're not immune. We're not bulletproof to some of these things that are happening in the economy. I mean, fuel prices certainly weren't where they are right now when we gave our guidance",
+      "speaker": "John Rainey",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (FQ4-2026), the framing shifted from generic 'somewhat unstable' macro conservatism to a specific external fuel-cost shock (about $175 million absorbed) and explicit consumer stress, with management responding by leaning into price investment (about 7,200 rollbacks) while still reiterating full-year guidance."
+}

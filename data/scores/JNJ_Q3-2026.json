@@ -1,0 +1,56 @@
+{
+  "ticker": "JNJ",
+  "label": "Q3-2026",
+  "call_date": "2026-10-13",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 6.4,
+    "tone_breakdown": {
+      "positive": 56,
+      "neutral": 29,
+      "cautious": 15
+    },
+    "hedge_word_count": 6,
+    "guidance_direction": "raised",
+    "capex_tone": "maintained",
+    "q_and_a_defensiveness_score": 2.8,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "While we fell short of our expectations for the segment, our conviction in our future direction has not changed",
+        "context": "Now let's turn to medtech where we deliver Q3 operational sales growth of 2.5%. While we fell short of our expectations for the segment, our conviction in our future direction has not changed.",
+        "speaker": "Joaquin Duato",
+        "timestamp": null
+      },
+      {
+        "quote": "our performance is below the standard. We have set internally and below the expectations we previously communicated to investors",
+        "context": "And to be clear, our performance is below the standard. We have set internally and below the expectations we previously communicated to investors. Simply put, we can do better, and we absolutely will.",
+        "speaker": "Timothy Schmid",
+        "timestamp": null
+      },
+      {
+        "quote": "We have seen increased disruption to ordering patterns, tender timing in spending decisions across a wider group of countries, unfortunately",
+        "context": "And really, the effect is no longer limited to a few markets as we initially thought. We have seen increased disruption to ordering patterns, tender timing in spending decisions across a wider group of countries, unfortunately.",
+        "speaker": "Timothy Schmid",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Versus the supplied prior transcript (Q4-2025, three quarters back; the Q1 and Q2 2026 transcripts were unavailable), MedTech moved from being framed as a broad-based accelerating growth engine ('our strategy is working') to an explicit admission that it fell short of expectations and needs corrective action in Abiomed and ex-U.S. surgery and EP, leaving Innovative Medicine to carry the growth story, while talc shifted from 'litigating every single one' to a proposed $5.5B resolution."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 6,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 5,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 1,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "ticker": "AMZN",
+  "label": "Q4-2025",
+  "call_date": "2026-02-05",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+    "overall_sentiment_score": 6.8,
+    "tone_breakdown": {
+      "positive": 55,
+      "neutral": 30,
+      "cautious": 15
+    },
+    "hedge_word_count": 0,
+    "guidance_direction": "reaffirmed",
+    "capex_tone": "accelerating",
+    "q_and_a_defensiveness_score": 4.0,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "It certainly has a headwind from the investments in AI and the depreciation on that CapEx. But we also work very hard to offset that with efficiencies.",
+        "speaker": "Brian T. Olsavsky",
+        "timestamp": null
+      },
+      {
+        "quote": "This operating income includes three special charges, which reduced operating income by $2.4 billion. The first charge of $1.1 billion is for the resolution of tax disputes",
+        "speaker": "Brian T. Olsavsky",
+        "timestamp": null
+      },
+      {
+        "quote": "I think every provider would tell you, including us, that we could actually grow faster if we had all the supply that we could take.",
+        "speaker": "Andrew Jassy",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on in-call comparisons, the most material framing change is a commitment to roughly $200 billion of 2026 capex justified by AWS re-accelerating to 24% (fastest in thirteen quarters) and capacity being monetized as fast as it is installed."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 0,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

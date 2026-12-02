@@ -1,0 +1,56 @@
+{
+  "ticker": "XOM",
+  "label": "Q4-2025",
+  "call_date": "2026-01-30",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+    "overall_sentiment_score": 6.3,
+    "tone_breakdown": {
+      "positive": 62,
+      "neutral": 26,
+      "cautious": 12
+    },
+    "hedge_word_count": 1,
+    "guidance_direction": "reaffirmed",
+    "capex_tone": "maintained",
+    "q_and_a_defensiveness_score": 3.5,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "I'd caution extrapolating, you know, a quarter result to an annual result",
+        "context": "The one, I guess, point I'd start with is I guess, I'd caution extrapolating, you know, a quarter result to an annual result.",
+        "speaker": "Darren Woods",
+        "timestamp": null
+      },
+      {
+        "quote": "there continues to be a lot of capacity that comes on that expresses the margin",
+        "context": "So despite record levels of demand and very good growth in demand, there continues to be a lot of capacity that comes on that expresses the margin.",
+        "speaker": "Darren Woods",
+        "timestamp": null
+      },
+      {
+        "quote": "I can't give you an answer specifically what that's gonna look like because we haven't gotten to the end of that journey",
+        "context": "And I'm I tell you today, I can't give you an answer specifically what that's gonna look like because we haven't gotten to the end of that journey.",
+        "speaker": "Darren Woods",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "No prior transcript supplied; within the call, management framed Q4 as the culmination of its 2018 transformation (record 1.8 Moebd Permian, Guyana near 875 kbd, all 10 2025 project startups) and shifted emphasis toward upside not yet in the 2030 plan (Venezuela, Libya, Iraq, data-center CCS) and the enterprise data/ERP overhaul, while cautioning against extrapolating the strong quarter."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 1,
+  "hedge_word_breakdown_code": {
+    "challenging": 1,
+    "headwinds": 0,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

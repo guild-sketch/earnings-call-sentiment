@@ -1,0 +1,56 @@
+{
+  "ticker": "KO",
+  "label": "Q1-2026",
+  "call_date": "2026-04-28",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 6.5,
+    "tone_breakdown": {
+      "positive": 58,
+      "neutral": 22,
+      "cautious": 20
+    },
+    "hedge_word_count": 10,
+    "guidance_direction": "raised",
+    "capex_tone": "maintained",
+    "q_and_a_defensiveness_score": 3.5,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "uncertainty stemming from geopolitical tensions may cause this outlook to change",
+        "context": "we believe the overall impact on our cost basket is manageable at this time. However, uncertainty stemming from geopolitical tensions may cause this outlook to change.",
+        "speaker": "John Murphy",
+        "timestamp": null
+      },
+      {
+        "quote": "It's difficult at this stage to say exactly how it's going to play out.",
+        "context": "Yes, the environment you say is fluid. It's difficult at this stage to say exactly how it's going to play out.",
+        "speaker": "John Murphy",
+        "timestamp": null
+      },
+      {
+        "quote": "others are under pressure due to persistent inflation, greater macroeconomic uncertainty and volatility driven by the conflict in the Middle East",
+        "context": "While many consumers remain resilient, others are under pressure due to persistent inflation, greater macroeconomic uncertainty and volatility driven by the conflict in the Middle East.",
+        "speaker": "Henrique Braun",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Versus Q4-2025's prudent framing that 2026 volume depended on weak markets (India, China, Mexico) bouncing back, management now says volume grew 3% across all segments and raised EPS guidance, while the risk narrative shifted to the Middle East conflict, persistent inflation and rising commodity/packaging cost pressure on bottlers."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 10,
+  "hedge_word_breakdown_code": {
+    "challenging": 1,
+    "headwinds": 4,
+    "softness": 1,
+    "uncertainty": 3,
+    "cautious": 1,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

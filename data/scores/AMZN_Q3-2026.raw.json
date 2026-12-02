@@ -1,0 +1,31 @@
+{
+  "overall_sentiment_score": 7.8,
+  "tone_breakdown": {
+    "positive": 60,
+    "neutral": 26,
+    "cautious": 14
+  },
+  "hedge_word_count": 2,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "accelerating",
+  "q_and_a_defensiveness_score": 3.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "In fact, the outsized growth of AI puts margin pressure on the business as a whole because the margins are lower there.",
+      "speaker": "Brian Olsavsky",
+      "timestamp": null
+    },
+    {
+      "quote": "we expect to begin capitalizing certain costs in Q1 of next year, including production and launch costs. This is later than I've been predicting in earlier earnings calls.",
+      "speaker": "Brian Olsavsky",
+      "timestamp": null
+    },
+    {
+      "quote": "we generated $19.6 billion of revenue in Q3, up 12% year-over-year. Though there were some timing anomalies in this past quarter, we continue to be pleased",
+      "speaker": "Andy Jassy",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (Q2-2026), management moved from justifying capex to issuing explicit multi-year AWS targets (growth north of 40% in each of 2027 and 2028 and a trillion-dollar business in five to ten years) with meaningfully higher 2027 capex and external Trainium sales from late 2027, while adding a defensive explanation for ads growth decelerating to 12%."
+}

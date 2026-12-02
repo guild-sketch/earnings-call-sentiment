@@ -1,0 +1,874 @@
+<title>Earnings Call Tone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230c100e%27/%3E%3Crect x=%275%27 y=%2713%27 width=%274%27 height=%276%27 fill=%27%235ee3a1%27/%3E%3Crect x=%2711%27 y=%278%27 width=%274%27 height=%2716%27 fill=%27%235ee3a1%27/%3E%3Crect x=%2717%27 y=%275%27 width=%274%27 height=%2722%27 fill=%27%23ffc857%27/%3E%3Crect x=%2723%27 y=%2711%27 width=%274%27 height=%2710%27 fill=%27%23ff7a66%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: a terminal session that reads top to bottom. Single dark look by choice; every color is set explicitly. */
+:root {
+  --bg: #0c100e; --surface: #111714; --sunk: #18201c; --ink: #e2ebe5; --muted: #9fb0a6; --line: #2a3630;
+  --nerv: #ff7a66; --conf: #5ee3a1; --accent: #ffc857; --mid: #6f8178; --cyan: #7fd4e6;
+  --display: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 4px; --maxw: 1160px; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--body); -webkit-font-smoothing: antialiased; font-variant-ligatures: none;
+  background-image: radial-gradient(ellipse 120% 60% at 50% -10%, rgb(94 227 161 / .06), transparent 60%); background-attachment: fixed; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; margin: 0; line-height: 1.25; color: var(--ink); }
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+h2::before { content: "> "; color: var(--accent); }
+h3 { font-size: 0.95rem; font-weight: 700; color: var(--accent); text-transform: lowercase; }
+h3::before { content: "[ "; color: var(--mid); } h3::after { content: " ]"; color: var(--mid); }
+em { font-style: normal; color: var(--accent); }
+p { margin: 0; }
+.eyebrow { font: 500 0.8rem/1.4 var(--mono); color: var(--mid); }
+.eyebrow::before { content: "// "; }
+.lede { color: var(--muted); max-width: 74ch; font-size: 0.98rem; }
+.prose { max-width: 72ch; display: grid; gap: 0.9em; }
+.nerv { color: var(--nerv); } .conf { color: var(--conf); }
+
+/* Status bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { font-family: var(--mono); display: flex; align-items: center; gap: 22px; min-height: 46px; flex-wrap: wrap; font-size: 0.85rem; }
+.brand { font-weight: 700; color: var(--bg); background: var(--conf); text-decoration: none; display: flex; align-items: center; gap: 8px; margin-right: auto; padding: 3px 10px; }
+.brand svg { flex: none; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { color: var(--muted); text-decoration: none; padding: 3px 8px; }
+.top nav a::before { content: attr(data-k) ":"; color: var(--mid); margin-right: 4px; }
+.top nav a:hover { color: var(--bg); background: var(--ink); }
+.gh { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.gh:hover { background: var(--ink); color: var(--bg); }
+@media (max-width: 720px) { .top nav { display: none; } }
+
+/* Hero */
+.hero { padding-block: clamp(32px, 5vw, 64px) 28px; }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 3.3rem); max-width: 22ch; line-height: 1.15; }
+.hero h1::before { content: "$ "; color: var(--conf); }
+.hero h1::after { content: ""; display: inline-block; width: 0.55em; height: 0.95em; margin-left: 0.15em; vertical-align: -0.1em; background: var(--conf); animation: blink 1.1s steps(1) 4; }
+@keyframes blink { 50% { opacity: 0; } }
+.byline { font-family: var(--mono); display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; font-size: 0.85rem; color: var(--muted); }
+.byline .who { color: var(--bg); background: var(--accent); font-weight: 700; padding: 2px 8px; font-size: 0.95rem; }
+.byline .sep { color: var(--mid); }
+.whatis { max-width: 72ch; margin-bottom: 10px; border-left: 2px solid var(--conf); padding: 4px 0 4px 12px; color: var(--ink); font-size: 0.95rem; }
+.whatis b { color: var(--conf); }
+.hero .lede { margin-top: 18px; }
+.tldr { margin-top: 30px; display: grid; padding-block: 14px 6px; }
+.tldr .row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px dotted var(--line); font-size: 1.02rem; }
+.tldr .row:last-child { border-bottom: 0; }
+.tldr .k { font: 700 0.8rem/1.9 var(--mono); color: var(--mid); text-transform: uppercase; letter-spacing: .06em; }
+.tldr .row.ans .k { color: var(--conf); } .tldr .row.cav .k { color: var(--nerv); }
+.tldr b { color: var(--ink); }
+@media (max-width: 560px) { .tldr .row { grid-template-columns: 1fr; gap: 2px; } }
+.term { border-bottom: 1px dashed var(--cyan); cursor: help; }
+.gloss { position: fixed; z-index: 20; max-width: min(320px, calc(100vw - 32px)); background: var(--bg); color: var(--ink); border: 1px solid var(--cyan); padding: 10px 12px; font: 400 0.86rem/1.55 var(--body); pointer-events: none; box-shadow: 0 6px 24px rgb(0 0 0 / .5); }
+.gloss b { display: block; font: 700 0.78rem/1.4 var(--mono); color: var(--cyan); margin-bottom: 4px; }
+.hero-head { display: grid; gap: 14px; }
+.tape { margin-top: 34px; }
+.tape-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.tape-head p { font-size: 0.85rem; color: var(--muted); max-width: 70ch; }
+.legend { font-family: var(--mono); display: flex; gap: 16px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+svg text { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bar { cursor: pointer; transition: opacity .15s; }
+.chart:hover .bar { opacity: .5; }
+.chart .bar:hover, .chart .bar.on { opacity: 1; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.stat { border: 1px solid var(--line); background: var(--surface); padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
+.stat b { font: 700 clamp(1.8rem, 3.6vw, 2.4rem)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--ink); }
+.stat b.nerv { color: var(--nerv); }
+.stat span { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+@media (max-width: 760px) { .stats { grid-template-columns: 1fr; } }
+
+/* Sections and panels */
+section.block { padding-block: clamp(44px, 6vw, 72px); border-top: 1px dashed var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 26px; }
+.panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 18px 18px; min-width: 0; }
+.panel[data-title]::before { content: "\2500\2500  " attr(data-title) "  \2500\2500"; position: absolute; top: -0.75em; left: 12px; padding: 0 4px; background: var(--bg); color: var(--mid); font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); }
+.seg button { border: 0; background: transparent; color: var(--muted); font: 500 0.82rem/1 var(--mono); padding: 8px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--conf); color: var(--bg); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--muted); font: 500 0.8rem/1 var(--mono); padding: 7px 9px; cursor: pointer; }
+.chip:hover { color: var(--ink); border-color: var(--mid); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+.note { font-size: 0.82rem; color: var(--muted); }
+.side { display: grid; gap: 22px; }
+.side h3 { margin-bottom: 6px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 0; font-size: 0.88rem; }
+.kv dt, .kv dd { padding: 6px 0; border-bottom: 1px dotted var(--line); }
+.kv dt { color: var(--muted); } .kv dd { font-family: var(--mono); margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.tip { position: absolute; pointer-events: none; background: var(--bg); color: var(--ink); border: 1px solid var(--accent); font-size: 0.78rem; line-height: 1.5; padding: 8px 10px; max-width: 260px; z-index: 3; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; }
+.tip b { color: var(--accent); font-weight: 700; }
+.pt { cursor: pointer; transition: opacity .15s; }
+
+.corr-row { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 4.2rem; gap: 12px; align-items: center; font-size: 0.85rem; padding-block: 8px; border-bottom: 1px dotted var(--line); }
+@media (max-width: 600px) { .corr-row { grid-template-columns: 8.5rem minmax(0, 1fr) 3.6rem; font-size: 0.78rem; } }
+.corr-row:last-child { border-bottom: 0; }
+.corr-track { position: relative; height: 12px; background: var(--sunk); }
+.corr-track::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--mid); }
+.corr-fill { position: absolute; top: 0; bottom: 0; }
+
+/* Explorer */
+.picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+@media (max-width: 760px) { .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.co { text-align: left; border: 1px solid var(--line); background: var(--surface); padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; color: var(--ink); min-width: 0; font: inherit; }
+.co:hover { border-color: var(--mid); }
+.co[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.co[aria-pressed="true"] .tk { color: var(--accent); }
+.co .tk { font: 700 0.95rem/1.3 var(--mono); display: flex; justify-content: space-between; gap: 6px; }
+.co .nm { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co svg { margin-top: 6px; }
+.timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
+@media (max-width: 760px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qcard { border: 1px solid var(--line); background: var(--surface); padding: 12px; text-align: left; cursor: pointer; color: var(--ink); display: grid; gap: 8px; font: inherit; position: relative; overflow: hidden; }
+.qcard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--edge, transparent); }
+.qcard:hover { border-color: var(--mid); }
+.qcard[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.qcard.missing { cursor: default; background: repeating-linear-gradient(135deg, var(--sunk) 0 6px, transparent 6px 12px); color: var(--muted); }
+.qcard .row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.qcard .lab { font: 700 0.85rem/1 var(--mono); }
+.qcard .dt { font-size: 0.74rem; color: var(--muted); }
+.qcard .big { font: 700 1.7rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 4px; font: 500 0.74rem/1 var(--mono); padding: 5px 7px; border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+.pill.up { color: var(--conf); border-color: color-mix(in srgb, var(--conf) 50%, transparent); background: color-mix(in srgb, var(--conf) 10%, transparent); }
+.pill.down { color: var(--nerv); border-color: color-mix(in srgb, var(--nerv) 50%, transparent); background: color-mix(in srgb, var(--nerv) 10%, transparent); }
+
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; }
+@media (max-width: 900px) { .detail { grid-template-columns: 1fr; } }
+.detail h3 { font-size: 1.2rem; color: var(--ink); text-transform: none; }
+.detail h3::before, .detail h3::after { content: none; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.metric { display: grid; gap: 6px; }
+.metric .k { font-size: 0.76rem; color: var(--muted); }
+.metric .v { font: 700 1.3rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.meter { height: 8px; background: var(--sunk); overflow: hidden; }
+.meter i { display: block; height: 100%; }
+.tone { display: flex; height: 24px; overflow: hidden; margin-top: 6px; font: 700 0.7rem/24px var(--mono); }
+.tone span { text-align: center; color: var(--bg); white-space: nowrap; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.reaction { margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.reaction table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.reaction th { text-align: right; font-weight: 500; color: var(--muted); font-size: 0.74rem; padding: 4px 0 6px; }
+.reaction th:first-child, .reaction td:first-child { text-align: left; }
+.reaction td { font-family: var(--mono); text-align: right; padding: 6px 0; border-top: 1px dotted var(--line); font-variant-numeric: tabular-nums; }
+.reaction tr.ex td { font-weight: 700; }
+.quotes { display: grid; gap: 12px; margin-top: 14px; }
+blockquote { margin: 0; padding: 12px 14px; border-left: 2px solid var(--nerv); background: var(--sunk); font-size: 0.97rem; line-height: 1.6; font-style: italic; color: var(--ink); }
+blockquote footer { margin-top: 8px; font-size: 0.76rem; color: var(--muted); }
+blockquote footer::before { content: "\2014 "; }
+.shift { margin-top: 18px; font-size: 0.88rem; }
+.shift p + p { margin-top: 6px; color: var(--ink); }
+.src { margin-top: 18px; font-size: 0.8rem; color: var(--muted); }
+
+/* Heatmap */
+.heat-wrap { overflow-x: auto; }
+.heat { display: grid; grid-template-columns: 5.5rem repeat(4, minmax(110px, 1fr)); gap: 4px; min-width: 560px; }
+.heat .h { font-size: 0.74rem; color: var(--muted); padding: 4px 6px; }
+.heat .rowlab { font: 700 0.88rem/1.2 var(--mono); padding: 10px 6px; display: flex; align-items: center; color: var(--ink); }
+.cell { border: 0; padding: 8px 10px; text-align: left; cursor: pointer; color: var(--ink); font: inherit; display: grid; gap: 4px; min-height: 56px; }
+.cell .s { font: 700 1.05rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.cell .r { font: 400 0.72rem/1 var(--mono); color: var(--ink); opacity: .85; }
+.cell.empty { cursor: default; background: repeating-linear-gradient(135deg, var(--sunk) 0 5px, transparent 5px 10px); color: var(--muted); font-size: 0.72rem; align-content: center; }
+.cell:not(.empty):hover { outline: 2px solid var(--accent); }
+.scale { display: flex; align-items: center; gap: 10px; font-size: 0.74rem; color: var(--muted); margin-top: 14px; }
+.scale .ramp { width: 160px; height: 8px; background: linear-gradient(90deg, var(--nerv), var(--surface), var(--conf)); border: 1px solid var(--line); }
+
+/* Method */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+.step { counter-increment: step; display: grid; gap: 8px; align-content: start; font-size: 0.86rem; color: var(--muted); border: 1px solid var(--line); background: var(--surface); padding: 14px; }
+.step::before { content: "step " counter(step) "/4"; font: 500 0.74rem/1 var(--mono); color: var(--conf); }
+.step b { font-family: var(--mono); color: var(--ink); font-weight: 700; }
+.caveats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin-top: 30px; }
+@media (max-width: 760px) { .caveats { grid-template-columns: 1fr; } }
+.caveat { padding: 12px 0; border-bottom: 1px dotted var(--line); display: grid; gap: 6px; font-size: 0.88rem; }
+.caveat b { font-family: var(--mono); color: var(--accent); font-weight: 700; }
+.caveat b::before { content: "! "; color: var(--nerv); }
+.caveat p { color: var(--muted); }
+details { margin-top: 26px; border: 1px solid var(--line); background: var(--surface); }
+summary { font-family: var(--mono); cursor: pointer; padding: 14px 16px; font-weight: 700; color: var(--ink); }
+summary:hover { color: var(--accent); }
+details pre { margin: 0; padding: 0 16px 16px; white-space: pre-wrap; font: 0.82rem/1.7 var(--mono); color: var(--muted); }
+footer.site { border-top: 1px solid var(--line); background: var(--surface); padding-block: 22px 40px; font-size: 0.8rem; color: var(--muted); }
+footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="9" width="3" height="4" rx="1" fill="currentColor"/><rect x="6" y="5" width="3" height="12" rx="1" fill="currentColor"/><rect x="11" y="2" width="3" height="18" rx="1" fill="currentColor"/><rect x="16" y="7" width="3" height="8" rx="1" fill="currentColor"/></svg>
+      earnings-call-tone
+    </a>
+    <nav aria-label="Sections"><a href="#findings" data-k="1">findings</a><a href="#explorer" data-k="2">explore</a><a href="#numbers" data-k="3">vs. earnings</a><a href="#robustness" data-k="4">robustness</a><a href="#method" data-k="5">method</a></nav>
+    <a class="gh" id="ghLink" href="#method">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      code + data
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-head">
+      <div class="byline"><span class="who">Stryder Bateman</span><span class="sep">/</span><span>earnings-call-tone v1.0</span></div>
+      <p class="whatis"><b>What it does:</b> reads earnings call transcripts, scores how confident or nervous management sounds, and tests whether that tone predicts the stock's next-day move against the market.</p>
+      <p class="eyebrow">34 earnings calls · 10 large caps · Dec 2025 to Nov 2026</p>
+      <h1>Does a nervous earnings call sink the stock?</h1>
+      <p class="lede">Buy-side analysts make this judgment by ear every quarter. Here a language model makes it for 34 calls, rating tone, hedging and evasive answers, and each score is checked against how the stock moved relative to the S&amp;P 500.</p>
+    </div>
+
+    <div class="panel tldr" data-title="tl;dr">
+      <div class="row"><span class="k">Question</span><span>When management sounds more nervous than it usually does, does the stock do worse the next day?</span></div>
+      <div class="row ans"><span class="k">Answer</span><span id="tldrAns"></span></div>
+      <div class="row cav"><span class="k">Check</span><span id="tldrBut"></span></div>
+    </div>
+
+    <div class="tape chart panel" id="tape" data-title="next-day excess return, all 34 calls">
+      <div class="tape-head">
+        <p>Each bar is one call, ranked from most nervous to most confident <em>for that company</em>. Bar height is the next-day <span class="term" data-term="excess" tabindex="0">excess return</span>: the stock's move minus the S&amp;P 500.</p>
+        <div class="legend"><span><i style="background:var(--nerv)"></i>Fell vs. market</span><span><i style="background:var(--conf)"></i>Rose vs. market</span></div>
+      </div>
+      <div id="tapeChart"></div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <section class="block" id="findings">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Findings</p>
+        <h2>More nervous than usual, worse next day</h2>
+        <p class="lede">Companies have very different baseline tones: Nike's calls run gloomy and Amazon's run upbeat. So the main test asks whether a call that sounds more nervous than <em>that company's own norm</em> is followed by a weaker stock reaction. Switch views to compare that test with the raw pooled data.</p>
+      </div>
+      <div class="grid2">
+        <div class="panel chart" data-title="sentiment vs. excess return">
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Comparison">
+              <button id="v-within" aria-pressed="true">Within company</button>
+              <button id="v-pooled" aria-pressed="false">All calls pooled</button>
+            </div>
+            <div class="seg" role="group" aria-label="Return window">
+              <button id="h-1" aria-pressed="true">Next day</button>
+              <button id="h-5" aria-pressed="false">5 days</button>
+            </div>
+          </div>
+          <div id="scatter"></div>
+          <div class="chips" id="coChips" aria-label="Highlight a company" style="margin-top:10px"></div>
+        </div>
+        <div class="side">
+          <div class="panel">
+            <h3 id="fitTitle">Within-company fit</h3>
+            <p class="note" id="fitNote" style="margin-bottom:12px"></p>
+            <dl class="kv" id="fitKv"></dl>
+          </div>
+          <div class="panel">
+            <h3>Average reaction by tone third</h3>
+            <p class="note">Calls split into <span class="term" data-term="tercile" tabindex="0">thirds</span> by tone relative to each company's norm.</p>
+            <div id="terc"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:24px">
+        <div class="controls" style="justify-content:space-between">
+          <div><h3>Which signals line up with the next-day move?</h3><p class="note"><span class="term" data-term="spearman" tabindex="0">Spearman rank correlation</span> with next-day <span class="term" data-term="excess" tabindex="0">excess return</span>, within company. Filled bars have <span class="term" data-term="pval" tabindex="0">p</span> &lt; 0.05.</p></div>
+        </div>
+        <div id="corr"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="numbers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Is it just the numbers?</p>
+        <h2>Tone still matters after the earnings beat</h2>
+        <p class="lede">The obvious objection: management sounds nervous because the quarter was bad, so tone is just a proxy for the results. To test that, each call's reported EPS is compared with the analyst consensus, and that <span class="term" data-term="surprise" tabindex="0">earnings surprise</span> is added to the regression as a control. If tone only repackaged the numbers, its effect would vanish.</p>
+      </div>
+      <div class="grid2">
+        <div class="panel chart" data-title="tone slope, with and without controls">
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Return window">
+              <button id="s-1" aria-pressed="true">Next day</button>
+              <button id="s-5" aria-pressed="false">5 days</button>
+            </div>
+          </div>
+          <div id="surpChart" style="overflow-x:auto"></div>
+        </div>
+        <div class="side">
+          <div class="panel">
+            <h3>What the control shows</h3>
+            <dl class="kv" id="surpKv"></dl>
+            <p class="note" id="surpNote" style="margin-top:12px"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="explorer">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Explore the calls</p>
+        <h2>What management said, and what the stock did</h2>
+        <p class="lede">Pick a company, then a call. Each one shows the model's scores, the three most cautious passages it quoted, and the market reaction.</p>
+      </div>
+      <div class="picker" id="picker"></div>
+      <div class="timeline" id="timeline"></div>
+      <div class="panel" id="detail" data-title="call detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block" id="heatmap">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">All 40 slots at a glance</p>
+        <h2>Tone across four reporting seasons</h2>
+        <p class="lede">Cell color is the sentiment score (0 is dire, 10 is exuberant), and the small figure is the next-day move against the S&amp;P 500. Hatched cells are calls whose transcript was not available from the source. Click a cell to open that call.</p>
+      </div>
+      <div class="panel heat-wrap" data-title="sentiment by company and season"><div class="heat" id="heat"></div>
+        <div class="scale"><span>More nervous</span><span class="ramp"></span><span>More confident</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="robustness">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Robustness</p>
+        <h2>Does one company drive it?</h2>
+        <p class="lede">The within-company slope re-estimated after dropping each company in turn, trimming outliers, splitting by date, and controlling for guidance direction. Dots are the slope in <span class="term" data-term="pp" tabindex="0">percentage points</span> of return per sentiment point; lines are <span class="term" data-term="ci" tabindex="0">95% confidence intervals</span>.</p>
+      </div>
+      <div class="panel chart" data-title="within-company slope, 95% CI">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Return window">
+            <button id="r-1" aria-pressed="true">Next day</button>
+            <button id="r-5" aria-pressed="false">5 days</button>
+          </div>
+          <span class="note" id="robNote"></span>
+        </div>
+        <div id="forest" style="overflow-x:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Method and caveats</p>
+        <h2>How it works, and how far to trust it</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><b>Collect transcripts</b>The last four calls for ten large caps across sectors, from The Motley Fool's free transcripts. 34 of 40 were available; the other six are reported as missing, not filled in.</div>
+        <div class="step"><b>Score with an analyst prompt</b>Each transcript is scored by Claude with a fixed buy-side analyst prompt: sentiment 0 to 10, tone mix, Q&amp;A defensiveness, guidance direction and the most cautious quotes. Scorers never saw the returns. Hedge words are recounted in code, and every quote is checked against the transcript.</div>
+        <div class="step"><b>Measure the reaction</b>Daily adjusted closes from Yahoo Finance. For after-close calls the reaction is the next session; for pre-market calls it is the call day. The S&amp;P 500 ETF (SPY) return is subtracted.</div>
+        <div class="step"><b>Test it</b>Regression with company <span class="term" data-term="fe" tabindex="0">fixed effects</span> and robust errors, plus a <span class="term" data-term="perm" tabindex="0">permutation test</span> that shuffles tone within each company 10,000 times. <span class="term" data-term="spearman" tabindex="0">Rank correlations</span> and a <span class="term" data-term="tercile" tabindex="0">tercile</span> split as checks.</div>
+      </div>
+
+      <div class="caveats">
+        <div class="caveat"><b>Small sample</b><p id="cavN"></p></div>
+        <div class="caveat"><b>EPS is not all the news</b><p>The result survives a control for the EPS surprise, but EPS is a crude summary of a quarter: 28 of 34 calls beat consensus. Revenue, margins and guidance surprises are not controlled for beyond the model&rsquo;s own guidance label, and a few Yahoo EPS figures mix in one-off GAAP items.</p></div>
+        <div class="caveat"><b>Many tests were run</b><p>About 20 specifications were estimated. The headline survives a permutation test and points the same way at one and five days, but one or two significant results out of 20 can still be luck.</p></div>
+        <div class="caveat"><b>No drift to trade</b><p>The effect shows up on the reaction day and stops there. Returns over the following four trading days are unrelated to tone, so the market priced it in at once.</p></div>
+        <div class="caveat"><b>Model knowledge</b><p>Calls after the scoring model's training data ends cannot have leaked outcomes. On that later subset the slope is similar in size but, with 12 calls, not significant on its own.</p></div>
+        <div class="caveat"><b>Simple return model</b><p>Returns are market-adjusted with a beta of one. That is reasonable for large caps over one to five days, but it is not a full factor model.</p></div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Built by Stryder Bateman. Transcripts: The Motley Fool (linked per call, not republished). Prices: Yahoo Finance. Scores: Claude.</span>
+    <span id="ghFoot"></span>
+  </div>
+</footer>
+
+<script>
+const D = /*__DATA__*/null;
+// Set to the public repository URL once it is live.
+const REPO_URL = "";
+
+const NS = "http://www.w3.org/2000/svg";
+const $ = (s) => document.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const isSvg = ["svg","g","rect","circle","line","path","text","polyline","title"].includes(tag);
+  const e = isSvg ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+    else if (k === "html") e.innerHTML = v;
+    else if (k === "style" && typeof v === "object") Object.assign(e.style, v);
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+const MINUS = "−";
+const pct = (x, d = 1) => (x == null ? "n/a" : (x > 0 ? "+" : x < 0 ? MINUS : "") + Math.abs(x * 100).toFixed(d) + "%");
+const pp = (x, d = 1) => (x > 0 ? "+" : x < 0 ? MINUS : "") + Math.abs(x * 100).toFixed(d) + " pp";
+const fmt = (x, d = 1) => (x < 0 ? MINUS : "") + Math.abs(x).toFixed(d);
+const pfmt = (p) => p == null ? "n/a" : p < 0.001 ? "< 0.001" : p.toFixed(3);
+const pEq = (p) => (p < 0.01 ? "p < 0.01" : "p = " + p.toFixed(2));
+const permfmt = (p) => (p < 0.01 ? "< 0.01" : "= " + p.toFixed(2)).replace(/^= /, "");
+const fdate = (s) => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const callId = (c) => `call-${c.t}-${c.label}`;
+const CALLS = D.calls;
+const GLOSS = {
+  excess: ["Excess return", "The stock's move minus the S&P 500's move over the same days, so a market-wide rally or selloff doesn't count as a reaction to the call."],
+  fe: ["Fixed effects", "Each company gets its own baseline. The test compares a call only with that company's other calls, so Nike's naturally gloomy tone isn't held against it."],
+  perm: ["Permutation p-value", "Shuffle the tone scores within each company 10,000 times and count how often chance alone produces a slope this large. Below 0.05 is the usual bar."],
+  pval: ["p-value", "The chance of a result at least this strong if tone had no real link to returns. Smaller means stronger evidence; 0.05 is the usual cutoff."],
+  ci: ["95% confidence interval", "The range the true effect plausibly falls in. If the whole range is above zero, the effect is statistically significant."],
+  r2: ["R²", "The share of the variation in returns that the model explains, from 0 (none) to 1 (all)."],
+  spearman: ["Spearman correlation", "Do higher scores go with higher returns, by rank? Runs from −1 to +1; 0 means no relationship."],
+  tercile: ["Tercile", "One of three equal-sized groups. Here calls are sorted by how nervous they sounded compared with that company's norm."],
+  surprise: ["Earnings surprise", "Reported EPS minus the analysts' consensus estimate, scaled by the share price before the call. Positive means the company beat expectations."],
+  pp: ["Percentage points", "+5.2 pp means a call scoring one point higher on sentiment was followed by a next-day return about 5.2 percentage points higher."],
+  sent: ["Sentiment score", "The model's 0 to 10 rating of management's tone: 0 is dire, 10 is exuberant. It is told to score conservatively and ignore boilerplate optimism."],
+  def: ["Q&A defensiveness", "0 to 10: how often management deflects, redirects or gives non-answers to analysts' questions."],
+};
+function T(label, key) { return h("span", { class: "term", "data-term": key, tabindex: 0 }, label); }
+(function glossary() {
+  const box = h("div", { class: "gloss", hidden: true, role: "tooltip" }); document.body.append(box);
+  const show = (el) => {
+    const g = GLOSS[el.dataset.term]; if (!g) return;
+    box.replaceChildren(h("b", {}, g[0]), g[1]); box.hidden = false;
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    const x = Math.min(Math.max(8, r.left), innerWidth - bw - 8);
+    let y = r.bottom + 8; if (y + bh > innerHeight - 8) y = r.top - bh - 8;
+    box.style.left = x + "px"; box.style.top = y + "px";
+  };
+  const hide = () => { box.hidden = true; };
+  for (const ev of ["mouseover", "focusin"]) document.addEventListener(ev, (e) => { const t = e.target.closest && e.target.closest(".term"); if (t) show(t); });
+  for (const ev of ["mouseout", "focusout"]) document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest(".term")) hide(); });
+  document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest(".term"); t ? show(t) : hide(); });
+  addEventListener("scroll", hide, { passive: true });
+})();
+const TICKERS = Object.keys(D.companies);
+const TERC = ["Most nervous", "Middle", "Most confident"];
+const GUIDE = { raised: "Guidance raised", reaffirmed: "Guidance reaffirmed", lowered: "Guidance lowered", withdrawn: "Guidance withdrawn", not_provided: "No guidance" };
+const SPEC = { quantitative_guidance: "Numeric outlook", qualitative_only: "Qualitative outlook", refused_to_guide: "Declined to guide" };
+const CAPEX = { accelerating: "Capex accelerating", maintained: "Capex maintained", decelerating: "Capex slowing", paused: "Capex paused" };
+
+function niceTicks(lo, hi, n = 5) {
+  const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+/* ---------- Tooltip ---------- */
+function tipFor(host) {
+  let t = host.querySelector(":scope > .tip");
+  if (!t) { t = h("div", { class: "tip", hidden: true }); host.append(t); }
+  return {
+    show(html, x, y) { t.innerHTML = html; t.hidden = false; const w = host.clientWidth; t.style.left = Math.min(Math.max(x, 120), w - 120) + "px"; t.style.top = y + "px"; },
+    hide() { t.hidden = true; },
+  };
+}
+function callTip(c) {
+  return `<b>${c.t} ${c.label}</b> · ${fdate(c.date)}<br>Sentiment ${c.sent.toFixed(1)} (${fmt(c.sentW)} vs. norm)<br>Next day ${pct(c.ar1)} · 5 days ${pct(c.ar5)}`;
+}
+
+/* ---------- Hero tape ---------- */
+function drawTape() {
+  const host = $("#tapeChart"); host.innerHTML = "";
+  const W = Math.max(340, Math.min(1080, host.clientWidth || 1080)), narrow = W < 640, H = narrow ? 240 : 300, m = { l: 40, r: 6, t: 26, b: 34 };
+  const sorted = [...CALLS].sort((a, b) => a.sentW - b.sentW || CALLS.indexOf(a) - CALLS.indexOf(b));
+  const ymax = Math.max(...CALLS.map((c) => Math.abs(c.ar1))) * 1.08;
+  const y = (v) => m.t + (H - m.t - m.b) * (1 - (v + ymax) / (2 * ymax));
+  const bw = (W - m.l - m.r) / sorted.length;
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Next-day market-adjusted return for each call, ordered from most nervous to most confident relative to the company's norm" });
+  // tercile bands
+  let start = 0;
+  [0, 1, 2].forEach((k) => {
+    const n = sorted.filter((c) => c.terc === k).length;
+    const x0 = m.l + start * bw, x1 = m.l + (start + n) * bw;
+    if (k === 1) svg.append(h("rect", { x: x0, y: m.t - 18, width: x1 - x0, height: H - m.t - m.b + 18, fill: cssv("--sunk"), opacity: 0.6 }));
+    const tr = D.terciles[k];
+    svg.append(h("text", { x: (x0 + x1) / 2, y: m.t - 6, "text-anchor": "middle", style: "font-size:12px" }, narrow ? pct(tr.ar1) : `${TERC[k]} · avg ${pct(tr.ar1)}`));
+    start += n;
+  });
+  niceTicks(-ymax, ymax, 6).forEach((v) => {
+    svg.append(h("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: cssv("--line"), "stroke-width": v === 0 ? 0 : 1 }));
+    svg.append(h("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, pct(v, 0)));
+  });
+  const tip = tipFor($("#tape"));
+  sorted.forEach((c, i) => {
+    const x = m.l + i * bw + bw * 0.16, w = bw * 0.68, y0 = y(0), y1 = y(c.ar1);
+    const r = h("rect", {
+      class: "bar", x, y: Math.min(y0, y1), width: w, height: Math.max(1.5, Math.abs(y1 - y0)), rx: 2,
+      fill: c.ar1 < 0 ? cssv("--nerv") : cssv("--conf"), tabindex: 0, role: "button", "aria-label": `${c.t} ${c.label}: ${pct(c.ar1)} next day`,
+      on: {
+        mouseenter: (ev) => { const b = $("#tape").getBoundingClientRect(), rb = ev.target.getBoundingClientRect(); tip.show(callTip(c), rb.left - b.left + rb.width / 2, rb.top - b.top); },
+        mouseleave: () => tip.hide(),
+        click: () => openCall(c, true),
+        keydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openCall(c, true); } },
+      },
+    });
+    svg.append(r);
+    if (bw > 22) svg.append(h("text", { x: x + w / 2, y: c.ar1 < 0 ? y(0) - 6 : y(0) + 14, "text-anchor": "middle", style: "font-size:9.5px" }, c.t));
+  });
+  svg.append(h("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: cssv("--mid"), "stroke-width": 1 }));
+  svg.append(h("text", { x: m.l, y: H - 8 }, narrow ? "← more nervous" : "← more nervous than the company's norm"));
+  svg.append(h("text", { x: W - m.r, y: H - 8, "text-anchor": "end" }, "more confident →"));
+  host.append(svg);
+}
+
+function drawStats() {
+  const t = D.terciles[0], fe = D.regs.fe1;
+  const fell = Math.round(t.neg * t.n);
+  $("#stats").replaceChildren(
+    h("div", { class: "stat" }, h("b", { class: "nerv" }, pct(t.ar1)), h("span", {}, "Average next-day ", T("excess return", "excess"), ` after the most nervous third of calls. ${fell} of ${t.n} fell.`)),
+    h("div", { class: "stat" }, h("b", {}, pp(fe.coef)), h("span", {}, "Extra next-day return per ", T("sentiment", "sent"), " point, within company. ", T("Permutation p", "perm"), ` ${fe.perm_p < 0.01 ? "< 0.01" : "= " + fe.perm_p.toFixed(2)}.`)),
+    h("div", { class: "stat" }, h("b", {}, "1 day"), h("span", {}, "The gap opens on the reaction day and stops there. The next four trading days show no further drift, so this reads the call rather than offering a trade.")),
+  );
+}
+
+/* ---------- Scatter ---------- */
+const S = { view: "within", h: "1", hi: null };
+function drawScatter() {
+  const host = $("#scatter"); host.innerHTML = "";
+  const W = Math.max(320, Math.min(680, host.clientWidth || 640)), H = Math.round(W * (W < 500 ? 0.9 : 0.66)), m = { l: 48, r: 12, t: 14, b: 44 };
+  const xk = S.view === "within" ? "sentW" : "sent", yk = "ar" + S.h + (S.view === "within" ? "W" : "");
+  const xs = CALLS.map((c) => c[xk]), ys = CALLS.map((c) => c[yk]);
+  const xpad = (Math.max(...xs) - Math.min(...xs)) * 0.08, ypad = (Math.max(...ys) - Math.min(...ys)) * 0.08;
+  const x0 = Math.min(...xs) - xpad, x1 = Math.max(...xs) + xpad, y0 = Math.min(...ys) - ypad, y1 = Math.max(...ys) + ypad;
+  const X = (v) => m.l + (W - m.l - m.r) * (v - x0) / (x1 - x0), Y = (v) => m.t + (H - m.t - m.b) * (1 - (v - y0) / (y1 - y0));
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Scatter of sentiment against market-adjusted return" });
+  niceTicks(y0, y1, 6).forEach((v) => {
+    svg.append(h("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: cssv("--line") }));
+    svg.append(h("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, pct(v, 0)));
+  });
+  niceTicks(x0, x1, 6).forEach((v) => {
+    svg.append(h("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: cssv("--line"), "stroke-dasharray": "2 4" }));
+    svg.append(h("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, S.view === "within" ? fmt(v, 1) : v.toFixed(0)));
+  });
+  svg.append(h("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: cssv("--mid") }));
+  svg.append(h("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, S.view === "within" ? "Sentiment minus the company's average (points)" : "Sentiment score (0 dire, 10 exuberant)"));
+  // fit line
+  const f = D.fits[S.view + S.h];
+  svg.append(h("line", { x1: X(x0), y1: Y(f.intercept + f.slope * x0), x2: X(x1), y2: Y(f.intercept + f.slope * x1), stroke: cssv("--accent"), "stroke-width": 2, "stroke-dasharray": "6 4" }));
+  // highlighted company path
+  if (S.hi) {
+    const cs = CALLS.filter((c) => c.t === S.hi).sort((a, b) => a.date.localeCompare(b.date));
+    svg.append(h("polyline", { points: cs.map((c) => `${X(c[xk])},${Y(c[yk])}`).join(" "), fill: "none", stroke: cssv("--ink"), "stroke-width": 1.2, opacity: 0.5 }));
+  }
+  const tip = tipFor($("#scatter").parentElement);
+  CALLS.forEach((c) => {
+    const on = !S.hi || c.t === S.hi;
+    const col = c[yk] < 0 ? cssv("--nerv") : cssv("--conf");
+    const pt = h("circle", {
+      class: "pt", cx: X(c[xk]), cy: Y(c[yk]), r: S.hi && on ? 7 : 5.5, fill: col, "fill-opacity": on ? 0.85 : 0.12,
+      stroke: on ? cssv("--surface") : "none", "stroke-width": 1.5, tabindex: on ? 0 : -1, role: "button", "aria-label": `${c.t} ${c.label}`,
+      on: {
+        mouseenter: (ev) => { const b = $("#scatter").parentElement.getBoundingClientRect(), r = ev.target.getBoundingClientRect(); tip.show(callTip(c), r.left - b.left + r.width / 2, r.top - b.top); },
+        mouseleave: () => tip.hide(),
+        click: () => openCall(c, true),
+        keydown: (ev) => { if (ev.key === "Enter") openCall(c, true); },
+      },
+    });
+    svg.append(pt);
+    if (S.hi && on) svg.append(h("text", { x: X(c[xk]) + 9, y: Y(c[yk]) + 4, style: "font-size:10px" }, c.label));
+  });
+  host.append(svg);
+
+  const r = D.regs[(S.view === "within" ? "fe" : "pool") + S.h];
+  $("#fitTitle").textContent = S.view === "within" ? "Within-company fit" : "Pooled fit";
+  $("#fitNote").replaceChildren(...[].concat(S.view === "within"
+    ? ["Company ", T("fixed effects", "fe"), ": each call compared with its own company's average tone and return. The headline test."]
+    : `Every call on one line. Mixes up "Nike is always gloomy" with "this Nike call was gloomy", so treat it as context.`));
+  const rows = [
+    [["Slope per ", T("sentiment", "sent"), " point"], pp(r.coef, 1)],
+    [T("95% interval", "ci"), `${pp(r.ci_lo, 1)} to ${pp(r.ci_hi, 1)}`],
+    [[T("p-value", "pval"), " (robust SE)"], pfmt(r.p)],
+  ];
+  if (r.perm_p != null) rows.push([[T("p-value", "perm"), " (permutation)"], permfmt(r.perm_p)]);
+  rows.push([T("R²", "r2"), r.r2.toFixed(2)], ["Calls", String(r.n)]);
+  $("#fitKv").replaceChildren(...rows.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+}
+function drawChips() {
+  $("#coChips").replaceChildren(...["All", ...TICKERS].map((t) => h("button", {
+    class: "chip", "aria-pressed": String((t === "All" && !S.hi) || S.hi === t),
+    on: { click: () => { S.hi = t === "All" ? null : t; drawChips(); drawScatter(); } },
+  }, t)));
+}
+function bindSeg(ids, key, state, redraw) {
+  ids.forEach(([id, val]) => $("#" + id).addEventListener("click", () => {
+    state[key] = val; ids.forEach(([i, v]) => $("#" + i).setAttribute("aria-pressed", String(v === val))); redraw();
+  }));
+}
+
+/* ---------- Terciles ---------- */
+function drawTerciles() {
+  const W = 360, H = 190, m = { l: 8, r: 8, t: 18, b: 40 };
+  const vals = D.terciles.flatMap((t) => [t.ar1, t.ar5]);
+  const ymax = Math.max(...vals.map(Math.abs)) * 1.25;
+  const Y = (v) => m.t + (H - m.t - m.b) * (1 - (v + ymax) / (2 * ymax));
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Average return by tone tercile" });
+  const gw = (W - m.l - m.r) / 3;
+  svg.append(h("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: cssv("--mid") }));
+  D.terciles.forEach((t, i) => {
+    [["ar1", "1d"], ["ar5", "5d"]].forEach(([k, lab], j) => {
+      const v = t[k], bx = m.l + i * gw + gw * 0.18 + j * gw * 0.34, bw = gw * 0.28;
+      const col = v < 0 ? cssv("--nerv") : cssv("--conf");
+      svg.append(h("rect", { x: bx, y: Math.min(Y(0), Y(v)), width: bw, height: Math.abs(Y(v) - Y(0)), rx: 2, fill: col, "fill-opacity": j ? 0.45 : 1 }));
+      svg.append(h("text", { x: bx + bw / 2, y: v < 0 ? Y(v) + 13 : Y(v) - 5, "text-anchor": "middle", style: "font-size:10.5px" }, pct(v)));
+      svg.append(h("text", { x: bx + bw / 2, y: v < 0 ? Y(0) - 5 : Y(0) + 13, "text-anchor": "middle", style: "font-size:9.5px;opacity:.8" }, lab));
+    });
+    svg.append(h("text", { x: m.l + i * gw + gw / 2, y: H - 20, "text-anchor": "middle", style: "font-size:11px" }, TERC[i]));
+    svg.append(h("text", { x: m.l + i * gw + gw / 2, y: H - 6, "text-anchor": "middle", style: "font-size:10px;opacity:.8" }, `${Math.round(t.neg * t.n)} of ${t.n} fell`));
+  });
+  $("#terc").replaceChildren(h("div", { class: "chart" }, svg));
+}
+
+/* ---------- Correlations ---------- */
+function drawCorr() {
+  const names = { sentiment: "Sentiment score", pct_cautious: "Cautious share of tone", defensiveness: "Q&A defensiveness", hedge_per_10k: "Hedge words per 10k", guidance_num: "Guidance direction" };
+  const rows = D.corr.filter((r) => r.y === "ar_1d").sort((a, b) => Math.abs(b.rhoW) - Math.abs(a.rhoW));
+  $("#corr").replaceChildren(...rows.map((r) => {
+    const v = r.rhoW, sig = r.pW < 0.05, col = v < 0 ? "var(--nerv)" : "var(--conf)";
+    const fill = h("div", { class: "corr-fill", style: { left: v < 0 ? 50 + v * 50 + "%" : "50%", width: Math.abs(v) * 50 + "%", background: sig ? col : "transparent", border: `1.5px solid ${col}` } });
+    return h("div", { class: "corr-row" }, h("span", {}, names[r.x] || r.x), h("div", { class: "corr-track", title: `rho ${v.toFixed(2)}, p ${pfmt(r.pW)}` }, fill), h("span", { class: "mono", style: { textAlign: "right" } }, (v < 0 ? MINUS : "+") + Math.abs(v).toFixed(2)));
+  }));
+}
+
+/* ---------- Explorer ---------- */
+const E = { t: "NKE", call: null };
+function spark(t) {
+  const cs = CALLS.filter((c) => c.t === t), W = 100, H = 22;
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", height: H, "aria-hidden": "true" });
+  D.slots[t].forEach((lab, i) => {
+    const c = cs.find((x) => x.label === lab), x = 4 + i * 26;
+    if (!c) { svg.append(h("rect", { x, y: H - 3, width: 18, height: 2, fill: cssv("--line") })); return; }
+    const bh = Math.max(2, (c.sent / 10) * H);
+    svg.append(h("rect", { x, y: H - bh, width: 18, height: bh, rx: 2, fill: c.ar1 < 0 ? cssv("--nerv") : cssv("--conf"), "fill-opacity": 0.8 }));
+  });
+  return svg;
+}
+function drawPicker() {
+  $("#picker").replaceChildren(...TICKERS.map((t) => {
+    const cs = CALLS.filter((c) => c.t === t), avg = cs.reduce((s, c) => s + c.sent, 0) / cs.length;
+    return h("button", { class: "co", "aria-pressed": String(E.t === t), on: { click: () => { E.t = t; E.call = null; renderExplorer(); } } },
+      h("span", { class: "tk" }, t, h("span", { class: "note" }, avg.toFixed(1))),
+      h("span", { class: "nm" }, `${D.companies[t].name} · ${D.companies[t].sector}`), spark(t));
+  }));
+}
+function drawTimeline() {
+  const cs = CALLS.filter((c) => c.t === E.t);
+  $("#timeline").replaceChildren(...D.slots[E.t].map((lab) => {
+    const c = cs.find((x) => x.label === lab);
+    if (!c) return h("div", { class: "qcard missing" }, h("span", { class: "lab" }, lab), h("span", { class: "dt" }, "Transcript not available from the source, so not scored."));
+    const up = c.ar1 >= 0;
+    return h("button", { class: "qcard", style: { "--edge": up ? "var(--conf)" : "var(--nerv)" }, "aria-pressed": String(E.call === c), on: { click: () => openCall(c, false) } },
+      h("div", { class: "row" }, h("span", { class: "lab" }, c.label), h("span", { class: "dt" }, fdate(c.date))),
+      h("div", { class: "row" }, h("span", { class: "big" }, c.sent.toFixed(1)), h("span", { class: "pill " + (up ? "up" : "down") }, pct(c.ar1) + " day 1")),
+      h("span", { class: "dt" }, GUIDE[c.guid] || c.guid));
+  }));
+}
+function meter(v, max, color) { return h("div", { class: "meter" }, h("i", { style: { width: (v / max) * 100 + "%", background: color } })); }
+function drawDetail() {
+  const c = E.call, co = D.companies[c.t];
+  const left = h("div", {},
+    h("p", { class: "eyebrow" }, `${co.name} · ${c.label} · ${fdate(c.date)}`),
+    h("h3", { style: { marginTop: "6px" } }, `${c.sent >= 6.5 ? "Confident" : c.sent >= 5.5 ? "Measured" : "Nervous"} call, ${fmt(c.sentW)} vs. ${c.t}'s norm`),
+    h("div", { class: "metrics" },
+      h("div", { class: "metric" }, h("span", { class: "k" }, T("Sentiment", "sent"), " (0 to 10)"), h("span", { class: "v" }, c.sent.toFixed(1)), meter(c.sent, 10, "var(--accent)")),
+      h("div", { class: "metric" }, h("span", { class: "k" }, T("Q&A defensiveness", "def"), " (0 to 10)"), h("span", { class: "v" }, c.def.toFixed(1)), meter(c.def, 10, "var(--nerv)")),
+      h("div", { class: "metric", style: { gridColumn: "1 / -1" } }, h("span", { class: "k" }, "Tone mix"),
+        h("div", { class: "tone" },
+          h("span", { style: { width: c.pos + "%", background: "var(--conf)" } }, c.pos >= 12 ? `${c.pos}% positive` : ""),
+          h("span", { style: { width: c.neu + "%", background: "var(--mid)" } }, c.neu >= 12 ? `${c.neu}% neutral` : ""),
+          h("span", { style: { width: c.caut + "%", background: "var(--nerv)" } }, c.caut >= 10 ? `${c.caut}% cautious` : ""))),
+      h("div", { class: "metric" }, h("span", { class: "k" }, "Hedge words"), h("span", { class: "v" }, `${c.hedge}`), h("span", { class: "note" }, c.hedge ? Object.entries(c.hedgeWords).map(([w, n]) => `${w}${n > 1 ? " ×" + n : ""}`).join(", ") : "none of the ten tracked words")),
+      h("div", { class: "metric" }, h("span", { class: "k" }, "Transcript length"), h("span", { class: "v" }, c.words.toLocaleString()), h("span", { class: "note" }, "words")),
+    ),
+    h("div", { class: "tags" },
+      h("span", { class: "pill " + (c.guid === "raised" ? "up" : c.guid === "lowered" || c.guid === "withdrawn" ? "down" : "") }, GUIDE[c.guid] || c.guid),
+      h("span", { class: "pill" }, CAPEX[c.capex] || c.capex), h("span", { class: "pill" }, SPEC[c.spec] || c.spec)),
+    h("div", { class: "reaction" },
+      h("p", { class: "eyebrow", style: { marginBottom: "8px" } }, `Market reaction · ${c.timing === "after_close" ? "after-close call, day 1 = " : "pre-market call, day 1 = "}${fdate(c.day0)}`),
+      h("table", {},
+        h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", {}, "Day 1"), h("th", {}, "Days 1 to 5"))),
+        h("tbody", {},
+          h("tr", {}, h("td", {}, c.t), h("td", {}, pct(c.ret1)), h("td", {}, pct(c.ret5))),
+          h("tr", {}, h("td", {}, "S&P 500 (SPY)"), h("td", {}, pct(c.mkt1)), h("td", {}, pct(c.mkt5))),
+          c.epsAct != null ? h("tr", {}, h("td", {}, T("EPS vs. consensus", "surprise")), h("td", {}, `${c.epsAct.toFixed(2)} vs ${c.epsEst.toFixed(2)}`), h("td", { class: c.epsSurp < 0 ? "nerv" : "conf" }, (c.epsSurp >= 0 ? "beat " : "miss ") + Math.abs(c.epsSurp).toFixed(1) + "%")) : null,
+          h("tr", { class: "ex" }, h("td", {}, "Excess return"), h("td", { class: c.ar1 < 0 ? "nerv" : "conf" }, pct(c.ar1)), h("td", { class: c.ar5 < 0 ? "nerv" : "conf" }, pct(c.ar5)))))),
+  );
+  const right = h("div", {},
+    h("p", { class: "eyebrow" }, "Most cautious passages, as quoted by the model"),
+    h("div", { class: "quotes" }, ...c.quotes.map((q) => h("blockquote", {}, "“" + q.q + "”", h("footer", {}, q.who || "Speaker not identified")))),
+    h("div", { class: "shift" }, h("p", { class: "eyebrow" }, "Biggest shift in framing vs. the prior quarter"), h("p", {}, c.shift)),
+    c.url ? h("p", { class: "src" }, "Full transcript: ", h("a", { href: c.url, target: "_blank", rel: "noopener" }, "The Motley Fool")) : null,
+  );
+  $("#detail").replaceChildren(h("div", { class: "detail" }, left, right));
+}
+function renderExplorer() {
+  if (!E.call || E.call.t !== E.t) {
+    const cs = CALLS.filter((c) => c.t === E.t).sort((a, b) => a.date.localeCompare(b.date));
+    E.call = cs[cs.length - 1];
+  }
+  drawPicker(); drawTimeline(); drawDetail();
+}
+function openCall(c, scroll) {
+  E.t = c.t; E.call = c; renderExplorer();
+  try { history.replaceState(null, "", "#" + callId(c)); } catch (e) { location.hash = callId(c); }
+  if (scroll) $("#explorer").scrollIntoView({ block: "start" });
+}
+
+/* ---------- Heatmap ---------- */
+function drawHeat() {
+  const seasons = ["Dec to Feb", "Mar to May", "Jun to Aug", "Sep to Nov"];
+  const all = CALLS.map((c) => c.sent), lo = Math.min(...all), hi = Math.max(...all);
+  const mid = [...all].sort((a, b) => a - b)[Math.floor(all.length / 2)];
+  const kids = [h("div", { class: "h" }, ""), ...seasons.map((s, i) => h("div", { class: "h" }, `Season ${i + 1} · ${s}`))];
+  TICKERS.forEach((t) => {
+    kids.push(h("div", { class: "rowlab" }, t));
+    D.slots[t].forEach((lab) => {
+      const c = CALLS.find((x) => x.t === t && x.label === lab);
+      if (!c) { kids.push(h("div", { class: "cell empty" }, `${lab} · no transcript`)); return; }
+      const k = c.sent >= mid ? (c.sent - mid) / (hi - mid) : (mid - c.sent) / (mid - lo);
+      const col = c.sent >= mid ? "var(--conf)" : "var(--nerv)";
+      kids.push(h("button", { class: "cell", style: { background: `color-mix(in oklab, ${col} ${Math.round(10 + k * 62)}%, var(--surface))` }, title: `${t} ${lab}`, on: { click: () => openCall(c, true) } },
+        h("span", { class: "s" }, c.sent.toFixed(1)), h("span", { class: "r" }, `${lab} · ${pct(c.ar1)}`)));
+    });
+  });
+  $("#heat").replaceChildren(...kids);
+}
+
+/* ---------- Forest plot ---------- */
+const R = { h: "1" };
+function drawForest() {
+  const rows = D.robust.filter((r) => r.y === "ar_" + R.h + "d");
+  const W = 760, rh = 26, m = { l: 230, r: 120, t: 26, b: 34 }, H = m.t + m.b + rows.length * rh;
+  const lo = Math.min(0, ...rows.map((r) => r.lo)), hi = Math.max(...rows.map((r) => r.hi));
+  const X = (v) => m.l + (W - m.l - m.r) * (v - lo) / (hi - lo);
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, style: "min-width:600px", role: "img", "aria-label": "Robustness of the within-company slope" });
+  niceTicks(lo, hi, 6).forEach((v) => {
+    svg.append(h("line", { x1: X(v), x2: X(v), y1: m.t - 6, y2: H - m.b, stroke: cssv("--line") }));
+    svg.append(h("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, pp(v, Number.isInteger(+(v * 100).toFixed(6)) ? 0 : 1)));
+  });
+  svg.append(h("line", { x1: X(0), x2: X(0), y1: m.t - 6, y2: H - m.b, stroke: cssv("--mid"), "stroke-width": 1.5 }));
+  svg.append(h("text", { x: W - m.r + 10, y: m.t - 10 }, "p (perm.)"));
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, main = r.model === "all calls";
+    const crosses = r.lo <= 0;
+    const col = main ? cssv("--accent") : crosses ? cssv("--mid") : cssv("--ink");
+    if (main) svg.append(h("rect", { x: 0, y: y - rh / 2, width: W, height: rh, fill: cssv("--sunk") }));
+    svg.append(h("text", { x: 8, y: y + 4, style: `font-size:11.5px;${main ? "font-weight:600" : ""}` }, `${r.model} (n=${r.n})`));
+    svg.append(h("line", { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: col, "stroke-width": 2 }));
+    svg.append(h("circle", { cx: X(r.coef), cy: y, r: main ? 6 : 4.5, fill: col }));
+    svg.append(h("text", { x: W - m.r + 10, y: y + 4 }, r.perm != null ? permfmt(r.perm) : `${pfmt(r.p)}*`));
+  });
+  $("#forest").replaceChildren(h("div", { class: "chart" }, svg));
+  const n = rows.filter((r) => r.lo > 0).length;
+  $("#robNote").textContent = `${n} of ${rows.length} intervals stay above zero. * guidance control reports the regression p, not a permutation p.`;
+}
+
+/* ---------- Earnings-surprise control ---------- */
+const SU = { h: "1" };
+function drawSurprise() {
+  const NAMES = {
+    "tone only (baseline)": "Tone only (headline test)",
+    "tone, controlling for surprise": "+ EPS surprise",
+    "tone, controlling for surprise rank": "+ EPS surprise (rank)",
+    "tone, controlling for surprise and guidance": "+ EPS surprise + guidance",
+    "tone, controlling for surprise, one-off EPS calls dropped": "+ EPS surprise, 2 one-offs dropped",
+  };
+  const rows = D.surprise.filter((r) => r.y === "ar_" + SU.h + "d" && NAMES[r.model]);
+  const W = 660, rh = 40, m = { l: 262, r: 74, t: 26, b: 34 }, H = m.t + m.b + rows.length * rh;
+  const lo = Math.min(0, ...rows.map((r) => r.lo)), hi = Math.max(...rows.map((r) => r.hi));
+  const X = (v) => m.l + (W - m.l - m.r) * (v - lo) / (hi - lo);
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, style: "min-width:520px", role: "img", "aria-label": "Tone slope with and without an earnings-surprise control" });
+  niceTicks(lo, hi, 5).forEach((v) => {
+    svg.append(h("line", { x1: X(v), x2: X(v), y1: m.t - 6, y2: H - m.b, stroke: cssv("--line") }));
+    svg.append(h("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, pp(v, Number.isInteger(+(v * 100).toFixed(6)) ? 0 : 1)));
+  });
+  svg.append(h("line", { x1: X(0), x2: X(0), y1: m.t - 6, y2: H - m.b, stroke: cssv("--mid"), "stroke-width": 1.5 }));
+  svg.append(h("text", { x: W - m.r + 8, y: m.t - 10 }, "perm. p"));
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, base = i === 0;
+    const col = base ? cssv("--accent") : r.lo > 0 ? cssv("--conf") : cssv("--mid");
+    svg.append(h("text", { x: 4, y: y + 4, style: `font-size:12px;${base ? "font-weight:700" : ""}` }, NAMES[r.model]));
+    svg.append(h("line", { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: col, "stroke-width": 2.5 }));
+    svg.append(h("circle", { cx: X(r.coef), cy: y, r: 6, fill: col }));
+    svg.append(h("text", { x: X(r.coef), y: y - 10, "text-anchor": "middle", style: "font-size:10.5px" }, pp(r.coef, 1)));
+    svg.append(h("text", { x: W - m.r + 8, y: y + 4 }, permfmt(r.perm)));
+  });
+  $("#surpChart").replaceChildren(h("div", { class: "chart" }, svg));
+}
+function drawSurpriseSide() {
+  const S2 = D.surpSummary, so = D.surprise.find((r) => r.y === "ar_1d" && r.model === "surprise only");
+  const ctl = D.surprise.find((r) => r.y === "ar_1d" && r.model === "tone, controlling for surprise");
+  const rows = [
+    [["Tone slope, ", T("controlled", "surprise")], `${pp(ctl.coef)}, ${pEq(ctl.perm)}`],
+    ["Tone vs. surprise correlation", (S2.within_r_sentiment_surprise < 0 ? MINUS : "") + Math.abs(S2.within_r_sentiment_surprise).toFixed(2)],
+    ["Surprise alone, p-value", pfmt(so.p)],
+    [[T("R²", "r2"), ": company only"], S2.r2_fe_only.toFixed(2)],
+    [["+ EPS surprise"], S2.r2_fe_surprise.toFixed(2)],
+    [["+ EPS surprise + tone"], S2.r2_fe_surprise_tone.toFixed(2)],
+    ["Calls that beat consensus", `${Math.round(S2.share_beat * S2.n)} of ${S2.n}`],
+  ];
+  $("#surpKv").replaceChildren(...rows.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+  $("#surpNote").textContent = `Tone and the EPS surprise are almost unrelated within each company (r = ${S2.within_r_sentiment_surprise.toFixed(2)}), so the slope barely moves when the surprise is added. Tone explains about ${Math.round(S2.partial_r2_tone_given_surprise * 100)}% of the next-day variation the surprise leaves unexplained.`;
+}
+
+/* ---------- Boot ---------- */
+function drawAll() { drawTape(); drawScatter(); drawTerciles(); drawSurprise(); drawHeat(); drawForest(); renderExplorer(); }
+function fromHash() {
+  const id = location.hash.slice(1);
+  const c = CALLS.find((x) => callId(x) === id);
+  if (c) { E.t = c.t; E.call = c; renderExplorer(); }
+}
+drawStats(); drawChips(); drawCorr();
+bindSeg([["v-within", "within"], ["v-pooled", "pooled"]], "view", S, drawScatter);
+bindSeg([["h-1", "1"], ["h-5", "5"]], "h", S, drawScatter);
+bindSeg([["r-1", "1"], ["r-5", "5"]], "h", R, drawForest);
+bindSeg([["s-1", "1"], ["s-5", "5"]], "h", SU, drawSurprise);
+drawSurpriseSide();
+drawAll();
+fromHash();
+window.addEventListener("hashchange", fromHash);
+let rz, lastW = innerWidth; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== lastW) { lastW = innerWidth; drawTape(); drawScatter(); } }, 150); });
+// Colors come from CSS variables, so redraw the SVG charts when the theme changes.
+const mq = matchMedia("(prefers-color-scheme: dark)");
+(mq.addEventListener ? mq.addEventListener("change", drawAll) : mq.addListener(drawAll));
+new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+{ const t0 = D.terciles[0], t2 = D.terciles[2];
+  const ctl = D.surprise.find((r) => r.y === "ar_1d" && r.model === "tone, controlling for surprise");
+  $("#tldrBut").replaceChildren(`It holds after controlling for the EPS surprise (${pp(ctl.coef)} per point, permutation ${pEq(ctl.perm)}), so tone is not just a proxy for the beat. Still, it is 34 calls, so treat it as a promising first result, not a trading signal.`);
+  $("#tldrAns").replaceChildren(h("b", {}, "Yes, in this sample. "), `Calls in the most nervous third were followed by an average next-day move of ${pct(t0.ar1)} against the S&P 500, and ${Math.round(t0.neg * t0.n)} of ${t0.n} fell. The most confident third averaged ${pct(t2.ar1)}.`); }
+$("#cavN").textContent = `${D.summary.n_calls} calls is small. The smallest correlation this sample can reliably detect is about ${D.summary.min_detectable_spearman_80pct_power.toFixed(2)}, far larger than effects in published research, so the result needs a bigger sample before anyone trades on it.`;
+if (REPO_URL) {
+  $("#ghLink").href = REPO_URL;
+  $("#ghFoot").replaceChildren(h("a", { href: REPO_URL, target: "_blank", rel: "noopener" }, "Code and data on GitHub"));
+} else {
+  $("#ghFoot").textContent = "Code and data: repository link coming soon.";
+}
+</script>

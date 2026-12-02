@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# Full transcript text and the prompts that embed it are third-party content: fetch locally, do not commit.
+data/transcripts/*.txt
+data/prompts/
+# Raw price history is re-downloaded by prices_returns.py.
+data/prices/
+# Local preview build
+site/artifact.html
+.vercel
+docs/case_study.html
+scoring_prompt.txt

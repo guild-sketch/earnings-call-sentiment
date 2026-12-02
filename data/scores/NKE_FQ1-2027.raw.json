@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 3.6,
+  "tone_breakdown": {
+    "positive": 30,
+    "neutral": 30,
+    "cautious": 40
+  },
+  "hedge_word_count": 2,
+  "guidance_direction": "lowered",
+  "capex_tone": "decelerating",
+  "q_and_a_defensiveness_score": 5.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "our NIKE Performance business is not yet large enough to offset the pressure we're seeing in NIKE Sportswear, Jordan Brand and Greater China",
+      "context": "Despite that progress, our NIKE Performance business is not yet large enough to offset the pressure we're seeing in NIKE Sportswear, Jordan Brand and Greater China. We're taking deliberate actions to strengthen those businesses, but realizing the full benefit of those efforts will take time.",
+      "speaker": "Elliott Hill",
+      "timestamp": null
+    },
+    {
+      "quote": "the guidance range that I just provided to you assumes that China actually gets worse from a revenue perspective for the balance of this year",
+      "context": "But from a specific guidance perspective, we -- the guidance range that I just provided to you assumes that China actually gets worse from a revenue perspective for the balance of this year, and that's because of some of the actions we're taking today",
+      "speaker": "David Denton",
+      "timestamp": null
+    },
+    {
+      "quote": "we're going to experience some -- as you described it, some additional pain",
+      "context": "So yes, we're going to experience some -- as you described it, some additional pain. But I think that -- and that's going to be through the balance of this year and probably bleed in a little bit into fiscal '28 as well.",
+      "speaker": "David Denton",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus the supplied prior transcript (FQ3-2026, two quarters back; the FQ4-2026 transcript was unavailable), the framing shifted from completing Win Now actions by calendar year-end with gross margin and earnings inflecting to a new CFO's 'pain before gain' reset, with FY27 revenue now expected to decline high single digits, EBIT to fall faster, China to get worse, Jordan Brand added as a problem area, and a new $2.5B Pace cost program whose savings land mostly in FY29-FY30."
+}

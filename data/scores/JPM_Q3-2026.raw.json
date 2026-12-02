@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 6.0,
+  "tone_breakdown": {
+    "positive": 37,
+    "neutral": 36,
+    "cautious": 27
+  },
+  "hedge_word_count": 4,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 3.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "evolving market conditions have recently slowed activity a bit, so we will have to see how the quarter develops.",
+      "context": "across products, notably in advisory. While our outlook remains constructive, supported by ongoing client engagement, evolving market conditions have recently slowed activity a bit, so we will have to see how the quarter develops. Markets, fixed income was down 4% year on year, lower revenues in commodities, rates, and",
+      "speaker": "Jeremy Barnum",
+      "timestamp": null
+    },
+    {
+      "quote": "we are tightening up a little bit credit. I think some of the credit terms have got a little bit loose.",
+      "context": "do? Thank you. James Dimon: I am not gonna give you very specific stuff, but we are tightening up a little bit credit. I think some of the credit terms have got a little bit loose. And you have heard us talk about that before and other people. Know, a little",
+      "speaker": "James Dimon",
+      "timestamp": null
+    },
+    {
+      "quote": "that is not the same as saying that we would be immune to a major change in sentiment in the AI space.",
+      "context": "our exposures are still quite modest in the context of our overall wholesale exposure, but that is not the same as saying that we would be immune to a major change in sentiment in the AI space. I think I would be surprised if anyone, frankly, was immune to that. This point.",
+      "speaker": "Jeremy Barnum",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus Q2-2026's raise-everything 'close to as good as it gets' framing, management now positions for a rising-rate environment (hikes in the forward curve, deposit migration pressure, a 2027 NII central case flagged as unusually uncertain), says it is tightening credit, and cuts buybacks to keep dry powder."
+}

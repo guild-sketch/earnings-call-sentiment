@@ -1,0 +1,13 @@
+{
+  "ticker": "AAPL",
+  "label": "FQ1-2026",
+  "company": "Apple",
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/apple-aapl-q1-2026-earnings-call-transcript/",
+  "call_date": "2026-01-29",
+  "call_time_et": "17:00",
+  "url_publish_date": "2026-01-29",
+  "words": 8356,
+  "qa_words": 5296,
+  "has_qa": true,
+  "status": "ok"
+}

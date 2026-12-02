@@ -1,0 +1,11 @@
+{
+  "n_calls": 34,
+  "n_companies": 10,
+  "min_detectable_spearman_80pct_power": 0.465,
+  "confident_minus_nervous_ar_1d": 0.050077837931086264,
+  "welch_t": 2.0678682447019776,
+  "welch_p": 0.0557850459196978,
+  "sentiment_sd_between_company": 0.9056151991264774,
+  "sentiment_sd_within_company": 0.48772819057215455,
+  "hedge_llm_vs_code_spearman": 1.0
+}

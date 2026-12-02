@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 5.8,
+  "tone_breakdown": {
+    "positive": 36,
+    "neutral": 38,
+    "cautious": 26
+  },
+  "hedge_word_count": 5,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "accelerating",
+  "q_and_a_defensiveness_score": 4.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "that would present a significant challenge, clearly.",
+      "context": "us. And in a world where price controls make it no longer a good business, that would present a significant challenge, clearly. Beyond that, you know, the way we actually respond would have a lot to do",
+      "speaker": "Jeremy Barnum",
+      "timestamp": null
+    },
+    {
+      "quote": "Geopolitical is an enormous amount of risk.",
+      "context": "to redeploy capital. But the backdrop is also important, but the time tables are different. Geopolitical is an enormous amount of risk. I don't have to go through each part of it. It's just a big matter",
+      "speaker": "Jamie Dimon",
+      "timestamp": null
+    },
+    {
+      "quote": "it's more negative than positive, meaning downgrades are exceeding upgrades.",
+      "context": "that at the margin, and it's a very small margin, I would point out, but it's more negative than positive, meaning downgrades are exceeding upgrades. By a little bit. And we did make some, you know, parameter updates to assume",
+      "speaker": "Jeremy Barnum",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, but judging from management's own comparisons within this call, the framing moved toward defending a sharply higher 2026 expense base (about $105 billion) and fielding new policy risk from a proposed credit card APR cap, while consumer deposit growth expectations stayed below earlier Investor Day levels."
+}

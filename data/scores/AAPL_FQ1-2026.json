@@ -1,0 +1,53 @@
+{
+  "ticker": "AAPL",
+  "label": "FQ1-2026",
+  "call_date": "2026-01-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+    "overall_sentiment_score": 7.4,
+    "tone_breakdown": {
+      "positive": 70,
+      "neutral": 20,
+      "cautious": 10
+    },
+    "hedge_word_count": 0,
+    "guidance_direction": "reaffirmed",
+    "capex_tone": "maintained",
+    "q_and_a_defensiveness_score": 5.0,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "We are currently constrained, and at this point, it is difficult to predict when supply and demand will balance. The constraints that we have are driven by the availability of the advanced nodes",
+        "speaker": "Timothy D. Cook",
+        "timestamp": null
+      },
+      {
+        "quote": "Beyond Q2, but we do continue to see market pricing for memory increasing significantly. As always, we will look at a range of options to deal with that.",
+        "speaker": "Timothy D. Cook",
+        "timestamp": null
+      },
+      {
+        "quote": "I mean, there are different levers that we can push, and who knows how successful they will be, but there is just a range of options.",
+        "speaker": "Timothy D. Cook",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on management's in-call comparisons: the cautionary framing moved from last quarter's difficult Mac compare to a demand-driven 'supply chase' on advanced-node SoC capacity plus rising memory prices, which had minimal December impact but are flagged as a growing gross-margin pressure from the March quarter onward."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 0,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 7.0,
+  "tone_breakdown": {
+    "positive": 60,
+    "neutral": 22,
+    "cautious": 18
+  },
+  "hedge_word_count": 8,
+  "guidance_direction": "raised",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 3.0,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "Cost pressures have accelerated, and all of this has an impact on many consumers.",
+      "context": "First, the global operating environment continues to evolve. Geopolitical disruptions affect several parts of the world. Cost pressures have accelerated, and all of this has an impact on many consumers.",
+      "speaker": "Henrique Braun",
+      "timestamp": null
+    },
+    {
+      "quote": "I think the underlying pressure across the consumer landscape is there, and I think it will be there for the rest of the year as we go into 2027.",
+      "context": "While our own business continues to have a lot of momentum across those channels, I think the underlying pressure across the consumer landscape is there, and I think it will be there for the rest of the year as we go into 2027.",
+      "speaker": "John Murphy",
+      "timestamp": null
+    },
+    {
+      "quote": "we lost value share in a few key markets in Western Europe",
+      "context": "For the quarter, we grew volume, but we lost value share in a few key markets in Western Europe, and we are taking actions to improve performance.",
+      "speaker": "Henrique Braun",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Compared with Q1-2026 (two quarters back; the Q2-2026 transcript was unavailable), when commodity costs were called manageable and the main risk was Middle East-driven uncertainty that might change the outlook, management now cites accelerated, elevated logistics and transportation cost pressures, expected Q4 destocking and a 2027 currency headwind, even as 5% volume growth let it move guidance to 'at least' floors."
+}

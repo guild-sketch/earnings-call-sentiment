@@ -1,0 +1,14 @@
+{
+  "ticker": "XOM",
+  "label": "Q3-2026",
+  "company": "ExxonMobil",
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/exxonmobil-xom-q3-2026-earnings-call-transcript/",
+  "call_date": "2026-10-30",
+  "call_time_et": "09:30",
+  "url_publish_date": "2026-10-30",
+  "words": 9269,
+  "qa_words": 7739,
+  "has_qa": true,
+  "status": "ok",
+  "call_time_source": "company_schedule"
+}

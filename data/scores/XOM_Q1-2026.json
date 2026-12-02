@@ -1,0 +1,56 @@
+{
+  "ticker": "XOM",
+  "label": "Q1-2026",
+  "call_date": "2026-05-01",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 5.5,
+    "tone_breakdown": {
+      "positive": 45,
+      "neutral": 25,
+      "cautious": 30
+    },
+    "hedge_word_count": 3,
+    "guidance_direction": "reaffirmed",
+    "capex_tone": "maintained",
+    "q_and_a_defensiveness_score": 4.5,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "While the financial impact in the region is real",
+        "context": "We are proud to stand beside them during these very difficult times. While the financial impact in the region is real, what is even more real is the daily threat our colleagues and partners have been living under.",
+        "speaker": "Darren Woods",
+        "timestamp": null
+      },
+      {
+        "quote": "the repair time will be anywhere between three and five years",
+        "context": "That will be about 3% of our global production, and Cutter Energy came out very early on and said the repair time will be anywhere between three and five years.",
+        "speaker": "Darren Woods",
+        "timestamp": null
+      },
+      {
+        "quote": "Part of the challenge in the early numbers is the unknown variables we are working through with Cutter Energy",
+        "context": "Part of the challenge in the early numbers is the unknown variables we are working through with Cutter Energy around what exactly our options are and what we can do.",
+        "speaker": "Darren Woods",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Versus Q4-2025's confident transformation-and-growth narrative, management shifted to crisis framing around the Middle East conflict and Strait closure, disclosing damaged Qatar LNG trains (about 3% of global production, three-to-five-year repair) and leaning on portfolio diversity, refinery flexibility and trading to argue resilience."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 3,
+  "hedge_word_breakdown_code": {
+    "challenging": 1,
+    "headwinds": 0,
+    "softness": 0,
+    "uncertainty": 2,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "overall_sentiment_score": 7.7,
+  "tone_breakdown": {
+    "positive": 60,
+    "neutral": 27,
+    "cautious": 13
+  },
+  "hedge_word_count": 1,
+  "guidance_direction": "raised",
+  "capex_tone": "accelerating",
+  "q_and_a_defensiveness_score": 3.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "we'll spend a lot of CapEx and encounter free cash flow headwinds until these data centers come online, can be monetized, and we get a few years into these servers being utilized.",
+      "speaker": "Andy Jassy",
+      "timestamp": null
+    },
+    {
+      "quote": "The higher cost of memory pushing this number up from our prior estimate of about $200 billion. Even at that amount, we will still not have enough capacity to meet all the demand we have in 2026",
+      "speaker": "Andy Jassy",
+      "timestamp": null
+    },
+    {
+      "quote": "even as we face heightened transportation costs driven by fuel inflation from the conflict in the Middle East and higher line haul rates from driver capacity limitations.",
+      "speaker": "Brian Olsavsky",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (Q1-2026), management raised 2026 cash capex from about $200 billion to about $220 billion on higher memory costs and reframed AWS from a few-hundred-billion-dollar opportunity to a potential trillion-dollar revenue business, backed by explicit server break-even and useful-life math."
+}

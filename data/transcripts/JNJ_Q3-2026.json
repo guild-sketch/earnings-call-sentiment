@@ -1,0 +1,14 @@
+{
+  "ticker": "JNJ",
+  "label": "Q3-2026",
+  "company": "Johnson & Johnson",
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/10/13/jj-jnj-q3-2026-earnings-call-transcript/",
+  "call_date": "2026-10-13",
+  "call_time_et": "08:30",
+  "url_publish_date": "2026-10-13",
+  "words": 9684,
+  "qa_words": 9659,
+  "has_qa": true,
+  "status": "ok",
+  "call_time_source": "company_schedule"
+}

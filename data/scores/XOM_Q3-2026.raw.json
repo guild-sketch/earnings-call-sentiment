@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 6.8,
+  "tone_breakdown": {
+    "positive": 55,
+    "neutral": 25,
+    "cautious": 20
+  },
+  "hedge_word_count": 3,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 3.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "conflict in the Middle East continued to create uncertainty across the region and beyond",
+      "context": "In the third quarter, conflict in the Middle East continued to create uncertainty across the region and beyond, disrupting trade flows and constraining supplies of crude, diesel, gasoline",
+      "speaker": "Darren Woods",
+      "timestamp": null
+    },
+    {
+      "quote": "it will take certainly well through next year before we see things getting back closer to normal, but it could be longer than that, frankly",
+      "context": "My guess would be it will take certainly well through next year before we see things getting back closer to normal, but it could be longer than that, frankly.",
+      "speaker": "Darren Woods",
+      "timestamp": null
+    },
+    {
+      "quote": "that today is certainly impacting us in the short-term",
+      "context": "So our expectation is with time, we'll start to see the sales revenue catch up with the production numbers, but that today is certainly impacting us in the short-term.",
+      "speaker": "Darren Woods",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Compared with Q1-2026 (two quarters back; the Q2-2026 transcript was unavailable), when the Middle East conflict was framed as an acute disruption requiring damage assessment, management now treats the prolonged disruption as a backdrop its refining and trading scale is monetizing, and pivots to shareholder-return certainty (4% dividend increase, $20B 2027 buyback) and taking operatorship in Papua and Rovuma LNG."
+}

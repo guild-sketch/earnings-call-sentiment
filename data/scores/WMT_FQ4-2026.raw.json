@@ -1,0 +1,31 @@
+{
+  "overall_sentiment_score": 6.7,
+  "tone_breakdown": {
+    "positive": 55,
+    "neutral": 32,
+    "cautious": 13
+  },
+  "hedge_word_count": 6,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 2.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "but there are certainly indicators out there, whether it be a hiring recession or maybe subdued consumer sentiment, student loan delinquencies, things like that, that make you wanna be more balanced",
+      "speaker": "John David Rainey",
+      "timestamp": null
+    },
+    {
+      "quote": "Our goal is to outperform this guidance. But we believe it's prudent to start the year with a level of conservatism given the backdrop is still somewhat unstable.",
+      "speaker": "John David Rainey",
+      "timestamp": null
+    },
+    {
+      "quote": "For households earning below $50,000, we continue to see that wallets are stretched. And in some cases, people are managing spending paycheck to paycheck.",
+      "speaker": "John Furner",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on in-call comparisons: management pivoted from a year framed by absorbing one-off profit headwinds (claims expense, tariffs) to framing FY27 around platform-driven margin expansion, citing the first SG&A leverage 'in a while' in Q4 while deliberately guiding conservatively against a 'somewhat unstable' backdrop."
+}

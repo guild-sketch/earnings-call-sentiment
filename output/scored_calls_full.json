@@ -1,0 +1,1846 @@
+[
+ {
+  "ticker": "AAPL",
+  "label": "FQ1-2026",
+  "call_date": "2026-01-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 7.4,
+   "tone_breakdown": {
+    "positive": 70,
+    "neutral": 20,
+    "cautious": 10
+   },
+   "hedge_word_count": 0,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 5.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "We are currently constrained, and at this point, it is difficult to predict when supply and demand will balance. The constraints that we have are driven by the availability of the advanced nodes",
+     "speaker": "Timothy D. Cook",
+     "timestamp": null
+    },
+    {
+     "quote": "Beyond Q2, but we do continue to see market pricing for memory increasing significantly. As always, we will look at a range of options to deal with that.",
+     "speaker": "Timothy D. Cook",
+     "timestamp": null
+    },
+    {
+     "quote": "I mean, there are different levers that we can push, and who knows how successful they will be, but there is just a range of options.",
+     "speaker": "Timothy D. Cook",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on management's in-call comparisons: the cautionary framing moved from last quarter's difficult Mac compare to a demand-driven 'supply chase' on advanced-node SoC capacity plus rising memory prices, which had minimal December impact but are flagged as a growing gross-margin pressure from the March quarter onward."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "AAPL",
+  "label": "FQ2-2026",
+  "call_date": "2026-04-30",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.0,
+   "tone_breakdown": {
+    "positive": 65,
+    "neutral": 22,
+    "cautious": 13
+   },
+   "hedge_word_count": 1,
+   "guidance_direction": "raised",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 4.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "We said it would be a bit more in the March quarter, and we did see higher memory costs in the March quarter, and they were partially offset by benefits from carry-in inventory that we had. For the June quarter\u2014and what is embedded in the guidance that Kevan went through earlier\u2014we expect significantly higher memory costs.",
+     "speaker": "Timothy D. Cook",
+     "timestamp": null
+    },
+    {
+     "quote": "I can tell you that beyond the June quarter, we believe memory costs will drive an increasing impact on our business, and we will continue to evaluate this.",
+     "speaker": "Timothy D. Cook",
+     "timestamp": null
+    },
+    {
+     "quote": "We are not at the point where we are saying this is going to end anytime soon. It is not because of a problem per se, other than we undercalled demand",
+     "speaker": "Timothy D. Cook",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus FQ1-2026, memory moved from a 'minimal' December impact expected to be 'a bit more' in March to 'significantly higher memory costs' in June with an 'increasing impact' beyond, alongside a new leadership/capital frame (CEO transition to John Ternus and dropping the net-cash-neutral target)."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 1,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "AAPL",
+  "label": "FQ3-2026",
+  "call_date": "2026-07-30",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.0,
+   "tone_breakdown": {
+    "positive": 55,
+    "neutral": 25,
+    "cautious": 20
+   },
+   "hedge_word_count": 6,
+   "guidance_direction": "lowered",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "On the pricing front, we reluctantly raised prices, I would say. We did it because we're in what I would characterize as a 100-year flood on the memory pricing, with exponential increases in memory prices.",
+     "speaker": "Tim Cook",
+     "timestamp": null
+    },
+    {
+     "quote": "However, with less flexibility in supply chain, we expect the impact from the supply constraints to increase significantly sequentially.",
+     "speaker": "Tim Cook",
+     "timestamp": null
+    },
+    {
+     "quote": "If you look beyond September, we see the market pricing for memory continuing to increase, which could drive an increasing impact on our business, and we're continuing to evaluate this.",
+     "speaker": "Tim Cook",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus FQ2-2026, supply constraints went from mainly a Mac issue alongside a 14-17% growth guide to constraints 'increasing significantly' across iPhone, Mac and iPad with a 9-11% guide, and the memory response went from 'a range of options' to having 'reluctantly raised prices' in what Cook called a '100-year flood'."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 6,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 5,
+   "softness": 1,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "AAPL",
+  "label": "FQ4-2026",
+  "call_date": "2026-11-02",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 5.6,
+   "tone_breakdown": {
+    "positive": 52,
+    "neutral": 26,
+    "cautious": 22
+   },
+   "hedge_word_count": 6,
+   "guidance_direction": "lowered",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 5.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Yes. Let me give you an overall view on memory. What we're seeing with memory pricing right now is unprecedented. And as we said earlier in the September quarter, we did see higher memory costs",
+     "speaker": "John Ternus",
+     "timestamp": null
+    },
+    {
+     "quote": "This includes primarily the impact of higher memory costs as well as some costs related to the ramp of Siri AI. We expect operating expenses to be between $20.4 billion and $20.8 billion.",
+     "speaker": "Kevan Parekh",
+     "timestamp": null
+    },
+    {
+     "quote": "And so as we talked about, we expect the memory costs to continue to be a challenge for us as we look in the December quarter, and our guide contemplates that right now.",
+     "speaker": "Kevan Parekh",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus FQ3-2026, the binding constraint shifted from advanced-node SoC capacity (now described as easing with the move to 2-nanometer) to memory itself, now called 'unprecedented' and driving both Mac/iPad supply limits and a 45-46% gross-margin guide that also absorbs Siri AI ramp costs, under a new CEO."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 6,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 6,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "AMZN",
+  "label": "Q1-2026",
+  "call_date": "2026-04-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.3,
+   "tone_breakdown": {
+    "positive": 60,
+    "neutral": 28,
+    "cautious": 12
+   },
+   "hedge_word_count": 0,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "where the CapEx growth meaningfully outpaces the revenue growth, the early years\u2019 free cash flow is challenged until these initial tranches of capacity are being monetized",
+     "speaker": "Andrew R. Jassy",
+     "timestamp": null
+    },
+    {
+     "quote": "I think everybody knows that the cost of components, particularly memory, has skyrocketed. We are in a stage where there is just not enough capacity for the amount of demand.",
+     "speaker": "Andrew R. Jassy",
+     "timestamp": null
+    },
+    {
+     "quote": "Third, our guidance anticipates higher transportation costs related to fuel inflation, which is partially offset by the recently implemented fuel- and logistics-related FBA surcharge.",
+     "speaker": "Brian T. Olsavsky",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (Q4-2025), the framing shifted from defending the roughly $200 billion capex plan's ROIC to showcasing the custom chips business (over $20 billion run rate, $50 billion if standalone, over $225 billion in Trainium commitments) while openly conceding early-years free cash flow is challenged and memory costs have skyrocketed."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "AMZN",
+  "label": "Q2-2026",
+  "call_date": "2026-07-30",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.7,
+   "tone_breakdown": {
+    "positive": 60,
+    "neutral": 27,
+    "cautious": 13
+   },
+   "hedge_word_count": 1,
+   "guidance_direction": "raised",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "we'll spend a lot of CapEx and encounter free cash flow headwinds until these data centers come online, can be monetized, and we get a few years into these servers being utilized.",
+     "speaker": "Andy Jassy",
+     "timestamp": null
+    },
+    {
+     "quote": "The higher cost of memory pushing this number up from our prior estimate of about $200 billion. Even at that amount, we will still not have enough capacity to meet all the demand we have in 2026",
+     "speaker": "Andy Jassy",
+     "timestamp": null
+    },
+    {
+     "quote": "even as we face heightened transportation costs driven by fuel inflation from the conflict in the Middle East and higher line haul rates from driver capacity limitations.",
+     "speaker": "Brian Olsavsky",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (Q1-2026), management raised 2026 cash capex from about $200 billion to about $220 billion on higher memory costs and reframed AWS from a few-hundred-billion-dollar opportunity to a potential trillion-dollar revenue business, backed by explicit server break-even and useful-life math."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 1,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "AMZN",
+  "label": "Q3-2026",
+  "call_date": "2026-10-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.8,
+   "tone_breakdown": {
+    "positive": 60,
+    "neutral": 26,
+    "cautious": 14
+   },
+   "hedge_word_count": 2,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "In fact, the outsized growth of AI puts margin pressure on the business as a whole because the margins are lower there.",
+     "speaker": "Brian Olsavsky",
+     "timestamp": null
+    },
+    {
+     "quote": "we expect to begin capitalizing certain costs in Q1 of next year, including production and launch costs. This is later than I've been predicting in earlier earnings calls.",
+     "speaker": "Brian Olsavsky",
+     "timestamp": null
+    },
+    {
+     "quote": "we generated $19.6 billion of revenue in Q3, up 12% year-over-year. Though there were some timing anomalies in this past quarter, we continue to be pleased",
+     "speaker": "Andy Jassy",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (Q2-2026), management moved from justifying capex to issuing explicit multi-year AWS targets (growth north of 40% in each of 2027 and 2028 and a trillion-dollar business in five to ten years) with meaningfully higher 2027 capex and external Trainium sales from late 2027, while adding a defensive explanation for ads growth decelerating to 12%."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 2,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 2,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "AMZN",
+  "label": "Q4-2025",
+  "call_date": "2026-02-05",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 6.8,
+   "tone_breakdown": {
+    "positive": 55,
+    "neutral": 30,
+    "cautious": 15
+   },
+   "hedge_word_count": 0,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 4.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "It certainly has a headwind from the investments in AI and the depreciation on that CapEx. But we also work very hard to offset that with efficiencies.",
+     "speaker": "Brian T. Olsavsky",
+     "timestamp": null
+    },
+    {
+     "quote": "This operating income includes three special charges, which reduced operating income by $2.4 billion. The first charge of $1.1 billion is for the resolution of tax disputes",
+     "speaker": "Brian T. Olsavsky",
+     "timestamp": null
+    },
+    {
+     "quote": "I think every provider would tell you, including us, that we could actually grow faster if we had all the supply that we could take.",
+     "speaker": "Andrew Jassy",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on in-call comparisons, the most material framing change is a commitment to roughly $200 billion of 2026 capex justified by AWS re-accelerating to 24% (fastest in thirteen quarters) and capacity being monetized as fast as it is installed."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "CAT",
+  "label": "Q1-2026",
+  "call_date": "2026-04-30",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.3,
+   "tone_breakdown": {
+    "positive": 55,
+    "neutral": 32,
+    "cautious": 13
+   },
+   "hedge_word_count": 2,
+   "guidance_direction": "raised",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 2.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Now on Slide 5, I'll provide an update on our outlook. While there is increased uncertainty due to geopolitical events and elevated energy prices, our end markets have been resilient. We are closely monitoring the environment, and we are not forecasting material impact to our 2026 outlook at this time.",
+     "speaker": "Joseph Creed",
+     "timestamp": null
+    },
+    {
+     "quote": "The year began a bit slower than we had anticipated, primarily due to timing as volume was affected by some short-term production delays. First quarter profit for Resource Industries decreased by 39% versus the prior year to $378 million. The segment's margin of 10.0% was a decrease of 700 basis points versus the prior year",
+     "speaker": "Andrew R. Bonfield",
+     "timestamp": null
+    },
+    {
+     "quote": "In EAME, Europe is expected to remain stable, supported by nonresidential construction and construction activity in Africa is projected to remain strong. While softening in the Middle East is anticipated, as of now, we expect the impact on EAME sales to users to be limited. In Asia/Pacific, outside of China, softer conditions are expected.",
+     "speaker": "Joseph Creed",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the Q4-2025 call's 2026 guide of growth around the top of the 5% to 7% range with large-engine capacity doubling, management raised 2026 growth to low double digits, lifted 2030 targets (6% to 9% CAGR, power generation more than 3x) and expanded large reciprocating engine capacity to nearly 3x 2024 levels, while adding a new caveat about geopolitical uncertainty and elevated energy prices."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 2,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 0,
+   "uncertainty": 1,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "CAT",
+  "label": "Q2-2026",
+  "call_date": "2026-08-04",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.8,
+   "tone_breakdown": {
+    "positive": 58,
+    "neutral": 31,
+    "cautious": 11
+   },
+   "hedge_word_count": 3,
+   "guidance_direction": "raised",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 2.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Sales to users increased in EAME due to strength in Europe and Africa, but were lower than we anticipated due to softness in the Middle East. In Asia Pacific, growth was driven by China, but softness outside of China kept the overall region below our expectations.",
+     "speaker": "Joseph Creed",
+     "timestamp": null
+    },
+    {
+     "quote": "Due to the increased sales and revenues outlook, full year adjusted operating profit margin will be higher than we expected in April. Excluding the expected IEEPA tariff recoveries, our full year adjusted operating margin would be near the bottom of the range at the higher sales level.",
+     "speaker": "Kyle Epley",
+     "timestamp": null
+    },
+    {
+     "quote": "As far as the margins on your other question, I think tariffs were a little better than maybe we expected. So you would expect that to continue. We might see a little pressure on freight in the back half and some of the costs, just everything going on in the world. But we're also installing capacity that puts pressure on depreciation",
+     "speaker": "Joseph Creed",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the Q1-2026 call's power-generation-led story, management framed 'broadening momentum' across all three segments, with Construction Industries sales to users accelerating to 22% on rental fleet loading and the new Major Projects fleet, full-year growth raised again to mid-to-high teens, and margins lifted by $392 million of IEEPA tariff recoveries."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 3,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 2,
+   "uncertainty": 1,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "CAT",
+  "label": "Q3-2026",
+  "call_date": "2026-10-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.6,
+   "tone_breakdown": {
+    "positive": 48,
+    "neutral": 34,
+    "cautious": 18
+   },
+   "hedge_word_count": 4,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 4.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "So we're not seeing anything different in the business that we would say would impact the fourth quarter, but it is hand to mouth, right? The teams are working really hard. We had a test cell go down for a little bit in the third quarter that we were able to overcome, but there's no slack in the system.",
+     "speaker": "Joseph Creed",
+     "timestamp": null
+    },
+    {
+     "quote": "At the same time, we are aware of potential headwinds presented by higher cost inflation, which we continue to monitor closely. For the fourth quarter, we anticipate moderate sales growth versus the prior year. As a reminder, we are lapping a strong quarter last year, which creates a tougher comparison this year.",
+     "speaker": "Kyle Epley",
+     "timestamp": null
+    },
+    {
+     "quote": "The sales are growing at a really good clip, which is a good thing, and we've been able to, as best we can keep up with customer demand, and it's a progressive target. So as our margins are going up, the target continues to increase. So we're kind of skipping along the bottom.",
+     "speaker": "Joseph Creed",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the Q2-2026 beat-and-raise, management shifted to an in-line-and-reaffirm posture, emphasizing execution constraints (capacity 'hand to mouth' with 'no slack in the system', Resource Industries ramp inefficiencies and commissioning delays), higher freight and cost inflation, only moderate fourth-quarter growth, and deferral of any 2027 commentary to January."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 4,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 2,
+   "uncertainty": 1,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "CAT",
+  "label": "Q4-2025",
+  "call_date": "2026-01-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 6.5,
+   "tone_breakdown": {
+    "positive": 50,
+    "neutral": 33,
+    "cautious": 17
+   },
+   "hedge_word_count": 6,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 2.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "As a reminder, the incremental tariffs we report are measured against the 2024 baseline year. For the full year, incremental tariff costs are expected to be around $2.6 billion, which is $800 million higher than incurred in 2025. If we did not take the actions we plan to take in 2026, this bill would be around 20% higher.",
+     "speaker": "Andrew Bonfield",
+     "timestamp": null
+    },
+    {
+     "quote": "We also expect all three segments to benefit from positive price realization, about 2% of total sales and revenues, and continued growth in services revenues. Full-year adjusted operating profit margin should exceed 2025 levels but remain near the bottom of the target range for our expected sales and revenue. Our adjusted operating profit margin expectation reflects the ongoing impact of tariffs",
+     "speaker": "Joe Creed",
+     "timestamp": null
+    },
+    {
+     "quote": "Overall, you know, just to remind you that in power and energy, we are capacity constrained. Obviously, we are basing our estimates based on the capacity we have today. As Joe mentioned, we are obviously trying and we managed to bring it a little bit earlier online. But, obviously, that is not certain at this stage.",
+     "speaker": "Andrew Bonfield",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on management's in-call comparisons the framing shifted from absorbing tariff-driven margin compression in 2025 to a record $51 billion backlog (up $11 billion versus Q3) with multiyear power-and-energy visibility, alongside a switch to reporting gross incremental tariff cost, now expected to rise to about $2.6 billion in 2026."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 6,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 2,
+   "softness": 0,
+   "uncertainty": 1,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 2,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "JNJ",
+  "label": "Q3-2026",
+  "call_date": "2026-10-13",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.4,
+   "tone_breakdown": {
+    "positive": 56,
+    "neutral": 29,
+    "cautious": 15
+   },
+   "hedge_word_count": 6,
+   "guidance_direction": "raised",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 2.8,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "While we fell short of our expectations for the segment, our conviction in our future direction has not changed",
+     "context": "Now let's turn to medtech where we deliver Q3 operational sales growth of 2.5%. While we fell short of our expectations for the segment, our conviction in our future direction has not changed.",
+     "speaker": "Joaquin Duato",
+     "timestamp": null
+    },
+    {
+     "quote": "our performance is below the standard. We have set internally and below the expectations we previously communicated to investors",
+     "context": "And to be clear, our performance is below the standard. We have set internally and below the expectations we previously communicated to investors. Simply put, we can do better, and we absolutely will.",
+     "speaker": "Timothy Schmid",
+     "timestamp": null
+    },
+    {
+     "quote": "We have seen increased disruption to ordering patterns, tender timing in spending decisions across a wider group of countries, unfortunately",
+     "context": "And really, the effect is no longer limited to a few markets as we initially thought. We have seen increased disruption to ordering patterns, tender timing in spending decisions across a wider group of countries, unfortunately.",
+     "speaker": "Timothy Schmid",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the supplied prior transcript (Q4-2025, three quarters back; the Q1 and Q2 2026 transcripts were unavailable), MedTech moved from being framed as a broad-based accelerating growth engine ('our strategy is working') to an explicit admission that it fell short of expectations and needs corrective action in Abiomed and ex-U.S. surgery and EP, leaving Innovative Medicine to carry the growth story, while talc shifted from 'litigating every single one' to a proposed $5.5B resolution."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 6,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 5,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 1,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "JNJ",
+  "label": "Q4-2025",
+  "call_date": "2026-01-21",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 7.3,
+   "tone_breakdown": {
+    "positive": 66,
+    "neutral": 26,
+    "cautious": 8
+   },
+   "hedge_word_count": 1,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 3.2,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "the court did not uphold its proper gatekeeping duty with respect to the reliability of plaintiff's experts' opinions and we will appeal",
+     "context": "In other parts of the ruling, the court did not uphold its proper gatekeeping duty with respect to the reliability of plaintiff's experts' opinions and we will appeal. The decision only serves to bolster our overall litigation strategy.",
+     "speaker": "Joe Wolk",
+     "timestamp": null
+    },
+    {
+     "quote": "our EPS and margin outlooks absorb the previously referenced incremental tariffs the impact of the voluntary U.S. Government agreement and a higher share count",
+     "context": "The incremental dilutive shares for next year are worth slightly more than $0.05 headwind versus 2025. Relative to current analyst expectations, our EPS and margin outlooks absorb the previously referenced incremental tariffs the impact of the voluntary U.S. Government agreement and a higher share count.",
+     "speaker": "Joe Wolk",
+     "timestamp": null
+    },
+    {
+     "quote": "We anticipate Stellara to continue to follow the HUMIRA erosion curve which accelerated",
+     "context": "We anticipate Stellara to continue to follow the HUMIRA erosion curve which accelerated as we move to the 2025 compared to the start. While not nearly as impactful as Stellara, we do anticipate generic impact for both Symphony and OPSUMIT to begin in 2026.",
+     "speaker": "Joe Wolk",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on within-call comparisons, management shifted from absorbing the Stellara loss of exclusivity (now 'firmly placing the Stellara LOE in the rearview mirror') to framing a 'new era of accelerated growth' with a $100B 2026 revenue midpoint, growth faster than 2025, and line of sight to double-digit growth by the end of the decade."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 1,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 1,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "JPM",
+  "label": "Q1-2026",
+  "call_date": "2026-04-14",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.2,
+   "tone_breakdown": {
+    "positive": 40,
+    "neutral": 36,
+    "cautious": 24
+   },
+   "hedge_word_count": 1,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "we do have some concerns with elements of what's been put forward primarily with the G-SIB proposals",
+     "context": "to the full set of U.S. banks is unquestionably a difficult task. With that said, we do have some concerns with elements of what's been put forward primarily with the G-SIB proposals . On the left-hand side, we show you our preliminary estimate of the impact on",
+     "speaker": "Jeremy Barnum",
+     "timestamp": null
+    },
+    {
+     "quote": "And I think when there's a credit cycle, losses will be worse than people expect relative to the scenario.",
+     "context": "not just by private credit elsewhere. And there will be a credit cycle 1 day. And I think when there's a credit cycle, losses will be worse than people expect relative to the scenario. I don't think it's systemic. It almost can't be systemic at that size relative to",
+     "speaker": "James Dimon",
+     "timestamp": null
+    },
+    {
+     "quote": "But if things start getting derailed, I would be surprised if you don't see some impact on sentiment and on deal decision-making.",
+     "context": "with their plans in the hope or maybe expectation that we get relatively quick resolutions. But if things start getting derailed, I would be surprised if you don't see some impact on sentiment and on deal decision-making. But for right now, it seems quite resilient. James Mitchell: Okay. And just a follow-up",
+     "speaker": "Jeremy Barnum",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the Q4-2025 call, which centered on justifying a large expense step-up and the threat of a credit card APR cap, management now leads with pointed criticism of the Basel III endgame and G-SIB reproposals (about $20 billion of added G-SIB capital) and adds Middle East/energy-price and private-credit-cycle risk as explicit caveats on otherwise reaffirmed guidance."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 1,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "JPM",
+  "label": "Q2-2026",
+  "call_date": "2026-07-14",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.2,
+   "tone_breakdown": {
+    "positive": 50,
+    "neutral": 33,
+    "cautious": 17
+   },
+   "hedge_word_count": 2,
+   "guidance_direction": "raised",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 2.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "It's getting close to as good as it gets. We just don't know how long it's going to last.",
+     "context": "supply chains management? As we put all that together, what are your thoughts? Jamie Dimon: It's getting close to as good as it gets. We just don't know how long it's going to last. Matt O'Connor: Okay. The rate expectations continue to move all over the place out there,",
+     "speaker": "Jamie Dimon",
+     "timestamp": null
+    },
+    {
+     "quote": "yield-seeking flows are still a factor and probably a little bit of a risk.",
+     "context": "In light of the fact that the rate environment is a little bit more hawkish, yield-seeking flows are still a factor and probably a little bit of a risk. On balance, the picture is in line with our expectations for this year, which is",
+     "speaker": "Jeremy Barnum",
+     "timestamp": null
+    },
+    {
+     "quote": "a cohort of consumers who are experiencing negative real wage growth and that potentially creating some distress for those folks.",
+     "context": "than normal inflationary environment. I think Marianne had made some comments at some point about a cohort of consumers who are experiencing negative real wage growth and that potentially creating some distress for those folks. Some of that statistically is kind of always going to be true in any moment",
+     "speaker": "Jeremy Barnum",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus Q1-2026's emphasis on regulatory-capital complaints and geopolitical/energy caveats around unchanged guidance, management now raises NII ex-Markets (to about $96.5 billion) and expense guidance and lowers the card charge-off outlook on revenue outperformance, framing conditions as 'close to as good as it gets' while succession and leadership changes take a prominent place."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 2,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 1,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "JPM",
+  "label": "Q3-2026",
+  "call_date": "2026-10-13",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.0,
+   "tone_breakdown": {
+    "positive": 37,
+    "neutral": 36,
+    "cautious": 27
+   },
+   "hedge_word_count": 4,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "evolving market conditions have recently slowed activity a bit, so we will have to see how the quarter develops.",
+     "context": "across products, notably in advisory. While our outlook remains constructive, supported by ongoing client engagement, evolving market conditions have recently slowed activity a bit, so we will have to see how the quarter develops. Markets, fixed income was down 4% year on year, lower revenues in commodities, rates, and",
+     "speaker": "Jeremy Barnum",
+     "timestamp": null
+    },
+    {
+     "quote": "we are tightening up a little bit credit. I think some of the credit terms have got a little bit loose.",
+     "context": "do? Thank you. James Dimon: I am not gonna give you very specific stuff, but we are tightening up a little bit credit. I think some of the credit terms have got a little bit loose. And you have heard us talk about that before and other people. Know, a little",
+     "speaker": "James Dimon",
+     "timestamp": null
+    },
+    {
+     "quote": "that is not the same as saying that we would be immune to a major change in sentiment in the AI space.",
+     "context": "our exposures are still quite modest in the context of our overall wholesale exposure, but that is not the same as saying that we would be immune to a major change in sentiment in the AI space. I think I would be surprised if anyone, frankly, was immune to that. This point.",
+     "speaker": "Jeremy Barnum",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus Q2-2026's raise-everything 'close to as good as it gets' framing, management now positions for a rising-rate environment (hikes in the forward curve, deposit migration pressure, a 2027 NII central case flagged as unusually uncertain), says it is tightening credit, and cuts buybacks to keep dry powder."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 4,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 0,
+   "uncertainty": 2,
+   "cautious": 1,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "JPM",
+  "label": "Q4-2025",
+  "call_date": "2026-01-13",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 5.8,
+   "tone_breakdown": {
+    "positive": 36,
+    "neutral": 38,
+    "cautious": 26
+   },
+   "hedge_word_count": 5,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 4.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "that would present a significant challenge, clearly.",
+     "context": "us. And in a world where price controls make it no longer a good business, that would present a significant challenge, clearly. Beyond that, you know, the way we actually respond would have a lot to do",
+     "speaker": "Jeremy Barnum",
+     "timestamp": null
+    },
+    {
+     "quote": "Geopolitical is an enormous amount of risk.",
+     "context": "to redeploy capital. But the backdrop is also important, but the time tables are different. Geopolitical is an enormous amount of risk. I don't have to go through each part of it. It's just a big matter",
+     "speaker": "Jamie Dimon",
+     "timestamp": null
+    },
+    {
+     "quote": "it's more negative than positive, meaning downgrades are exceeding upgrades.",
+     "context": "that at the margin, and it's a very small margin, I would point out, but it's more negative than positive, meaning downgrades are exceeding upgrades. By a little bit. And we did make some, you know, parameter updates to assume",
+     "speaker": "Jeremy Barnum",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, but judging from management's own comparisons within this call, the framing moved toward defending a sharply higher 2026 expense base (about $105 billion) and fielding new policy risk from a proposed credit card APR cap, while consumer deposit growth expectations stayed below earlier Investor Day levels."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 5,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 1,
+   "normalization": 3,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "KO",
+  "label": "Q1-2026",
+  "call_date": "2026-04-28",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.5,
+   "tone_breakdown": {
+    "positive": 58,
+    "neutral": 22,
+    "cautious": 20
+   },
+   "hedge_word_count": 10,
+   "guidance_direction": "raised",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "uncertainty stemming from geopolitical tensions may cause this outlook to change",
+     "context": "we believe the overall impact on our cost basket is manageable at this time. However, uncertainty stemming from geopolitical tensions may cause this outlook to change.",
+     "speaker": "John Murphy",
+     "timestamp": null
+    },
+    {
+     "quote": "It's difficult at this stage to say exactly how it's going to play out.",
+     "context": "Yes, the environment you say is fluid. It's difficult at this stage to say exactly how it's going to play out.",
+     "speaker": "John Murphy",
+     "timestamp": null
+    },
+    {
+     "quote": "others are under pressure due to persistent inflation, greater macroeconomic uncertainty and volatility driven by the conflict in the Middle East",
+     "context": "While many consumers remain resilient, others are under pressure due to persistent inflation, greater macroeconomic uncertainty and volatility driven by the conflict in the Middle East.",
+     "speaker": "Henrique Braun",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus Q4-2025's prudent framing that 2026 volume depended on weak markets (India, China, Mexico) bouncing back, management now says volume grew 3% across all segments and raised EPS guidance, while the risk narrative shifted to the Middle East conflict, persistent inflation and rising commodity/packaging cost pressure on bottlers."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 10,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 4,
+   "softness": 1,
+   "uncertainty": 3,
+   "cautious": 1,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "KO",
+  "label": "Q3-2026",
+  "call_date": "2026-10-27",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.0,
+   "tone_breakdown": {
+    "positive": 60,
+    "neutral": 22,
+    "cautious": 18
+   },
+   "hedge_word_count": 8,
+   "guidance_direction": "raised",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Cost pressures have accelerated, and all of this has an impact on many consumers.",
+     "context": "First, the global operating environment continues to evolve. Geopolitical disruptions affect several parts of the world. Cost pressures have accelerated, and all of this has an impact on many consumers.",
+     "speaker": "Henrique Braun",
+     "timestamp": null
+    },
+    {
+     "quote": "I think the underlying pressure across the consumer landscape is there, and I think it will be there for the rest of the year as we go into 2027.",
+     "context": "While our own business continues to have a lot of momentum across those channels, I think the underlying pressure across the consumer landscape is there, and I think it will be there for the rest of the year as we go into 2027.",
+     "speaker": "John Murphy",
+     "timestamp": null
+    },
+    {
+     "quote": "we lost value share in a few key markets in Western Europe",
+     "context": "For the quarter, we grew volume, but we lost value share in a few key markets in Western Europe, and we are taking actions to improve performance.",
+     "speaker": "Henrique Braun",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Compared with Q1-2026 (two quarters back; the Q2-2026 transcript was unavailable), when commodity costs were called manageable and the main risk was Middle East-driven uncertainty that might change the outlook, management now cites accelerated, elevated logistics and transportation cost pressures, expected Q4 destocking and a 2027 currency headwind, even as 5% volume growth let it move guidance to 'at least' floors."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 8,
+  "hedge_word_breakdown_code": {
+   "challenging": 4,
+   "headwinds": 3,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 1,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "KO",
+  "label": "Q4-2025",
+  "call_date": "2026-02-10",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 6.0,
+   "tone_breakdown": {
+    "positive": 55,
+    "neutral": 25,
+    "cautious": 20
+   },
+   "hedge_word_count": 9,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "being a degree of prudence, some of the weaknesses would need to resolve themselves and bounce back",
+     "context": "But we are just being a little more realistic as we always are on where we need to improve to get that volume in '26 and being a degree of prudence, some of the weaknesses would need to resolve themselves and bounce back, India, China, some of the Aseana countries in Europe, and then we've got the kind of the Mexican tax headwind starting now.",
+     "speaker": "James Quincey",
+     "timestamp": null
+    },
+    {
+     "quote": "driven primarily by softer consumer spending, weaker industry performance",
+     "context": "Volume growth in Japan was offset by declines elsewhere, driven primarily by softer consumer spending, weaker industry performance and cycling a strong growth in the prior year.",
+     "speaker": "Henrique Braun",
+     "timestamp": null
+    },
+    {
+     "quote": "I think we're being prudent going into '26 given the dynamics at the top line level",
+     "context": "So we're being -- I think we're being prudent going into '26 given the dynamics at the top line level and given the work that's underway in a number of key markets to get momentum",
+     "speaker": "John Murphy",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior transcript supplied; within the call, management reframed Q4's weak 1% price/mix as a one-off (three unusual mix drags in one quarter) while pivoting the 2026 narrative from price-led growth toward a more balanced ~50-50 volume/price algorithm that depends on India, China and Mexico recovering under a new CEO."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 9,
+  "hedge_word_breakdown_code": {
+   "challenging": 3,
+   "headwinds": 5,
+   "softness": 0,
+   "uncertainty": 1,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "MSFT",
+  "label": "FQ1-2027",
+  "call_date": "2026-10-28",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.1,
+   "tone_breakdown": {
+    "positive": 53,
+    "neutral": 31,
+    "cautious": 16
+   },
+   "hedge_word_count": 0,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Capital expenditures were $45.2 billion as some third-party capacity deliveries we expected in Q1 were delayed.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    },
+    {
+     "quote": "Results were ahead of expectations, driven by stronger GitHub Copilot adoption and usage, partially offset by weaker sales execution in our M365 E3 and stand-alone SKUs.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    },
+    {
+     "quote": "To complement cash generated by the business and preserve financial flexibility, we will access additional sources of funding when we believe it is attractive to do so.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter's model-substitutability and accounting-driven CapEx framing, management reorganized reporting into Agents and Infra versus Devices and Consumer, recast Copilot as 'the new OS for work' without updating the paid-seat count, and for the first time flagged third-party capacity delays (cutting calendar-2026 CapEx to ~$170B) and a willingness to tap external funding sources."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "MSFT",
+  "label": "FQ2-2026",
+  "call_date": "2026-01-28",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 6.6,
+   "tone_breakdown": {
+    "positive": 50,
+    "neutral": 32,
+    "cautious": 18
+   },
+   "hedge_word_count": 0,
+   "guidance_direction": "raised",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 4.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Search and news advertising revenue ex-TAC increased 10% in constant currency, slightly below expectations driven by some execution challenges.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    },
+    {
+     "quote": "Xbox content and services revenue decreased 5% in constant currency, and was below expectations driven by first-party content with impact across the platform.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    },
+    {
+     "quote": "The range of potential outcomes remains wider than normal, in part due to the potential impact on the PC market from increased memory pricing.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on in-call comparisons: management reframed Azure guidance as an 'allocated capacity guide', explicitly prioritizing scarce GPUs for first-party Copilot and R&D over Azure (saying Azure would have exceeded 40% otherwise) while newly disclosing that roughly 45% of commercial RPO comes from OpenAI."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "MSFT",
+  "label": "FQ3-2026",
+  "call_date": "2026-04-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.0,
+   "tone_breakdown": {
+    "positive": 52,
+    "neutral": 31,
+    "cautious": 17
+   },
+   "hedge_word_count": 0,
+   "guidance_direction": "raised",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Bookings growth was impacted by weaker renewals, as customers balance spend between the traditional per-seat and the emerging seats-plus-consumption model.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    },
+    {
+     "quote": "Even with these additional investments and continued efforts to bring GPU, CPU, and storage capacity online faster, we expect to remain constrained at least through 2026.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    },
+    {
+     "quote": "In More Personal Computing, we are lapping strong prior-year comparables, navigating complex PC market dynamics impacted by memory prices, and refocusing on delivering quality and value to consumers.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter's defense of CapEx ROI through first-party capacity allocation, management now framed the story as a business-model transition from per-seat to seats-plus-usage pricing (GitHub Copilot usage-based billing, consumption credits), backed by a quantified ~$190B calendar-2026 CapEx plan including ~$25B of component inflation and an admission that capacity stays constrained through 2026."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "MSFT",
+  "label": "FQ4-2026",
+  "call_date": "2026-07-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 7.4,
+   "tone_breakdown": {
+    "positive": 56,
+    "neutral": 30,
+    "cautious": 14
+   },
+   "hedge_word_count": 0,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 3.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Bookings growth in ERP remains healthy, while CRM continued to moderate with longer sales cycles.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    },
+    {
+     "quote": "When it comes to Xbox, we are making the necessary decisions required across our content portfolio, platform, and operations to reset the business for long-term growth.",
+     "speaker": "Satya Nadella",
+     "timestamp": null
+    },
+    {
+     "quote": "Even as we invest to meet growing demand, full fiscal year operating margins should be down less than 1 point.",
+     "speaker": "Amy Hood",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Where the prior quarter centered on the seats-plus-consumption transition and supply constraints, this call pivoted to model independence (first-party MAI models and a harness that makes 'every model substitutable') and an accounting change extending data center useful lives to 25 years that cuts the calendar-2026 CapEx figure to ~$175B via lease reclassification."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "NKE",
+  "label": "FQ1-2027",
+  "call_date": "2026-10-01",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "2/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 3.6,
+   "tone_breakdown": {
+    "positive": 30,
+    "neutral": 30,
+    "cautious": 40
+   },
+   "hedge_word_count": 2,
+   "guidance_direction": "lowered",
+   "capex_tone": "decelerating",
+   "q_and_a_defensiveness_score": 5.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "our NIKE Performance business is not yet large enough to offset the pressure we're seeing in NIKE Sportswear, Jordan Brand and Greater China",
+     "context": "Despite that progress, our NIKE Performance business is not yet large enough to offset the pressure we're seeing in NIKE Sportswear, Jordan Brand and Greater China. We're taking deliberate actions to strengthen those businesses, but realizing the full benefit of those efforts will take time.",
+     "speaker": "Elliott Hill",
+     "timestamp": null
+    },
+    {
+     "quote": "the guidance range that I just provided to you assumes that China actually gets worse from a revenue perspective for the balance of this year",
+     "context": "But from a specific guidance perspective, we -- the guidance range that I just provided to you assumes that China actually gets worse from a revenue perspective for the balance of this year, and that's because of some of the actions we're taking today",
+     "speaker": "David Denton",
+     "timestamp": null
+    },
+    {
+     "quote": "we're going to experience some -- as you described it, some additional pain",
+     "context": "So yes, we're going to experience some -- as you described it, some additional pain. But I think that -- and that's going to be through the balance of this year and probably bleed in a little bit into fiscal '28 as well.",
+     "speaker": "David Denton",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the supplied prior transcript (FQ3-2026, two quarters back; the FQ4-2026 transcript was unavailable), the framing shifted from completing Win Now actions by calendar year-end with gross margin and earnings inflecting to a new CFO's 'pain before gain' reset, with FY27 revenue now expected to decline high single digits, EBIT to fall faster, China to get worse, Jordan Brand added as a problem area, and a new $2.5B Pace cost program whose savings land mostly in FY29-FY30."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 2,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 1,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "NKE",
+  "label": "FQ3-2026",
+  "call_date": "2026-03-31",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 4.6,
+   "tone_breakdown": {
+    "positive": 38,
+    "neutral": 30,
+    "cautious": 32
+   },
+   "hedge_word_count": 8,
+   "guidance_direction": "lowered",
+   "capex_tone": "decelerating",
+   "q_and_a_defensiveness_score": 5.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "sell-through trends are not yet where we want them to be. Despite making progress versus a year ago, digital is still too promotional",
+     "context": "Order books are growing, and we are taking back shelf space. However, sell-through trends are not yet where we want them to be. Despite making progress versus a year ago, digital is still too promotional. Markdowns across the marketplace remain elevated.",
+     "speaker": "Matthew Friend",
+     "timestamp": null
+    },
+    {
+     "quote": "we anticipate ending the fourth quarter with elevated inventory",
+     "context": "Given the softness in Sportswear, traffic patterns, and promotions across Europe, as well as recent disruption in the Middle East, we anticipate ending the fourth quarter with elevated inventory.",
+     "speaker": "Matthew Friend",
+     "timestamp": null
+    },
+    {
+     "quote": "we could experience unplanned volatility due to the disruption in the Middle East, rising oil prices, and other factors",
+     "context": "We also recognize that the environment around us has become increasingly dynamic, and we could experience unplanned volatility due to the disruption in the Middle East, rising oil prices, and other factors that could impact either input costs or consumer behavior.",
+     "speaker": "Matthew Friend",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on within-call comparisons, management moved from last quarter's 'middle innings of our comeback' framing to repeatedly conceding the comeback is 'taking longer than we would like,' while replacing 90-day guidance with a nine-month outlook (revenue down low single digits, earnings flattish) tied to finishing Win Now actions by calendar year-end."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 8,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 3,
+   "softness": 1,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 1,
+   "choppy": 0,
+   "transitory": 2
+  }
+ },
+ {
+  "ticker": "WMT",
+  "label": "FQ1-2027",
+  "call_date": "2026-05-21",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.4,
+   "tone_breakdown": {
+    "positive": 50,
+    "neutral": 33,
+    "cautious": 17
+   },
+   "hedge_word_count": 3,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "the number of gallons that customers fill up with when they come to our fuel stations fell below 10 for the first time since 2022. That's an indication of stress.",
+     "speaker": "John Rainey",
+     "timestamp": null
+    },
+    {
+     "quote": "That said, these are real impacts to cost of goods sold for us and our suppliers. And if the current elevated cost environment persists, we'd expect somewhat higher retail price inflation in Q2 and the second half of the year.",
+     "speaker": "John Rainey",
+     "timestamp": null
+    },
+    {
+     "quote": "But we're not immune. We're not bulletproof to some of these things that are happening in the economy. I mean, fuel prices certainly weren't where they are right now when we gave our guidance",
+     "speaker": "John Rainey",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (FQ4-2026), the framing shifted from generic 'somewhat unstable' macro conservatism to a specific external fuel-cost shock (about $175 million absorbed) and explicit consumer stress, with management responding by leaning into price investment (about 7,200 rollbacks) while still reiterating full-year guidance."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 3,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 2,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "WMT",
+  "label": "FQ2-2027",
+  "call_date": "2026-08-20",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.3,
+   "tone_breakdown": {
+    "positive": 47,
+    "neutral": 33,
+    "cautious": 20
+   },
+   "hedge_word_count": 4,
+   "guidance_direction": "raised",
+   "capex_tone": "accelerating",
+   "q_and_a_defensiveness_score": 4.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "Importantly, we're raising in the face of more than $2 billion of incremental costs tied to higher fuel prices and arguably a softer consumer environment than in February when we introduced our initial outlook. As such, we feel it's prudent to remain cautious by only raising the guide modestly.",
+     "speaker": "John Rainey",
+     "timestamp": null
+    },
+    {
+     "quote": "Walmart U.S. net sales increased 3.5%, including a comp sales increase ex fuel of 2.6%, slightly below our initial expectation due to lower health and wellness sales that were impacted by a larger headwind from maximum fair pricing.",
+     "speaker": "John Rainey",
+     "timestamp": null
+    },
+    {
+     "quote": "As you go through month by month in the last quarter, you can tell when fuel prices increase and got above $4, and perhaps there's a psychological impact to that, that there are choices that consumers are making. So June was a little more obvious as we look at the quarter in terms of customers making trade-offs.",
+     "speaker": "John Rainey",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (FQ1-2027), management moved from reiterating guidance despite fuel costs to raising it on the back of roughly $2.9 billion of tariff refunds being recycled into price (rollbacks up from 7,200 to over 11,000), while asking investors to judge Q2 and Q3 together and conceding a softer consumer, a below-plan U.S. comp and declining in-store comps."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 4,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 1,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 2
+  }
+ },
+ {
+  "ticker": "WMT",
+  "label": "FQ3-2027",
+  "call_date": "2026-11-19",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.9,
+   "tone_breakdown": {
+    "positive": 56,
+    "neutral": 33,
+    "cautious": 11
+   },
+   "hedge_word_count": 4,
+   "guidance_direction": "raised",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.0,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "We have noted a couple times this year that we did see some pressure in the first quarter in April, and then again in the second quarter, we saw some softness in June.",
+     "speaker": "John Furner",
+     "timestamp": null
+    },
+    {
+     "quote": "We've had some cost pressures throughout the year on fuel and transportation. I think some of those will remain true as long as diesel fuel remains elevated.",
+     "speaker": "John Furner",
+     "timestamp": null
+    },
+    {
+     "quote": "As far as looking ahead, it is hard to call. Diesel prices are coming down, but it is a real cost. We've noted that it was a significant impact over the course of the year",
+     "speaker": "John Furner",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (FQ2-2027), the framing shifted from defending a tariff-refund-driven quarter amid a pressured consumer to describing the customer as 'stable, resilient', raising guidance on a clean sales beat, and spotlighting new offensive initiatives (the bundled Walmart+/Sam's Club Plus membership, agentic commerce controls and restaurant delivery)."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 4,
+  "hedge_word_breakdown_code": {
+   "challenging": 0,
+   "headwinds": 3,
+   "softness": 1,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "WMT",
+  "label": "FQ4-2026",
+  "call_date": "2026-02-19",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 6.7,
+   "tone_breakdown": {
+    "positive": 55,
+    "neutral": 32,
+    "cautious": 13
+   },
+   "hedge_word_count": 6,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 2.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "but there are certainly indicators out there, whether it be a hiring recession or maybe subdued consumer sentiment, student loan delinquencies, things like that, that make you wanna be more balanced",
+     "speaker": "John David Rainey",
+     "timestamp": null
+    },
+    {
+     "quote": "Our goal is to outperform this guidance. But we believe it's prudent to start the year with a level of conservatism given the backdrop is still somewhat unstable.",
+     "speaker": "John David Rainey",
+     "timestamp": null
+    },
+    {
+     "quote": "For households earning below $50,000, we continue to see that wallets are stretched. And in some cases, people are managing spending paycheck to paycheck.",
+     "speaker": "John Furner",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on in-call comparisons: management pivoted from a year framed by absorbing one-off profit headwinds (claims expense, tariffs) to framing FY27 around platform-driven margin expansion, citing the first SG&A leverage 'in a while' in Q4 while deliberately guiding conservatively against a 'somewhat unstable' backdrop."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 6,
+  "hedge_word_breakdown_code": {
+   "challenging": 2,
+   "headwinds": 2,
+   "softness": 0,
+   "uncertainty": 1,
+   "cautious": 1,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "XOM",
+  "label": "Q1-2026",
+  "call_date": "2026-05-01",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 5.5,
+   "tone_breakdown": {
+    "positive": 45,
+    "neutral": 25,
+    "cautious": 30
+   },
+   "hedge_word_count": 3,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 4.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "While the financial impact in the region is real",
+     "context": "We are proud to stand beside them during these very difficult times. While the financial impact in the region is real, what is even more real is the daily threat our colleagues and partners have been living under.",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    },
+    {
+     "quote": "the repair time will be anywhere between three and five years",
+     "context": "That will be about 3% of our global production, and Cutter Energy came out very early on and said the repair time will be anywhere between three and five years.",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    },
+    {
+     "quote": "Part of the challenge in the early numbers is the unknown variables we are working through with Cutter Energy",
+     "context": "Part of the challenge in the early numbers is the unknown variables we are working through with Cutter Energy around what exactly our options are and what we can do.",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Versus Q4-2025's confident transformation-and-growth narrative, management shifted to crisis framing around the Middle East conflict and Strait closure, disclosing damaged Qatar LNG trains (about 3% of global production, three-to-five-year repair) and leaning on portfolio diversity, refinery flexibility and trading to argue resilience."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 3,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 2,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "XOM",
+  "label": "Q3-2026",
+  "call_date": "2026-10-30",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+   "overall_sentiment_score": 6.8,
+   "tone_breakdown": {
+    "positive": 55,
+    "neutral": 25,
+    "cautious": 20
+   },
+   "hedge_word_count": 3,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "conflict in the Middle East continued to create uncertainty across the region and beyond",
+     "context": "In the third quarter, conflict in the Middle East continued to create uncertainty across the region and beyond, disrupting trade flows and constraining supplies of crude, diesel, gasoline",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    },
+    {
+     "quote": "it will take certainly well through next year before we see things getting back closer to normal, but it could be longer than that, frankly",
+     "context": "My guess would be it will take certainly well through next year before we see things getting back closer to normal, but it could be longer than that, frankly.",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    },
+    {
+     "quote": "that today is certainly impacting us in the short-term",
+     "context": "So our expectation is with time, we'll start to see the sales revenue catch up with the production numbers, but that today is certainly impacting us in the short-term.",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "Compared with Q1-2026 (two quarters back; the Q2-2026 transcript was unavailable), when the Middle East conflict was framed as an acute disruption requiring damage assessment, management now treats the prolonged disruption as a backdrop its refining and trading scale is monetizing, and pivots to shareholder-return certainty (4% dividend increase, $20B 2027 buyback) and taking operatorship in Papua and Rovuma LNG."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 3,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 1,
+   "cautious": 0,
+   "normalization": 1,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ {
+  "ticker": "XOM",
+  "label": "Q4-2025",
+  "call_date": "2026-01-30",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+   "overall_sentiment_score": 6.3,
+   "tone_breakdown": {
+    "positive": 62,
+    "neutral": 26,
+    "cautious": 12
+   },
+   "hedge_word_count": 1,
+   "guidance_direction": "reaffirmed",
+   "capex_tone": "maintained",
+   "q_and_a_defensiveness_score": 3.5,
+   "top_three_cautious_phrases": [
+    {
+     "quote": "I'd caution extrapolating, you know, a quarter result to an annual result",
+     "context": "The one, I guess, point I'd start with is I guess, I'd caution extrapolating, you know, a quarter result to an annual result.",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    },
+    {
+     "quote": "there continues to be a lot of capacity that comes on that expresses the margin",
+     "context": "So despite record levels of demand and very good growth in demand, there continues to be a lot of capacity that comes on that expresses the margin.",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    },
+    {
+     "quote": "I can't give you an answer specifically what that's gonna look like because we haven't gotten to the end of that journey",
+     "context": "And I'm I tell you today, I can't give you an answer specifically what that's gonna look like because we haven't gotten to the end of that journey.",
+     "speaker": "Darren Woods",
+     "timestamp": null
+    }
+   ],
+   "forward_looking_specificity": "quantitative_guidance",
+   "biggest_narrative_shift_vs_prior_quarter": "No prior transcript supplied; within the call, management framed Q4 as the culmination of its 2018 transformation (record 1.8 Moebd Permian, Guyana near 875 kbd, all 10 2025 project startups) and shifted emphasis toward upside not yet in the 2030 plan (Venezuela, Libya, Iraq, data-center CCS) and the enterprise data/ERP overhaul, while cautioning against extrapolating the strong quarter."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 1,
+  "hedge_word_breakdown_code": {
+   "challenging": 1,
+   "headwinds": 0,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ }
+]

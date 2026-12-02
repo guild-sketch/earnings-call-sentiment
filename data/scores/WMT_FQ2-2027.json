@@ -1,0 +1,53 @@
+{
+  "ticker": "WMT",
+  "label": "FQ2-2027",
+  "call_date": "2026-08-20",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 6.3,
+    "tone_breakdown": {
+      "positive": 47,
+      "neutral": 33,
+      "cautious": 20
+    },
+    "hedge_word_count": 4,
+    "guidance_direction": "raised",
+    "capex_tone": "accelerating",
+    "q_and_a_defensiveness_score": 4.0,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "Importantly, we're raising in the face of more than $2 billion of incremental costs tied to higher fuel prices and arguably a softer consumer environment than in February when we introduced our initial outlook. As such, we feel it's prudent to remain cautious by only raising the guide modestly.",
+        "speaker": "John Rainey",
+        "timestamp": null
+      },
+      {
+        "quote": "Walmart U.S. net sales increased 3.5%, including a comp sales increase ex fuel of 2.6%, slightly below our initial expectation due to lower health and wellness sales that were impacted by a larger headwind from maximum fair pricing.",
+        "speaker": "John Rainey",
+        "timestamp": null
+      },
+      {
+        "quote": "As you go through month by month in the last quarter, you can tell when fuel prices increase and got above $4, and perhaps there's a psychological impact to that, that there are choices that consumers are making. So June was a little more obvious as we look at the quarter in terms of customers making trade-offs.",
+        "speaker": "John Rainey",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (FQ1-2027), management moved from reiterating guidance despite fuel costs to raising it on the back of roughly $2.9 billion of tariff refunds being recycled into price (rollbacks up from 7,200 to over 11,000), while asking investors to judge Q2 and Q3 together and conceding a softer consumer, a below-plan U.S. comp and declining in-store comps."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 4,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 1,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 1,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 2
+  }
+}

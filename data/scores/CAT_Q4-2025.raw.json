@@ -1,0 +1,31 @@
+{
+  "overall_sentiment_score": 6.5,
+  "tone_breakdown": {
+    "positive": 50,
+    "neutral": 33,
+    "cautious": 17
+  },
+  "hedge_word_count": 6,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "accelerating",
+  "q_and_a_defensiveness_score": 2.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "As a reminder, the incremental tariffs we report are measured against the 2024 baseline year. For the full year, incremental tariff costs are expected to be around $2.6 billion, which is $800 million higher than incurred in 2025. If we did not take the actions we plan to take in 2026, this bill would be around 20% higher.",
+      "speaker": "Andrew Bonfield",
+      "timestamp": null
+    },
+    {
+      "quote": "We also expect all three segments to benefit from positive price realization, about 2% of total sales and revenues, and continued growth in services revenues. Full-year adjusted operating profit margin should exceed 2025 levels but remain near the bottom of the target range for our expected sales and revenue. Our adjusted operating profit margin expectation reflects the ongoing impact of tariffs",
+      "speaker": "Joe Creed",
+      "timestamp": null
+    },
+    {
+      "quote": "Overall, you know, just to remind you that in power and energy, we are capacity constrained. Obviously, we are basing our estimates based on the capacity we have today. As Joe mentioned, we are obviously trying and we managed to bring it a little bit earlier online. But, obviously, that is not certain at this stage.",
+      "speaker": "Andrew Bonfield",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on management's in-call comparisons the framing shifted from absorbing tariff-driven margin compression in 2025 to a record $51 billion backlog (up $11 billion versus Q3) with multiyear power-and-energy visibility, alongside a switch to reporting gross incremental tariff cost, now expected to rise to about $2.6 billion in 2026."
+}

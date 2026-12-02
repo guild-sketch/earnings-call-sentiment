@@ -1,0 +1,14 @@
+{
+  "ticker": "NKE",
+  "label": "FQ1-2027",
+  "company": "Nike",
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/10/02/nike-nke-q1-2027-earnings-call-transcript/",
+  "call_date": "2026-10-01",
+  "call_time_et": "17:00",
+  "url_publish_date": "2026-10-02",
+  "words": 8093,
+  "qa_words": 3706,
+  "has_qa": true,
+  "status": "ok",
+  "call_time_source": "company_schedule"
+}

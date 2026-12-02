@@ -1,0 +1,53 @@
+{
+  "ticker": "MSFT",
+  "label": "FQ2-2026",
+  "call_date": "2026-01-28",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": false,
+  "scores": {
+    "overall_sentiment_score": 6.6,
+    "tone_breakdown": {
+      "positive": 50,
+      "neutral": 32,
+      "cautious": 18
+    },
+    "hedge_word_count": 0,
+    "guidance_direction": "raised",
+    "capex_tone": "maintained",
+    "q_and_a_defensiveness_score": 4.5,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "Search and news advertising revenue ex-TAC increased 10% in constant currency, slightly below expectations driven by some execution challenges.",
+        "speaker": "Amy Hood",
+        "timestamp": null
+      },
+      {
+        "quote": "Xbox content and services revenue decreased 5% in constant currency, and was below expectations driven by first-party content with impact across the platform.",
+        "speaker": "Amy Hood",
+        "timestamp": null
+      },
+      {
+        "quote": "The range of potential outcomes remains wider than normal, in part due to the potential impact on the PC market from increased memory pricing.",
+        "speaker": "Amy Hood",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on in-call comparisons: management reframed Azure guidance as an 'allocated capacity guide', explicitly prioritizing scarce GPUs for first-party Copilot and R&D over Azure (saying Azure would have exceeded 40% otherwise) while newly disclosing that roughly 45% of commercial RPO comes from OpenAI."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 0,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

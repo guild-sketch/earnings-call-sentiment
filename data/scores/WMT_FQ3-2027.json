@@ -1,0 +1,53 @@
+{
+  "ticker": "WMT",
+  "label": "FQ3-2027",
+  "call_date": "2026-11-19",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 6.9,
+    "tone_breakdown": {
+      "positive": 56,
+      "neutral": 33,
+      "cautious": 11
+    },
+    "hedge_word_count": 4,
+    "guidance_direction": "raised",
+    "capex_tone": "maintained",
+    "q_and_a_defensiveness_score": 3.0,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "We have noted a couple times this year that we did see some pressure in the first quarter in April, and then again in the second quarter, we saw some softness in June.",
+        "speaker": "John Furner",
+        "timestamp": null
+      },
+      {
+        "quote": "We've had some cost pressures throughout the year on fuel and transportation. I think some of those will remain true as long as diesel fuel remains elevated.",
+        "speaker": "John Furner",
+        "timestamp": null
+      },
+      {
+        "quote": "As far as looking ahead, it is hard to call. Diesel prices are coming down, but it is a real cost. We've noted that it was a significant impact over the course of the year",
+        "speaker": "John Furner",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter (FQ2-2027), the framing shifted from defending a tariff-refund-driven quarter amid a pressured consumer to describing the customer as 'stable, resilient', raising guidance on a clean sales beat, and spotlighting new offensive initiatives (the bundled Walmart+/Sam's Club Plus membership, agentic commerce controls and restaurant delivery)."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 4,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 3,
+    "softness": 1,
+    "uncertainty": 0,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "ticker": "JPM",
+  "label": "Q2-2026",
+  "call_date": "2026-07-14",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 7.2,
+    "tone_breakdown": {
+      "positive": 50,
+      "neutral": 33,
+      "cautious": 17
+    },
+    "hedge_word_count": 2,
+    "guidance_direction": "raised",
+    "capex_tone": "accelerating",
+    "q_and_a_defensiveness_score": 2.5,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "It's getting close to as good as it gets. We just don't know how long it's going to last.",
+        "context": "supply chains management? As we put all that together, what are your thoughts? Jamie Dimon: It's getting close to as good as it gets. We just don't know how long it's going to last. Matt O'Connor: Okay. The rate expectations continue to move all over the place out there,",
+        "speaker": "Jamie Dimon",
+        "timestamp": null
+      },
+      {
+        "quote": "yield-seeking flows are still a factor and probably a little bit of a risk.",
+        "context": "In light of the fact that the rate environment is a little bit more hawkish, yield-seeking flows are still a factor and probably a little bit of a risk. On balance, the picture is in line with our expectations for this year, which is",
+        "speaker": "Jeremy Barnum",
+        "timestamp": null
+      },
+      {
+        "quote": "a cohort of consumers who are experiencing negative real wage growth and that potentially creating some distress for those folks.",
+        "context": "than normal inflationary environment. I think Marianne had made some comments at some point about a cohort of consumers who are experiencing negative real wage growth and that potentially creating some distress for those folks. Some of that statistically is kind of always going to be true in any moment",
+        "speaker": "Jeremy Barnum",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Versus Q1-2026's emphasis on regulatory-capital complaints and geopolitical/energy caveats around unchanged guidance, management now raises NII ex-Markets (to about $96.5 billion) and expense guidance and lowers the card charge-off outlook on revenue outperformance, framing conditions as 'close to as good as it gets' while succession and leadership changes take a prominent place."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 2,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 1,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 1,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "ticker": "CAT",
+  "label": "Q2-2026",
+  "call_date": "2026-08-04",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 7.8,
+    "tone_breakdown": {
+      "positive": 58,
+      "neutral": 31,
+      "cautious": 11
+    },
+    "hedge_word_count": 3,
+    "guidance_direction": "raised",
+    "capex_tone": "maintained",
+    "q_and_a_defensiveness_score": 2.0,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "Sales to users increased in EAME due to strength in Europe and Africa, but were lower than we anticipated due to softness in the Middle East. In Asia Pacific, growth was driven by China, but softness outside of China kept the overall region below our expectations.",
+        "speaker": "Joseph Creed",
+        "timestamp": null
+      },
+      {
+        "quote": "Due to the increased sales and revenues outlook, full year adjusted operating profit margin will be higher than we expected in April. Excluding the expected IEEPA tariff recoveries, our full year adjusted operating margin would be near the bottom of the range at the higher sales level.",
+        "speaker": "Kyle Epley",
+        "timestamp": null
+      },
+      {
+        "quote": "As far as the margins on your other question, I think tariffs were a little better than maybe we expected. So you would expect that to continue. We might see a little pressure on freight in the back half and some of the costs, just everything going on in the world. But we're also installing capacity that puts pressure on depreciation",
+        "speaker": "Joseph Creed",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Versus the Q1-2026 call's power-generation-led story, management framed 'broadening momentum' across all three segments, with Construction Industries sales to users accelerating to 22% on rental fleet loading and the new Major Projects fleet, full-year growth raised again to mid-to-high teens, and margins lifted by $392 million of IEEPA tariff recoveries."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 3,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 0,
+    "softness": 2,
+    "uncertainty": 1,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

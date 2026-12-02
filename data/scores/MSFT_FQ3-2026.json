@@ -1,0 +1,53 @@
+{
+  "ticker": "MSFT",
+  "label": "FQ3-2026",
+  "call_date": "2026-04-29",
+  "model": "claude (in-session subagent, blind to returns)",
+  "quotes_verified": "3/3",
+  "had_prior_quarter": true,
+  "scores": {
+    "overall_sentiment_score": 7.0,
+    "tone_breakdown": {
+      "positive": 52,
+      "neutral": 31,
+      "cautious": 17
+    },
+    "hedge_word_count": 0,
+    "guidance_direction": "raised",
+    "capex_tone": "accelerating",
+    "q_and_a_defensiveness_score": 3.5,
+    "top_three_cautious_phrases": [
+      {
+        "quote": "Bookings growth was impacted by weaker renewals, as customers balance spend between the traditional per-seat and the emerging seats-plus-consumption model.",
+        "speaker": "Amy Hood",
+        "timestamp": null
+      },
+      {
+        "quote": "Even with these additional investments and continued efforts to bring GPU, CPU, and storage capacity online faster, we expect to remain constrained at least through 2026.",
+        "speaker": "Amy Hood",
+        "timestamp": null
+      },
+      {
+        "quote": "In More Personal Computing, we are lapping strong prior-year comparables, navigating complex PC market dynamics impacted by memory prices, and refocusing on delivering quality and value to consumers.",
+        "speaker": "Amy Hood",
+        "timestamp": null
+      }
+    ],
+    "forward_looking_specificity": "quantitative_guidance",
+    "biggest_narrative_shift_vs_prior_quarter": "Versus the prior quarter's defense of CapEx ROI through first-party capacity allocation, management now framed the story as a business-model transition from per-seat to seats-plus-usage pricing (GitHub Copilot usage-based billing, consumption credits), backed by a quantified ~$190B calendar-2026 CapEx plan including ~$25B of component inflation and an admission that capacity stays constrained through 2026."
+  },
+  "validation_problems": [],
+  "hedge_word_count_code": 0,
+  "hedge_word_breakdown_code": {
+    "challenging": 0,
+    "headwinds": 0,
+    "softness": 0,
+    "uncertainty": 0,
+    "cautious": 0,
+    "normalization": 0,
+    "elongated": 0,
+    "mixed": 0,
+    "choppy": 0,
+    "transitory": 0
+  }
+}

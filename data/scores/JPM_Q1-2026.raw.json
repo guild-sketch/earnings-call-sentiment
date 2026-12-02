@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 6.2,
+  "tone_breakdown": {
+    "positive": 40,
+    "neutral": 36,
+    "cautious": 24
+  },
+  "hedge_word_count": 1,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "maintained",
+  "q_and_a_defensiveness_score": 3.0,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "we do have some concerns with elements of what's been put forward primarily with the G-SIB proposals",
+      "context": "to the full set of U.S. banks is unquestionably a difficult task. With that said, we do have some concerns with elements of what's been put forward primarily with the G-SIB proposals . On the left-hand side, we show you our preliminary estimate of the impact on",
+      "speaker": "Jeremy Barnum",
+      "timestamp": null
+    },
+    {
+      "quote": "And I think when there's a credit cycle, losses will be worse than people expect relative to the scenario.",
+      "context": "not just by private credit elsewhere. And there will be a credit cycle 1 day. And I think when there's a credit cycle, losses will be worse than people expect relative to the scenario. I don't think it's systemic. It almost can't be systemic at that size relative to",
+      "speaker": "James Dimon",
+      "timestamp": null
+    },
+    {
+      "quote": "But if things start getting derailed, I would be surprised if you don't see some impact on sentiment and on deal decision-making.",
+      "context": "with their plans in the hope or maybe expectation that we get relatively quick resolutions. But if things start getting derailed, I would be surprised if you don't see some impact on sentiment and on deal decision-making. But for right now, it seems quite resilient. James Mitchell: Okay. And just a follow-up",
+      "speaker": "Jeremy Barnum",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus the Q4-2025 call, which centered on justifying a large expense step-up and the threat of a credit card APR cap, management now leads with pointed criticism of the Basel III endgame and G-SIB reproposals (about $20 billion of added G-SIB capital) and adds Middle East/energy-price and private-credit-cycle risk as explicit caveats on otherwise reaffirmed guidance."
+}

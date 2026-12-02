@@ -1,0 +1,14 @@
+{
+  "ticker": "AMZN",
+  "label": "Q3-2026",
+  "company": "Amazon",
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/amazon-amzn-q3-2026-earnings-call-transcript/",
+  "call_date": "2026-10-29",
+  "call_time_et": "17:00",
+  "url_publish_date": "2026-10-30",
+  "words": 8369,
+  "qa_words": 8333,
+  "has_qa": true,
+  "status": "ok",
+  "call_time_source": "company_schedule"
+}

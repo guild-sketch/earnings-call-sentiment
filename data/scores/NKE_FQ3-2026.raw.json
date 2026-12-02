@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 4.6,
+  "tone_breakdown": {
+    "positive": 38,
+    "neutral": 30,
+    "cautious": 32
+  },
+  "hedge_word_count": 8,
+  "guidance_direction": "lowered",
+  "capex_tone": "decelerating",
+  "q_and_a_defensiveness_score": 5.0,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "sell-through trends are not yet where we want them to be. Despite making progress versus a year ago, digital is still too promotional",
+      "context": "Order books are growing, and we are taking back shelf space. However, sell-through trends are not yet where we want them to be. Despite making progress versus a year ago, digital is still too promotional. Markdowns across the marketplace remain elevated.",
+      "speaker": "Matthew Friend",
+      "timestamp": null
+    },
+    {
+      "quote": "we anticipate ending the fourth quarter with elevated inventory",
+      "context": "Given the softness in Sportswear, traffic patterns, and promotions across Europe, as well as recent disruption in the Middle East, we anticipate ending the fourth quarter with elevated inventory.",
+      "speaker": "Matthew Friend",
+      "timestamp": null
+    },
+    {
+      "quote": "we could experience unplanned volatility due to the disruption in the Middle East, rising oil prices, and other factors",
+      "context": "We also recognize that the environment around us has become increasingly dynamic, and we could experience unplanned volatility due to the disruption in the Middle East, rising oil prices, and other factors that could impact either input costs or consumer behavior.",
+      "speaker": "Matthew Friend",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on within-call comparisons, management moved from last quarter's 'middle innings of our comeback' framing to repeatedly conceding the comeback is 'taking longer than we would like,' while replacing 90-day guidance with a nine-month outlook (revenue down low single digits, earnings flattish) tied to finishing Win Now actions by calendar year-end."
+}

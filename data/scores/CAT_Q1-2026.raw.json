@@ -1,0 +1,31 @@
+{
+  "overall_sentiment_score": 7.3,
+  "tone_breakdown": {
+    "positive": 55,
+    "neutral": 32,
+    "cautious": 13
+  },
+  "hedge_word_count": 2,
+  "guidance_direction": "raised",
+  "capex_tone": "accelerating",
+  "q_and_a_defensiveness_score": 2.5,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "Now on Slide 5, I'll provide an update on our outlook. While there is increased uncertainty due to geopolitical events and elevated energy prices, our end markets have been resilient. We are closely monitoring the environment, and we are not forecasting material impact to our 2026 outlook at this time.",
+      "speaker": "Joseph Creed",
+      "timestamp": null
+    },
+    {
+      "quote": "The year began a bit slower than we had anticipated, primarily due to timing as volume was affected by some short-term production delays. First quarter profit for Resource Industries decreased by 39% versus the prior year to $378 million. The segment's margin of 10.0% was a decrease of 700 basis points versus the prior year",
+      "speaker": "Andrew R. Bonfield",
+      "timestamp": null
+    },
+    {
+      "quote": "In EAME, Europe is expected to remain stable, supported by nonresidential construction and construction activity in Africa is projected to remain strong. While softening in the Middle East is anticipated, as of now, we expect the impact on EAME sales to users to be limited. In Asia/Pacific, outside of China, softer conditions are expected.",
+      "speaker": "Joseph Creed",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Versus the Q4-2025 call's 2026 guide of growth around the top of the 5% to 7% range with large-engine capacity doubling, management raised 2026 growth to low double digits, lifted 2030 targets (6% to 9% CAGR, power generation more than 3x) and expanded large reciprocating engine capacity to nearly 3x 2024 levels, while adding a new caveat about geopolitical uncertainty and elevated energy prices."
+}

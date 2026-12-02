@@ -1,0 +1,11 @@
+{
+ "n": 34,
+ "sentiment_on_surprise_coef_per_bp": 0.002331465493481538,
+ "sentiment_on_surprise_p": 0.796681785611229,
+ "within_r_sentiment_surprise": 0.05610567638359698,
+ "r2_fe_only": 0.23497741562371655,
+ "r2_fe_surprise": 0.3214387588040102,
+ "r2_fe_surprise_tone": 0.47011416080293256,
+ "partial_r2_tone_given_surprise": 0.2191038818204181,
+ "share_beat": 0.8235294117647058
+}

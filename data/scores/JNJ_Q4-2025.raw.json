@@ -1,0 +1,34 @@
+{
+  "overall_sentiment_score": 7.3,
+  "tone_breakdown": {
+    "positive": 66,
+    "neutral": 26,
+    "cautious": 8
+  },
+  "hedge_word_count": 1,
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "accelerating",
+  "q_and_a_defensiveness_score": 3.2,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "the court did not uphold its proper gatekeeping duty with respect to the reliability of plaintiff's experts' opinions and we will appeal",
+      "context": "In other parts of the ruling, the court did not uphold its proper gatekeeping duty with respect to the reliability of plaintiff's experts' opinions and we will appeal. The decision only serves to bolster our overall litigation strategy.",
+      "speaker": "Joe Wolk",
+      "timestamp": null
+    },
+    {
+      "quote": "our EPS and margin outlooks absorb the previously referenced incremental tariffs the impact of the voluntary U.S. Government agreement and a higher share count",
+      "context": "The incremental dilutive shares for next year are worth slightly more than $0.05 headwind versus 2025. Relative to current analyst expectations, our EPS and margin outlooks absorb the previously referenced incremental tariffs the impact of the voluntary U.S. Government agreement and a higher share count.",
+      "speaker": "Joe Wolk",
+      "timestamp": null
+    },
+    {
+      "quote": "We anticipate Stellara to continue to follow the HUMIRA erosion curve which accelerated",
+      "context": "We anticipate Stellara to continue to follow the HUMIRA erosion curve which accelerated as we move to the 2025 compared to the start. While not nearly as impactful as Stellara, we do anticipate generic impact for both Symphony and OPSUMIT to begin in 2026.",
+      "speaker": "Joe Wolk",
+      "timestamp": null
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "No prior-quarter transcript was supplied, so based only on within-call comparisons, management shifted from absorbing the Stellara loss of exclusivity (now 'firmly placing the Stellara LOE in the rearview mirror') to framing a 'new era of accelerated growth' with a $100B 2026 revenue midpoint, growth faster than 2025, and line of sight to double-digit growth by the end of the decade."
+}
