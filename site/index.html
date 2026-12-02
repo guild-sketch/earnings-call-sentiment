@@ -74,6 +74,38 @@ p { margin: 0; }
 .gh:hover { background: var(--ink); color: var(--bg); }
 @media (max-width: 720px) { .top nav { display: none; } }
 
+/* Ticker tape */
+.ticker { border-top: 1px solid var(--line); overflow: hidden; background: var(--bg); font: 500 0.78rem/1 var(--mono); }
+.ticker-track { display: flex; width: max-content; animation: tick 90s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track a { display: inline-flex; gap: 8px; align-items: baseline; padding: 8px 18px; color: var(--muted); text-decoration: none; white-space: nowrap; border-right: 1px solid var(--line); }
+.ticker-track a:hover { color: var(--ink); background: var(--sunk); }
+.ticker-track b { color: var(--ink); }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker { overflow-x: auto; } .ticker-track { animation: none; } }
+
+/* Entrance motion: elements start at their final state for readers with reduced motion */
+.bar.grow { transform-box: fill-box; animation: grow .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+.bar.grow.up { transform-origin: 50% 100%; } .bar.grow.dn { transform-origin: 50% 0%; }
+@keyframes grow { from { transform: scaleY(0); } }
+.pt.pop { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.2,1.4,.4,1) both; animation-delay: var(--d, 0s); }
+@keyframes pop { from { transform: scale(0); } }
+.scan::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(94 227 161 / .06), transparent) no-repeat; background-size: 100% 35%;
+  animation: scan 7s linear infinite; }
+@keyframes scan { from { background-position: 0 -120%; } to { background-position: 0 220%; } }
+@media (prefers-reduced-motion: reduce) { .scan::after { display: none; } }
+section.block, #top { scroll-margin-top: 96px; }
+
+/* 3D view */
+.cube-wrap { position: relative; }
+#cube { display: block; width: 100%; height: clamp(420px, 52vw, 580px); cursor: grab; touch-action: none; }
+#cube.drag { cursor: grabbing; }
+@media (max-width: 640px) { .cube-hint { display: none; } }
+.cube-hint { position: absolute; right: 14px; bottom: 12px; font: 500 0.74rem/1.3 var(--mono); color: var(--mid); pointer-events: none; text-align: right; }
+.cube-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 0.78rem/1.4 var(--mono); color: var(--muted); margin-top: 10px; }
+.cube-legend span b { color: var(--ink); }
+
 /* Hero */
 .hero { padding-block: clamp(32px, 5vw, 64px) 28px; }
 .hero h1 { font-size: clamp(1.9rem, 5vw, 3.3rem); max-width: 22ch; line-height: 1.15; }
@@ -241,12 +273,13 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-cont
       <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="9" width="3" height="4" rx="1" fill="currentColor"/><rect x="6" y="5" width="3" height="12" rx="1" fill="currentColor"/><rect x="11" y="2" width="3" height="18" rx="1" fill="currentColor"/><rect x="16" y="7" width="3" height="8" rx="1" fill="currentColor"/></svg>
       earnings-call-tone
     </a>
-    <nav aria-label="Sections"><a href="#findings" data-k="1">findings</a><a href="#explorer" data-k="2">explore</a><a href="#numbers" data-k="3">vs. earnings</a><a href="#robustness" data-k="4">robustness</a><a href="#method" data-k="5">method</a></nav>
+    <nav aria-label="Sections"><a href="#findings" data-k="1">findings</a><a href="#space" data-k="2">3d</a><a href="#numbers" data-k="3">vs. earnings</a><a href="#explorer" data-k="4">explore</a><a href="#robustness" data-k="5">robustness</a><a href="#method" data-k="6">method</a></nav>
     <a class="gh" id="ghLink" href="#method">
       <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
       code + data
     </a>
   </div>
+  <div class="ticker" aria-label="All scored calls, newest first"><div class="ticker-track" id="ticker"></div></div>
 </header>
 
 <main id="top">
@@ -265,7 +298,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-cont
       <div class="row cav"><span class="k">Check</span><span id="tldrBut"></span></div>
     </div>
 
-    <div class="tape chart panel" id="tape" data-title="next-day excess return, all 34 calls">
+    <div class="tape chart panel scan" id="tape" data-title="next-day excess return, all 34 calls">
       <div class="tape-head">
         <p>Each bar is one call, ranked from most nervous to most confident <em>for that company</em>. Bar height is the next-day <span class="term" data-term="excess" tabindex="0">excess return</span>: the stock's move minus the S&amp;P 500.</p>
         <div class="legend"><span><i style="background:var(--nerv)"></i>Fell vs. market</span><span><i style="background:var(--conf)"></i>Rose vs. market</span></div>
@@ -317,6 +350,21 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-cont
           <div><h3>Which signals line up with the next-day move?</h3><p class="note"><span class="term" data-term="spearman" tabindex="0">Spearman rank correlation</span> with next-day <span class="term" data-term="excess" tabindex="0">excess return</span>, within company. Filled bars have <span class="term" data-term="pval" tabindex="0">p</span> &lt; 0.05.</p></div>
         </div>
         <div id="corr"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="space">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">3D view</p>
+        <h2>Tone, defensiveness and the reaction in one space</h2>
+        <p class="lede">Each sphere is a call. Left to right is tone against the company's norm, height is the next-day <span class="term" data-term="excess" tabindex="0">excess return</span>, and depth is how defensive management was in Q&amp;A. The tilted sheet is the headline fit: more confident calls sit higher. Drag to turn it; click a sphere to open the call.</p>
+      </div>
+      <div class="panel cube-wrap scan" data-title="34 calls, 3 dimensions">
+        <canvas id="cube" aria-label="Rotating 3D scatter of the 34 calls by tone, Q&amp;A defensiveness and next-day excess return" role="img"></canvas>
+        <div class="cube-hint">drag to rotate · hover for detail</div>
+        <div class="cube-legend"><span><b style="color:var(--conf)">●</b> rose vs. market</span><span><b style="color:var(--nerv)">●</b> fell vs. market</span><span>sphere size = size of the move</span><span><b style="color:var(--accent)">■</b> fitted tone slope</span></div>
       </div>
     </div>
   </section>
@@ -434,6 +482,9 @@ const D = {"companies":{"AAPL":{"name":"Apple","sector":"Tech hardware"},"MSFT":
 const REPO_URL = "";
 
 const NS = "http://www.w3.org/2000/svg";
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Entrance animations play once, the first time each chart is drawn.
+const ANIM = { tape: !REDUCED, scatter: !REDUCED };
 const $ = (s) => document.querySelector(s);
 function h(tag, attrs = {}, ...kids) {
   const isSvg = ["svg","g","rect","circle","line","path","text","polyline","title"].includes(tag);
@@ -543,7 +594,8 @@ function drawTape() {
   sorted.forEach((c, i) => {
     const x = m.l + i * bw + bw * 0.16, w = bw * 0.68, y0 = y(0), y1 = y(c.ar1);
     const r = h("rect", {
-      class: "bar", x, y: Math.min(y0, y1), width: w, height: Math.max(1.5, Math.abs(y1 - y0)), rx: 2,
+      class: "bar" + (ANIM.tape ? ` grow ${c.ar1 < 0 ? "dn" : "up"}` : ""), style: ANIM.tape ? `--d:${(i * 0.025).toFixed(3)}s` : null,
+      x, y: Math.min(y0, y1), width: w, height: Math.max(1.5, Math.abs(y1 - y0)), rx: 2,
       fill: c.ar1 < 0 ? cssv("--nerv") : cssv("--conf"), tabindex: 0, role: "button", "aria-label": `${c.t} ${c.label}: ${pct(c.ar1)} next day`,
       on: {
         mouseenter: (ev) => { const b = $("#tape").getBoundingClientRect(), rb = ev.target.getBoundingClientRect(); tip.show(callTip(c), rb.left - b.left + rb.width / 2, rb.top - b.top); },
@@ -559,6 +611,7 @@ function drawTape() {
   svg.append(h("text", { x: m.l, y: H - 8 }, narrow ? "← more nervous" : "← more nervous than the company's norm"));
   svg.append(h("text", { x: W - m.r, y: H - 8, "text-anchor": "end" }, "more confident →"));
   host.append(svg);
+  ANIM.tape = false;
 }
 
 function drawStats() {
@@ -605,7 +658,7 @@ function drawScatter() {
     const on = !S.hi || c.t === S.hi;
     const col = c[yk] < 0 ? cssv("--nerv") : cssv("--conf");
     const pt = h("circle", {
-      class: "pt", cx: X(c[xk]), cy: Y(c[yk]), r: S.hi && on ? 7 : 5.5, fill: col, "fill-opacity": on ? 0.85 : 0.12,
+      class: "pt" + (ANIM.scatter ? " pop" : ""), style: ANIM.scatter ? `--d:${(CALLS.indexOf(c) * 0.02).toFixed(3)}s` : null, cx: X(c[xk]), cy: Y(c[yk]), r: S.hi && on ? 7 : 5.5, fill: col, "fill-opacity": on ? 0.85 : 0.12,
       stroke: on ? cssv("--surface") : "none", "stroke-width": 1.5, tabindex: on ? 0 : -1, role: "button", "aria-label": `${c.t} ${c.label}`,
       on: {
         mouseenter: (ev) => { const b = $("#scatter").parentElement.getBoundingClientRect(), r = ev.target.getBoundingClientRect(); tip.show(callTip(c), r.left - b.left + r.width / 2, r.top - b.top); },
@@ -618,6 +671,7 @@ function drawScatter() {
     if (S.hi && on) svg.append(h("text", { x: X(c[xk]) + 9, y: Y(c[yk]) + 4, style: "font-size:10px" }, c.label));
   });
   host.append(svg);
+  ANIM.scatter = false;
 
   const r = D.regs[(S.view === "within" ? "fe" : "pool") + S.h];
   $("#fitTitle").textContent = S.view === "within" ? "Within-company fit" : "Pooled fit";
@@ -860,6 +914,124 @@ function drawSurpriseSide() {
   $("#surpNote").textContent = `Tone and the EPS surprise are almost unrelated within each company (r = ${S2.within_r_sentiment_surprise.toFixed(2)}), so the slope barely moves when the surprise is added. Tone explains about ${Math.round(S2.partial_r2_tone_given_surprise * 100)}% of the next-day variation the surprise leaves unexplained.`;
 }
 
+/* ---------- Ticker ---------- */
+function drawTicker() {
+  const items = [...CALLS].sort((a, b) => b.date.localeCompare(a.date)).map((c) =>
+    h("a", { href: "#" + callId(c), on: { click: (e) => { e.preventDefault(); openCall(c, true); } } },
+      h("b", {}, c.t), c.label.replace("-20", "-"), h("span", {}, "tone " + c.sent.toFixed(1)),
+      h("span", { class: c.ar1 < 0 ? "nerv" : "conf" }, (c.ar1 < 0 ? "▼ " : "▲ ") + pct(c.ar1))));
+  const clones = items.map((n) => { const k = n.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.tabIndex = -1;
+    const c = CALLS.find((x) => "#" + callId(x) === n.getAttribute("href")); k.addEventListener("click", (e) => { e.preventDefault(); openCall(c, true); }); return k; });
+  $("#ticker").replaceChildren(...items, ...clones);
+}
+
+/* ---------- 3D space (canvas, no library) ---------- */
+function initCube() {
+  const cv = $("#cube"), ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const tip = tipFor(cv.parentElement);
+  const xs = CALLS.map((c) => c.sentW), ys = CALLS.map((c) => c.ar1), zs = CALLS.map((c) => c.def);
+  const rng = (a) => [Math.min(...a), Math.max(...a)];
+  const [x0, x1] = rng(xs), [y0, y1] = [-Math.max(...ys.map(Math.abs)), Math.max(...ys.map(Math.abs))], [z0, z1] = rng(zs);
+  const nx = (v) => ((v - x0) / (x1 - x0)) * 2 - 1, ny = (v) => ((v - y0) / (y1 - y0)) * 2 - 1, nz = (v) => ((v - z0) / (z1 - z0)) * 2 - 1;
+  const amax = Math.max(...ys.map(Math.abs));
+  const pts = CALLS.map((c) => ({ c, p: [nx(c.sentW), ny(c.ar1), nz(c.def)], r: 4 + 9 * Math.abs(c.ar1) / amax }));
+  const slope = D.fits.within1.slope;
+  let yaw = -0.6, pitch = -0.38, auto = !REDUCED, drag = null, hover = null, W = 0, H = 0, dpr = 1, last = 0;
+  const col = { ink: cssv("--ink"), mid: cssv("--mid"), line: cssv("--line"), conf: cssv("--conf"), nerv: cssv("--nerv"), acc: cssv("--accent"), muted: cssv("--muted"), bg: cssv("--surface") };
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
+  function proj([x, y, z]) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1_ = x * cy - z * sy, z1_ = x * sy + z * cy;
+    const y2 = y * cp - z1_ * sp, z2 = y * sp + z1_ * cp;
+    const s = Math.min(W * 0.85, H) * 0.29, f = 3.4 / (3.4 + z2);
+    return [W / 2 + x1_ * s * f, H / 2 - y2 * s * f - H * 0.07, z2, f];
+  }
+  const line = (a, b, c, w = 1, dash = null) => { const p = proj(a), q = proj(b); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+  const label = (a, t, c = col.muted, align = "center") => {
+    const p = proj(a), w = ctx.measureText(t).width;
+    let x = align === "center" ? p[0] - w / 2 : align === "right" ? p[0] - w : p[0];
+    x = Math.max(4, Math.min(W - w - 4, x));
+    ctx.fillStyle = c; ctx.textAlign = "left"; ctx.fillText(t, x, Math.max(12, Math.min(H - 4, p[1])));
+  };
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = "11px " + getComputedStyle(document.body).getPropertyValue("--mono");
+    // floor grid
+    for (let i = -1; i <= 1.001; i += 0.5) { line([i, -1, -1], [i, -1, 1], col.line); line([-1, -1, i], [1, -1, i], col.line); }
+    // box edges
+    [[[-1, -1, -1], [-1, 1, -1]], [[1, -1, -1], [1, 1, -1]], [[-1, -1, 1], [-1, 1, 1]], [[1, -1, 1], [1, 1, 1]],
+     [[-1, 1, -1], [1, 1, -1]], [[-1, 1, 1], [1, 1, 1]], [[-1, 1, -1], [-1, 1, 1]], [[1, 1, -1], [1, 1, 1]]].forEach(([a, b]) => line(a, b, col.line, 1, [2, 4]));
+    // zero-return plane outline
+    const yz = ny(0);
+    [[[-1, yz, -1], [1, yz, -1]], [[1, yz, -1], [1, yz, 1]], [[1, yz, 1], [-1, yz, 1]], [[-1, yz, 1], [-1, yz, -1]]].forEach(([a, b]) => line(a, b, col.mid, 1));
+    // fitted sheet: ar = slope * sentW (flat in depth)
+    const fy = (xn) => ny(slope * (x0 + (xn + 1) / 2 * (x1 - x0)));
+    const corners = [[-1, fy(-1), -1], [1, fy(1), -1], [1, fy(1), 1], [-1, fy(-1), 1]].map(proj);
+    ctx.fillStyle = col.acc; ctx.globalAlpha = 0.09; ctx.beginPath(); corners.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 0.7; ctx.strokeStyle = col.acc; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.globalAlpha = 1; ctx.setLineDash([]);
+    // axis labels
+    label([0, -1.1, -1.34], "tone vs. company norm →", col.muted);
+    label([-1.08, -1.1, -1.18], "nervous", col.nerv, "right"); label([1.08, -1.1, -1.18], "confident", col.conf, "left");
+    label([-1.12, 1.08, -1], "+" + Math.round(y1 * 100) + "%", col.muted, "right"); label([-1.12, ny(0), -1], "0%", col.muted, "right"); label([-1.12, -1, -1], MINUS + Math.round(-y0 * 100) + "%", col.muted, "right");
+    label([1.2, -1.12, 0], "Q&A defensiveness →", col.muted, "left");
+    // points, far to near, with drop lines to the floor
+    const order = pts.map((o) => ({ o, q: proj(o.p) })).sort((a, b) => b.q[2] - a.q[2]);
+    order.forEach(({ o, q }) => {
+      const fl = proj([o.p[0], -1, o.p[2]]);
+      ctx.strokeStyle = o.c.ar1 < 0 ? col.nerv : col.conf; ctx.globalAlpha = 0.28; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(fl[0], fl[1]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = 0.35; ctx.fillStyle = col.mid; ctx.beginPath(); ctx.ellipse(fl[0], fl[1], 3 * fl[3], 1.4 * fl[3], 0, 0, 7); ctx.fill();
+      const r = o.r * q[3], c = o.c.ar1 < 0 ? col.nerv : col.conf, on = hover === o;
+      ctx.globalAlpha = 1;
+      const g = ctx.createRadialGradient(q[0] - r * 0.35, q[1] - r * 0.35, r * 0.1, q[0], q[1], r);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(0.25, c); g.addColorStop(1, c);
+      ctx.shadowColor = c; ctx.shadowBlur = on ? 22 : 10;
+      ctx.fillStyle = g; ctx.globalAlpha = 0.55 + 0.45 * Math.min(1, (q[3] - 0.6) * 1.6);
+      ctx.beginPath(); ctx.arc(q[0], q[1], on ? r * 1.35 : r, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+      if (on) { ctx.strokeStyle = col.acc; ctx.lineWidth = 2; ctx.stroke(); }
+      o.screen = [q[0], q[1], (on ? r * 1.35 : r)];
+    });
+  }
+  function frame(t) {
+    const dt = Math.min(50, t - (last || t)); last = t;
+    if (auto && !drag && !hover) yaw += dt * 0.00018;
+    draw();
+    if (visible) requestAnimationFrame(frame); else running = false;
+  }
+  let visible = true, running = false;
+  const start = () => { if (!running) { running = true; last = 0; requestAnimationFrame(frame); } };
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
+  function pick(ev) {
+    const b = cv.getBoundingClientRect(), mx = ev.clientX - b.left, my = ev.clientY - b.top;
+    let best = null, bd = 1e9;
+    pts.forEach((o) => { if (!o.screen) return; const d = Math.hypot(o.screen[0] - mx, o.screen[1] - my); if (d < Math.max(10, o.screen[2] + 4) && d < bd) { bd = d; best = o; } });
+    return best;
+  }
+  cv.addEventListener("pointerdown", (ev) => { drag = { x: ev.clientX, y: ev.clientY, yaw, pitch, moved: false }; cv.classList.add("drag"); cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener("pointermove", (ev) => {
+    if (drag) {
+      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      yaw = drag.yaw + dx * 0.008; pitch = Math.max(-1.25, Math.min(0.2, drag.pitch - dy * 0.006)); tip.hide(); if (!running) draw(); return;
+    }
+    const o = pick(ev); hover = o;
+    if (o) { const b = cv.getBoundingClientRect(), pb = cv.parentElement.getBoundingClientRect(); tip.show(callTip(o.c) + `<br>Defensiveness ${o.c.def.toFixed(1)}`, o.screen[0] + b.left - pb.left, o.screen[1] + b.top - pb.top - o.screen[2]); cv.style.cursor = "pointer"; }
+    else { tip.hide(); cv.style.cursor = ""; }
+    if (!running) draw();
+  });
+  cv.addEventListener("pointerup", (ev) => {
+    const d = drag; drag = null; cv.classList.remove("drag");
+    if (d && !d.moved) { const o = pick(ev); if (o) openCall(o.c, true); }
+    auto = false; // the reader has taken control
+  });
+  cv.addEventListener("pointerleave", () => { hover = null; tip.hide(); if (!running) draw(); });
+  addEventListener("resize", () => { size(); draw(); });
+  size(); draw();
+  if (!REDUCED) start();
+}
+
 /* ---------- Boot ---------- */
 function drawAll() { drawTape(); drawScatter(); drawTerciles(); drawSurprise(); drawHeat(); drawForest(); renderExplorer(); }
 function fromHash() {
@@ -867,12 +1039,13 @@ function fromHash() {
   const c = CALLS.find((x) => callId(x) === id);
   if (c) { E.t = c.t; E.call = c; renderExplorer(); }
 }
-drawStats(); drawChips(); drawCorr();
+drawStats(); drawChips(); drawCorr(); drawTicker();
 bindSeg([["v-within", "within"], ["v-pooled", "pooled"]], "view", S, drawScatter);
 bindSeg([["h-1", "1"], ["h-5", "5"]], "h", S, drawScatter);
 bindSeg([["r-1", "1"], ["r-5", "5"]], "h", R, drawForest);
 bindSeg([["s-1", "1"], ["s-5", "5"]], "h", SU, drawSurprise);
 drawSurpriseSide();
+try { initCube(); } catch (e) { $("#space").hidden = true; }
 drawAll();
 fromHash();
 window.addEventListener("hashchange", fromHash);
