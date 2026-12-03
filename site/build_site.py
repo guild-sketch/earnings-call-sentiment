@@ -20,7 +20,7 @@ import config  # noqa: E402
 OUT = ROOT / "output"
 # Public address of the deployed site, used for share-card links. Override with SITE_URL=...
 import os
-SITE_URL = os.environ.get("SITE_URL", "https://earnings-call-tone.vercel.app").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://guild-sketch.github.io/earnings-call-sentiment").rstrip("/")
 AUTHOR = "Stryder Bateman"
 TITLE = "Does a nervous earnings call sink the stock? | Stryder Bateman"
 DESC = ("An LLM scores 34 earnings calls for how confident or nervous management sounds, "

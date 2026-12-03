@@ -8,7 +8,7 @@ This project scores earnings call transcripts for management tone with a languag
 those scores against the stock's reaction relative to the S&P 500. It automates a judgment that
 buy-side analysts make by hand every quarter.
 
-**Live dashboard:** _link added on deploy_
+**Live dashboard:** https://guild-sketch.github.io/earnings-call-sentiment/
 
 ![Share card](site/og.png)
 

@@ -9,7 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 OUT, DOCS = ROOT / "output", ROOT / "docs"
-SITE_URL = "earnings-call-tone.vercel.app"
+SITE_URL = "guild-sketch.github.io/earnings-call-sentiment"
 
 df = pd.read_csv(OUT / "scored_dataset.csv")
 reg = pd.read_csv(OUT / "regressions.csv").set_index("model")
