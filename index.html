@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An LLM scores 34 earnings calls for how confident or nervous management sounds, then tests the scores against next-day stock moves vs. the S&amp;P 500.">
+<meta name="author" content="Stryder Bateman">
+<meta name="theme-color" content="#0c100e">
+<link rel="canonical" href="https://guild-sketch.github.io/earnings-call-sentiment/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Does a nervous earnings call sink the stock? | Stryder Bateman">
+<meta property="og:description" content="An LLM scores 34 earnings calls for how confident or nervous management sounds, then tests the scores against next-day stock moves vs. the S&amp;P 500.">
+<meta property="og:url" content="https://guild-sketch.github.io/earnings-call-sentiment/">
+<meta property="og:image" content="https://guild-sketch.github.io/earnings-call-sentiment/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Does a nervous earnings call sink the stock? | Stryder Bateman">
+<meta name="twitter:description" content="An LLM scores 34 earnings calls for how confident or nervous management sounds, then tests the scores against next-day stock moves vs. the S&amp;P 500.">
+<meta name="twitter:image" content="https://guild-sketch.github.io/earnings-call-sentiment/og.png">
+<title>Earnings Call Tone · Stryder Bateman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230c100e%27/%3E%3Crect x=%275%27 y=%2713%27 width=%274%27 height=%276%27 fill=%27%235ee3a1%27/%3E%3Crect x=%2711%27 y=%278%27 width=%274%27 height=%2716%27 fill=%27%235ee3a1%27/%3E%3Crect x=%2717%27 y=%275%27 width=%274%27 height=%2722%27 fill=%27%23ffc857%27/%3E%3Crect x=%2723%27 y=%2711%27 width=%274%27 height=%2710%27 fill=%27%23ff7a66%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+</head>
+<body>
+<style>
+/* Layout: a terminal session that reads top to bottom. Single dark look by choice; every color is set explicitly. */
+:root {
+  --bg: #0c100e; --surface: #111714; --sunk: #18201c; --ink: #e2ebe5; --muted: #9fb0a6; --line: #2a3630;
+  --nerv: #ff7a66; --conf: #5ee3a1; --accent: #ffc857; --mid: #6f8178; --cyan: #7fd4e6;
+  --display: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 4px; --maxw: 1160px; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--body); -webkit-font-smoothing: antialiased; font-variant-ligatures: none;
+  background-image: radial-gradient(ellipse 120% 60% at 50% -10%, rgb(94 227 161 / .06), transparent 60%); background-attachment: fixed; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; margin: 0; line-height: 1.25; color: var(--ink); }
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+h2::before { content: "> "; color: var(--accent); }
+h3 { font-size: 0.95rem; font-weight: 700; color: var(--accent); text-transform: lowercase; }
+h3::before { content: "[ "; color: var(--mid); } h3::after { content: " ]"; color: var(--mid); }
+em { font-style: normal; color: var(--accent); }
+p { margin: 0; }
+.eyebrow { font: 500 0.8rem/1.4 var(--mono); color: var(--mid); }
+.eyebrow::before { content: "// "; }
+.lede { color: var(--muted); max-width: 74ch; font-size: 0.98rem; }
+.prose { max-width: 72ch; display: grid; gap: 0.9em; }
+.nerv { color: var(--nerv); } .conf { color: var(--conf); }
+
+/* Status bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { font-family: var(--mono); display: flex; align-items: center; gap: 22px; min-height: 46px; flex-wrap: wrap; font-size: 0.85rem; }
+.brand { font-weight: 700; color: var(--bg); background: var(--conf); text-decoration: none; display: flex; align-items: center; gap: 8px; margin-right: auto; padding: 3px 10px; }
+.brand svg { flex: none; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { color: var(--muted); text-decoration: none; padding: 3px 8px; }
+.top nav a::before { content: attr(data-k) ":"; color: var(--mid); margin-right: 4px; }
+.top nav a:hover { color: var(--bg); background: var(--ink); }
+.gh { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.gh:hover { background: var(--ink); color: var(--bg); }
+@media (max-width: 720px) { .top nav { display: none; } }
+
+/* Ticker tape */
+.ticker { border-top: 1px solid var(--line); overflow: hidden; background: var(--bg); font: 500 0.78rem/1 var(--mono); }
+.ticker-track { display: flex; width: max-content; animation: tick 90s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track a { display: inline-flex; gap: 8px; align-items: baseline; padding: 8px 18px; color: var(--muted); text-decoration: none; white-space: nowrap; border-right: 1px solid var(--line); }
+.ticker-track a:hover { color: var(--ink); background: var(--sunk); }
+.ticker-track b { color: var(--ink); }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker { overflow-x: auto; } .ticker-track { animation: none; } }
+
+/* Entrance motion: elements start at their final state for readers with reduced motion */
+.bar.grow { transform-box: fill-box; animation: grow .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+.bar.grow.up { transform-origin: 50% 100%; } .bar.grow.dn { transform-origin: 50% 0%; }
+@keyframes grow { from { transform: scaleY(0); } }
+.pt.pop { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.2,1.4,.4,1) both; animation-delay: var(--d, 0s); }
+@keyframes pop { from { transform: scale(0); } }
+.scan::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(94 227 161 / .06), transparent) no-repeat; background-size: 100% 35%;
+  animation: scan 7s linear infinite; }
+@keyframes scan { from { background-position: 0 -120%; } to { background-position: 0 220%; } }
+@media (prefers-reduced-motion: reduce) { .scan::after { display: none; } }
+section.block, #top { scroll-margin-top: 96px; }
+
+/* 3D view */
+.cube-wrap { position: relative; }
+#cube { display: block; width: 100%; height: clamp(420px, 52vw, 580px); cursor: grab; touch-action: none; }
+#cube.drag { cursor: grabbing; }
+@media (max-width: 640px) { .cube-hint { display: none; } }
+.cube-hint { position: absolute; right: 14px; bottom: 12px; font: 500 0.74rem/1.3 var(--mono); color: var(--mid); pointer-events: none; text-align: right; }
+.cube-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 0.78rem/1.4 var(--mono); color: var(--muted); margin-top: 10px; }
+.cube-legend span b { color: var(--ink); }
+
+/* Hero */
+.hero { padding-block: clamp(32px, 5vw, 64px) 28px; }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 3.3rem); max-width: 22ch; line-height: 1.15; }
+.hero h1::before { content: "$ "; color: var(--conf); }
+.hero h1::after { content: ""; display: inline-block; width: 0.55em; height: 0.95em; margin-left: 0.15em; vertical-align: -0.1em; background: var(--conf); animation: blink 1.1s steps(1) 4; }
+@keyframes blink { 50% { opacity: 0; } }
+.byline { font-family: var(--mono); display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; font-size: 0.85rem; color: var(--muted); }
+.byline .who { color: var(--bg); background: var(--accent); font-weight: 700; padding: 2px 8px; font-size: 0.95rem; }
+.byline .sep { color: var(--mid); }
+.whatis { max-width: 72ch; margin-bottom: 10px; border-left: 2px solid var(--conf); padding: 4px 0 4px 12px; color: var(--ink); font-size: 0.95rem; }
+.whatis b { color: var(--conf); }
+.hero .lede { margin-top: 18px; }
+.tldr { margin-top: 30px; display: grid; padding-block: 14px 6px; }
+.tldr .row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px dotted var(--line); font-size: 1.02rem; }
+.tldr .row:last-child { border-bottom: 0; }
+.tldr .k { font: 700 0.8rem/1.9 var(--mono); color: var(--mid); text-transform: uppercase; letter-spacing: .06em; }
+.tldr .row.ans .k { color: var(--conf); } .tldr .row.cav .k { color: var(--nerv); }
+.tldr b { color: var(--ink); }
+@media (max-width: 560px) { .tldr .row { grid-template-columns: 1fr; gap: 2px; } }
+.term { border-bottom: 1px dashed var(--cyan); cursor: help; }
+.gloss { position: fixed; z-index: 20; max-width: min(320px, calc(100vw - 32px)); background: var(--bg); color: var(--ink); border: 1px solid var(--cyan); padding: 10px 12px; font: 400 0.86rem/1.55 var(--body); pointer-events: none; box-shadow: 0 6px 24px rgb(0 0 0 / .5); }
+.gloss b { display: block; font: 700 0.78rem/1.4 var(--mono); color: var(--cyan); margin-bottom: 4px; }
+.hero-head { display: grid; gap: 14px; }
+.tape { margin-top: 34px; }
+.tape-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.tape-head p { font-size: 0.85rem; color: var(--muted); max-width: 70ch; }
+.legend { font-family: var(--mono); display: flex; gap: 16px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+svg text { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bar { cursor: pointer; transition: opacity .15s; }
+.chart:hover .bar { opacity: .5; }
+.chart .bar:hover, .chart .bar.on { opacity: 1; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.stat { border: 1px solid var(--line); background: var(--surface); padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
+.stat b { font: 700 clamp(1.8rem, 3.6vw, 2.4rem)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--ink); }
+.stat b.nerv { color: var(--nerv); }
+.stat span { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+@media (max-width: 760px) { .stats { grid-template-columns: 1fr; } }
+
+/* Sections and panels */
+section.block { padding-block: clamp(44px, 6vw, 72px); border-top: 1px dashed var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 26px; }
+.panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 18px 18px; min-width: 0; }
+.panel[data-title]::before { content: "\2500\2500  " attr(data-title) "  \2500\2500"; position: absolute; top: -0.75em; left: 12px; padding: 0 4px; background: var(--bg); color: var(--mid); font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); }
+.seg button { border: 0; background: transparent; color: var(--muted); font: 500 0.82rem/1 var(--mono); padding: 8px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--conf); color: var(--bg); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--muted); font: 500 0.8rem/1 var(--mono); padding: 7px 9px; cursor: pointer; }
+.chip:hover { color: var(--ink); border-color: var(--mid); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+.note { font-size: 0.82rem; color: var(--muted); }
+.side { display: grid; gap: 22px; }
+.side h3 { margin-bottom: 6px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 0; font-size: 0.88rem; }
+.kv dt, .kv dd { padding: 6px 0; border-bottom: 1px dotted var(--line); }
+.kv dt { color: var(--muted); } .kv dd { font-family: var(--mono); margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.tip { position: absolute; pointer-events: none; background: var(--bg); color: var(--ink); border: 1px solid var(--accent); font-size: 0.78rem; line-height: 1.5; padding: 8px 10px; max-width: 260px; z-index: 3; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; }
+.tip b { color: var(--accent); font-weight: 700; }
+.pt { cursor: pointer; transition: opacity .15s; }
+
+.corr-row { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 4.2rem; gap: 12px; align-items: center; font-size: 0.85rem; padding-block: 8px; border-bottom: 1px dotted var(--line); }
+@media (max-width: 600px) { .corr-row { grid-template-columns: 8.5rem minmax(0, 1fr) 3.6rem; font-size: 0.78rem; } }
+.corr-row:last-child { border-bottom: 0; }
+.corr-track { position: relative; height: 12px; background: var(--sunk); }
+.corr-track::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--mid); }
+.corr-fill { position: absolute; top: 0; bottom: 0; }
+
+/* Explorer */
+.picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+@media (max-width: 760px) { .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.co { text-align: left; border: 1px solid var(--line); background: var(--surface); padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; color: var(--ink); min-width: 0; font: inherit; }
+.co:hover { border-color: var(--mid); }
+.co[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.co[aria-pressed="true"] .tk { color: var(--accent); }
+.co .tk { font: 700 0.95rem/1.3 var(--mono); display: flex; justify-content: space-between; gap: 6px; }
+.co .nm { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co svg { margin-top: 6px; }
+.timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
+@media (max-width: 760px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qcard { border: 1px solid var(--line); background: var(--surface); padding: 12px; text-align: left; cursor: pointer; color: var(--ink); display: grid; gap: 8px; font: inherit; position: relative; overflow: hidden; }
+.qcard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--edge, transparent); }
+.qcard:hover { border-color: var(--mid); }
+.qcard[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.qcard.missing { cursor: default; background: repeating-linear-gradient(135deg, var(--sunk) 0 6px, transparent 6px 12px); color: var(--muted); }
+.qcard .row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.qcard .lab { font: 700 0.85rem/1 var(--mono); }
+.qcard .dt { font-size: 0.74rem; color: var(--muted); }
+.qcard .big { font: 700 1.7rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 4px; font: 500 0.74rem/1 var(--mono); padding: 5px 7px; border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+.pill.up { color: var(--conf); border-color: color-mix(in srgb, var(--conf) 50%, transparent); background: color-mix(in srgb, var(--conf) 10%, transparent); }
+.pill.down { color: var(--nerv); border-color: color-mix(in srgb, var(--nerv) 50%, transparent); background: color-mix(in srgb, var(--nerv) 10%, transparent); }
+
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; }
+@media (max-width: 900px) { .detail { grid-template-columns: 1fr; } }
+.detail h3 { font-size: 1.2rem; color: var(--ink); text-transform: none; }
+.detail h3::before, .detail h3::after { content: none; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.metric { display: grid; gap: 6px; }
+.metric .k { font-size: 0.76rem; color: var(--muted); }
+.metric .v { font: 700 1.3rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.meter { height: 8px; background: var(--sunk); overflow: hidden; }
+.meter i { display: block; height: 100%; }
+.tone { display: flex; height: 24px; overflow: hidden; margin-top: 6px; font: 700 0.7rem/24px var(--mono); }
+.tone span { text-align: center; color: var(--bg); white-space: nowrap; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.reaction { margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.reaction table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.reaction th { text-align: right; font-weight: 500; color: var(--muted); font-size: 0.74rem; padding: 4px 0 6px; }
+.reaction th:first-child, .reaction td:first-child { text-align: left; }
+.reaction td { font-family: var(--mono); text-align: right; padding: 6px 0; border-top: 1px dotted var(--line); font-variant-numeric: tabular-nums; }
+.reaction tr.ex td { font-weight: 700; }
+.quotes { display: grid; gap: 12px; margin-top: 14px; }
+blockquote { margin: 0; padding: 12px 14px; border-left: 2px solid var(--nerv); background: var(--sunk); font-size: 0.97rem; line-height: 1.6; font-style: italic; color: var(--ink); }
+blockquote footer { margin-top: 8px; font-size: 0.76rem; color: var(--muted); }
+blockquote footer::before { content: "\2014 "; }
+.shift { margin-top: 18px; font-size: 0.88rem; }
+.shift p + p { margin-top: 6px; color: var(--ink); }
+.src { margin-top: 18px; font-size: 0.8rem; color: var(--muted); }
+
+/* Heatmap */
+.heat-wrap { overflow-x: auto; }
+.heat { display: grid; grid-template-columns: 5.5rem repeat(4, minmax(110px, 1fr)); gap: 4px; min-width: 560px; }
+.heat .h { font-size: 0.74rem; color: var(--muted); padding: 4px 6px; }
+.heat .rowlab { font: 700 0.88rem/1.2 var(--mono); padding: 10px 6px; display: flex; align-items: center; color: var(--ink); }
+.cell { border: 0; padding: 8px 10px; text-align: left; cursor: pointer; color: var(--ink); font: inherit; display: grid; gap: 4px; min-height: 56px; }
+.cell .s { font: 700 1.05rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.cell .r { font: 400 0.72rem/1 var(--mono); color: var(--ink); opacity: .85; }
+.cell.empty { cursor: default; background: repeating-linear-gradient(135deg, var(--sunk) 0 5px, transparent 5px 10px); color: var(--muted); font-size: 0.72rem; align-content: center; }
+.cell:not(.empty):hover { outline: 2px solid var(--accent); }
+.scale { display: flex; align-items: center; gap: 10px; font-size: 0.74rem; color: var(--muted); margin-top: 14px; }
+.scale .ramp { width: 160px; height: 8px; background: linear-gradient(90deg, var(--nerv), var(--surface), var(--conf)); border: 1px solid var(--line); }
+
+/* Method */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+.step { counter-increment: step; display: grid; gap: 8px; align-content: start; font-size: 0.86rem; color: var(--muted); border: 1px solid var(--line); background: var(--surface); padding: 14px; }
+.step::before { content: "step " counter(step) "/4"; font: 500 0.74rem/1 var(--mono); color: var(--conf); }
+.step b { font-family: var(--mono); color: var(--ink); font-weight: 700; }
+.caveats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin-top: 30px; }
+@media (max-width: 760px) { .caveats { grid-template-columns: 1fr; } }
+.caveat { padding: 12px 0; border-bottom: 1px dotted var(--line); display: grid; gap: 6px; font-size: 0.88rem; }
+.caveat b { font-family: var(--mono); color: var(--accent); font-weight: 700; }
+.caveat b::before { content: "! "; color: var(--nerv); }
+.caveat p { color: var(--muted); }
+details { margin-top: 26px; border: 1px solid var(--line); background: var(--surface); }
+summary { font-family: var(--mono); cursor: pointer; padding: 14px 16px; font-weight: 700; color: var(--ink); }
+summary:hover { color: var(--accent); }
+details pre { margin: 0; padding: 0 16px 16px; white-space: pre-wrap; font: 0.82rem/1.7 var(--mono); color: var(--muted); }
+footer.site { border-top: 1px solid var(--line); background: var(--surface); padding-block: 22px 40px; font-size: 0.8rem; color: var(--muted); }
+footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="9" width="3" height="4" rx="1" fill="currentColor"/><rect x="6" y="5" width="3" height="12" rx="1" fill="currentColor"/><rect x="11" y="2" width="3" height="18" rx="1" fill="currentColor"/><rect x="16" y="7" width="3" height="8" rx="1" fill="currentColor"/></svg>
+      earnings-call-tone
+    </a>
+    <nav aria-label="Sections"><a href="#findings" data-k="1">findings</a><a href="#space" data-k="2">3d</a><a href="#numbers" data-k="3">vs. earnings</a><a href="#explorer" data-k="4">explore</a><a href="#robustness" data-k="5">robustness</a><a href="#method" data-k="6">method</a></nav>
+    <a class="gh" id="ghLink" href="#method">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      code + data
+    </a>
+  </div>
+  <div class="ticker" aria-label="All scored calls, newest first"><div class="ticker-track" id="ticker"></div></div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-head">
+      <div class="byline"><span class="who">Stryder Bateman</span><span class="sep">/</span><span>earnings-call-tone v1.0</span></div>
+      <p class="whatis"><b>What it does:</b> reads earnings call transcripts, scores how confident or nervous management sounds, and tests whether that tone predicts the stock's next-day move against the market.</p>
+      <p class="eyebrow">34 earnings calls · 10 large caps · Dec 2025 to Nov 2026</p>
+      <h1>Does a nervous earnings call sink the stock?</h1>
+      <p class="lede">Buy-side analysts make this judgment by ear every quarter. Here a language model makes it for 34 calls, rating tone, hedging and evasive answers, and each score is checked against how the stock moved relative to the S&amp;P 500.</p>
+    </div>
+
+    <div class="panel tldr" data-title="tl;dr">
+      <div class="row"><span class="k">Question</span><span>When management sounds more nervous than it usually does, does the stock do worse the next day?</span></div>
+      <div class="row ans"><span class="k">Answer</span><span id="tldrAns"></span></div>
+      <div class="row cav"><span class="k">Check</span><span id="tldrBut"></span></div>
+    </div>
+
+    <div class="tape chart panel scan" id="tape" data-title="next-day excess return, all 34 calls">
+      <div class="tape-head">
+        <p>Each bar is one call, ranked from most nervous to most confident <em>for that company</em>. Bar height is the next-day <span class="term" data-term="excess" tabindex="0">excess return</span>: the stock's move minus the S&amp;P 500.</p>
+        <div class="legend"><span><i style="background:var(--nerv)"></i>Fell vs. market</span><span><i style="background:var(--conf)"></i>Rose vs. market</span></div>
+      </div>
+      <div id="tapeChart"></div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <section class="block" id="findings">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Findings</p>
+        <h2>More nervous than usual, worse next day</h2>
+        <p class="lede">Companies have very different baseline tones: Nike's calls run gloomy and Amazon's run upbeat. So the main test asks whether a call that sounds more nervous than <em>that company's own norm</em> is followed by a weaker stock reaction. Switch views to compare that test with the raw pooled data.</p>
+      </div>
+      <div class="grid2">
+        <div class="panel chart" data-title="sentiment vs. excess return">
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Comparison">
+              <button id="v-within" aria-pressed="true">Within company</button>
+              <button id="v-pooled" aria-pressed="false">All calls pooled</button>
+            </div>
+            <div class="seg" role="group" aria-label="Return window">
+              <button id="h-1" aria-pressed="true">Next day</button>
+              <button id="h-5" aria-pressed="false">5 days</button>
+            </div>
+          </div>
+          <div id="scatter"></div>
+          <div class="chips" id="coChips" aria-label="Highlight a company" style="margin-top:10px"></div>
+        </div>
+        <div class="side">
+          <div class="panel">
+            <h3 id="fitTitle">Within-company fit</h3>
+            <p class="note" id="fitNote" style="margin-bottom:12px"></p>
+            <dl class="kv" id="fitKv"></dl>
+          </div>
+          <div class="panel">
+            <h3>Average reaction by tone third</h3>
+            <p class="note">Calls split into <span class="term" data-term="tercile" tabindex="0">thirds</span> by tone relative to each company's norm.</p>
+            <div id="terc"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:24px">
+        <div class="controls" style="justify-content:space-between">
+          <div><h3>Which signals line up with the next-day move?</h3><p class="note"><span class="term" data-term="spearman" tabindex="0">Spearman rank correlation</span> with next-day <span class="term" data-term="excess" tabindex="0">excess return</span>, within company. Filled bars have <span class="term" data-term="pval" tabindex="0">p</span> &lt; 0.05.</p></div>
+        </div>
+        <div id="corr"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="space">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">3D view</p>
+        <h2>Tone, defensiveness and the reaction in one space</h2>
+        <p class="lede">Each sphere is a call. Left to right is tone against the company's norm, height is the next-day <span class="term" data-term="excess" tabindex="0">excess return</span>, and depth is how defensive management was in Q&amp;A. The tilted sheet is the headline fit: more confident calls sit higher. Drag to turn it; click a sphere to open the call.</p>
+      </div>
+      <div class="panel cube-wrap scan" data-title="34 calls, 3 dimensions">
+        <canvas id="cube" aria-label="Rotating 3D scatter of the 34 calls by tone, Q&amp;A defensiveness and next-day excess return" role="img"></canvas>
+        <div class="cube-hint">drag to rotate · hover for detail</div>
+        <div class="cube-legend"><span><b style="color:var(--conf)">●</b> rose vs. market</span><span><b style="color:var(--nerv)">●</b> fell vs. market</span><span>sphere size = size of the move</span><span><b style="color:var(--accent)">■</b> fitted tone slope</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="numbers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Is it just the numbers?</p>
+        <h2>Tone still matters after the earnings beat</h2>
+        <p class="lede">The obvious objection: management sounds nervous because the quarter was bad, so tone is just a proxy for the results. To test that, each call's reported EPS is compared with the analyst consensus, and that <span class="term" data-term="surprise" tabindex="0">earnings surprise</span> is added to the regression as a control. If tone only repackaged the numbers, its effect would vanish.</p>
+      </div>
+      <div class="grid2">
+        <div class="panel chart" data-title="tone slope, with and without controls">
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Return window">
+              <button id="s-1" aria-pressed="true">Next day</button>
+              <button id="s-5" aria-pressed="false">5 days</button>
+            </div>
+          </div>
+          <div id="surpChart" style="overflow-x:auto"></div>
+        </div>
+        <div class="side">
+          <div class="panel">
+            <h3>What the control shows</h3>
+            <dl class="kv" id="surpKv"></dl>
+            <p class="note" id="surpNote" style="margin-top:12px"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="explorer">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Explore the calls</p>
+        <h2>What management said, and what the stock did</h2>
+        <p class="lede">Pick a company, then a call. Each one shows the model's scores, the three most cautious passages it quoted, and the market reaction.</p>
+      </div>
+      <div class="picker" id="picker"></div>
+      <div class="timeline" id="timeline"></div>
+      <div class="panel" id="detail" data-title="call detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block" id="heatmap">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">All 40 slots at a glance</p>
+        <h2>Tone across four reporting seasons</h2>
+        <p class="lede">Cell color is the sentiment score (0 is dire, 10 is exuberant), and the small figure is the next-day move against the S&amp;P 500. Hatched cells are calls whose transcript was not available from the source. Click a cell to open that call.</p>
+      </div>
+      <div class="panel heat-wrap" data-title="sentiment by company and season"><div class="heat" id="heat"></div>
+        <div class="scale"><span>More nervous</span><span class="ramp"></span><span>More confident</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="robustness">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Robustness</p>
+        <h2>Does one company drive it?</h2>
+        <p class="lede">The within-company slope re-estimated after dropping each company in turn, trimming outliers, splitting by date, and controlling for guidance direction. Dots are the slope in <span class="term" data-term="pp" tabindex="0">percentage points</span> of return per sentiment point; lines are <span class="term" data-term="ci" tabindex="0">95% confidence intervals</span>.</p>
+      </div>
+      <div class="panel chart" data-title="within-company slope, 95% CI">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Return window">
+            <button id="r-1" aria-pressed="true">Next day</button>
+            <button id="r-5" aria-pressed="false">5 days</button>
+          </div>
+          <span class="note" id="robNote"></span>
+        </div>
+        <div id="forest" style="overflow-x:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Method and caveats</p>
+        <h2>How it works, and how far to trust it</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><b>Collect transcripts</b>The last four calls for ten large caps across sectors, from The Motley Fool's free transcripts. 34 of 40 were available; the other six are reported as missing, not filled in.</div>
+        <div class="step"><b>Score with an analyst prompt</b>Each transcript is scored by Claude with a fixed buy-side analyst prompt: sentiment 0 to 10, tone mix, Q&amp;A defensiveness, guidance direction and the most cautious quotes. Scorers never saw the returns. Hedge words are recounted in code, and every quote is checked against the transcript.</div>
+        <div class="step"><b>Measure the reaction</b>Daily adjusted closes from Yahoo Finance. For after-close calls the reaction is the next session; for pre-market calls it is the call day. The S&amp;P 500 ETF (SPY) return is subtracted.</div>
+        <div class="step"><b>Test it</b>Regression with company <span class="term" data-term="fe" tabindex="0">fixed effects</span> and robust errors, plus a <span class="term" data-term="perm" tabindex="0">permutation test</span> that shuffles tone within each company 10,000 times. <span class="term" data-term="spearman" tabindex="0">Rank correlations</span> and a <span class="term" data-term="tercile" tabindex="0">tercile</span> split as checks.</div>
+      </div>
+
+      <div class="caveats">
+        <div class="caveat"><b>Small sample</b><p id="cavN"></p></div>
+        <div class="caveat"><b>EPS is not all the news</b><p>The result survives a control for the EPS surprise, but EPS is a crude summary of a quarter: 28 of 34 calls beat consensus. Revenue, margins and guidance surprises are not controlled for beyond the model&rsquo;s own guidance label, and a few Yahoo EPS figures mix in one-off GAAP items.</p></div>
+        <div class="caveat"><b>Many tests were run</b><p>About 20 specifications were estimated. The headline survives a permutation test and points the same way at one and five days, but one or two significant results out of 20 can still be luck.</p></div>
+        <div class="caveat"><b>No drift to trade</b><p>The effect shows up on the reaction day and stops there. Returns over the following four trading days are unrelated to tone, so the market priced it in at once.</p></div>
+        <div class="caveat"><b>Model knowledge</b><p>Calls after the scoring model's training data ends cannot have leaked outcomes. On that later subset the slope is similar in size but, with 12 calls, not significant on its own.</p></div>
+        <div class="caveat"><b>Simple return model</b><p>Returns are market-adjusted with a beta of one. That is reasonable for large caps over one to five days, but it is not a full factor model.</p></div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Built by Stryder Bateman. Transcripts: The Motley Fool (linked per call, not republished). Prices: Yahoo Finance. Scores: Claude.</span>
+    <span id="ghFoot"></span>
+  </div>
+</footer>
+
+<script>
+const D = {"companies":{"AAPL":{"name":"Apple","sector":"Tech hardware"},"MSFT":{"name":"Microsoft","sector":"Software"},"AMZN":{"name":"Amazon","sector":"E-commerce / cloud"},"JPM":{"name":"JPMorgan Chase","sector":"Banks"},"JNJ":{"name":"Johnson & Johnson","sector":"Healthcare"},"XOM":{"name":"ExxonMobil","sector":"Energy"},"KO":{"name":"Coca-Cola","sector":"Consumer staples"},"WMT":{"name":"Walmart","sector":"Retail"},"CAT":{"name":"Caterpillar","sector":"Industrials"},"NKE":{"name":"Nike","sector":"Consumer discretionary"}},"slots":{"AAPL":["FQ1-2026","FQ2-2026","FQ3-2026","FQ4-2026"],"MSFT":["FQ2-2026","FQ3-2026","FQ4-2026","FQ1-2027"],"AMZN":["Q4-2025","Q1-2026","Q2-2026","Q3-2026"],"JPM":["Q4-2025","Q1-2026","Q2-2026","Q3-2026"],"JNJ":["Q4-2025","Q1-2026","Q2-2026","Q3-2026"],"XOM":["Q4-2025","Q1-2026","Q2-2026","Q3-2026"],"KO":["Q4-2025","Q1-2026","Q2-2026","Q3-2026"],"WMT":["FQ4-2026","FQ1-2027","FQ2-2027","FQ3-2027"],"CAT":["Q4-2025","Q1-2026","Q2-2026","Q3-2026"],"NKE":["FQ2-2026","FQ3-2026","FQ4-2026","FQ1-2027"]},"calls":[{"t":"AAPL","label":"FQ1-2026","date":"2026-01-29","slot":0,"time":"17:00","timing":"after_close","day0":"2026-01-30","day5":"2026-02-05","sent":7.4,"def":5.0,"pos":70.0,"caut":10.0,"neu":20,"hedge":0,"hedge10k":0.0,"hedgeWords":{},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"No prior-quarter transcript was supplied, so based only on management's in-call comparisons: the cautionary framing moved from last quarter's difficult Mac compare to a demand-driven 'supply chase' on advanced-node SoC capacity plus rising memory prices, which had minimal December impact but are flagged as a growing gross-margin pressure from the March quarter onward.","words":8356,"qaWords":5296,"ret1":0.0046461101144104,"ret5":0.0682592246064917,"mkt1":-0.002982534024791,"mkt5":-0.0236585532086569,"ar1":0.0076286441392015,"ar5":0.0919177778151486,"quotes":[{"q":"We are currently constrained, and at this point, it is difficult to predict when supply and demand will balance. The constraints that we have are driven by the availability of the advanced nodes","who":"Timothy D. Cook"},{"q":"Beyond Q2, but we do continue to see market pricing for memory increasing significantly. As always, we will look at a range of options to deal with that.","who":"Timothy D. Cook"},{"q":"I mean, there are different levers that we can push, and who knows how successful they will be, but there is just a range of options.","who":"Timothy D. Cook"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/01/29/apple-aapl-q1-2026-earnings-call-transcript/","priorCtx":false,"sentW":0.9000000000000004,"ar1W":0.0239918953935946,"ar5W":0.07448160771406832,"terc":2,"epsEst":2.67,"epsAct":2.84,"epsSurp":6.25},{"t":"AAPL","label":"FQ2-2026","date":"2026-04-30","slot":1,"time":"17:00","timing":"after_close","day0":"2026-05-01","day5":"2026-05-07","sent":7.0,"def":4.0,"pos":65.0,"caut":13.0,"neu":22,"hedge":1,"hedge10k":1.2669453946534905,"hedgeWords":{"challenging":1},"guid":"raised","capex":"maintained","spec":"quantitative_guidance","shift":"Versus FQ1-2026, memory moved from a 'minimal' December impact expected to be 'a bit more' in March to 'significantly higher memory costs' in June with an 'increasing impact' beyond, alongside a new leadership/capital frame (CEO transition to John Ternus and dropping the net-cash-neutral target).","words":7893,"qaWords":3655,"ret1":0.0323936615763253,"ret5":0.0592961859705114,"mkt1":0.0027690573715568,"mkt5":0.0179779598739344,"ar1":0.0296246042047685,"ar5":0.0413182260965769,"quotes":[{"q":"We said it would be a bit more in the March quarter, and we did see higher memory costs in the March quarter, and they were partially offset by benefits from carry-in inventory that we had. For the June quarter—and what is embedded in the guidance that Kevan went through earlier—we expect significantly higher memory costs.","who":"Timothy D. Cook"},{"q":"I can tell you that beyond the June quarter, we believe memory costs will drive an increasing impact on our business, and we will continue to evaluate this.","who":"Timothy D. Cook"},{"q":"We are not at the point where we are saying this is going to end anytime soon. It is not because of a problem per se, other than we undercalled demand","who":"Timothy D. Cook"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/04/30/apple-aapl-q2-2026-earnings-call-transcript/","priorCtx":true,"sentW":0.5,"ar1W":0.0459878554591616,"ar5W":0.02388205599549663,"terc":2,"epsEst":1.94,"epsAct":2.01,"epsSurp":3.46},{"t":"AAPL","label":"FQ3-2026","date":"2026-07-30","slot":2,"time":"17:00","timing":"after_close","day0":"2026-07-31","day5":"2026-08-06","sent":6.0,"def":3.5,"pos":55.0,"caut":20.0,"neu":25,"hedge":6,"hedge10k":7.235017484625588,"hedgeWords":{"headwinds":5,"softness":1},"guid":"lowered","capex":"maintained","spec":"quantitative_guidance","shift":"Versus FQ2-2026, supply constraints went from mainly a Mac issue alongside a 14-17% growth guide to constraints 'increasing significantly' across iPhone, Mac and iPad with a 9-11% guide, and the memory response went from 'a range of options' to having 'reluctantly raised prices' in what Cook called a '100-year flood'.","words":8293,"qaWords":4359,"ret1":-0.0735386291198739,"ret5":-0.0630416888099345,"mkt1":0.0071998691937829,"mkt5":0.0362281083553295,"ar1":-0.0807384983136568,"ar5":-0.099269797165264,"quotes":[{"q":"On the pricing front, we reluctantly raised prices, I would say. We did it because we're in what I would characterize as a 100-year flood on the memory pricing, with exponential increases in memory prices.","who":"Tim Cook"},{"q":"However, with less flexibility in supply chain, we expect the impact from the supply constraints to increase significantly sequentially.","who":"Tim Cook"},{"q":"If you look beyond September, we see the market pricing for memory continuing to increase, which could drive an increasing impact on our business, and we're continuing to evaluate this.","who":"Tim Cook"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/08/07/apple-aapl-q3-2026-earnings-call-transcript/","priorCtx":true,"sentW":-0.5,"ar1W":-0.0643752470592637,"ar5W":-0.11670596726634427,"terc":0,"epsEst":1.89,"epsAct":2.02,"epsSurp":6.74},{"t":"AAPL","label":"FQ4-2026","date":"2026-11-02","slot":3,"time":"17:00","timing":"after_close","day0":"2026-11-03","day5":"2026-11-09","sent":5.6,"def":5.5,"pos":52.0,"caut":22.0,"neu":26,"hedge":6,"hedge10k":6.274837900020916,"hedgeWords":{"headwinds":6},"guid":"lowered","capex":"maintained","spec":"quantitative_guidance","shift":"Versus FQ3-2026, the binding constraint shifted from advanced-node SoC capacity (now described as easing with the move to 2-nanometer) to memory itself, now called 'unprecedented' and driving both Mac/iPad supply limits and a 45-46% gross-margin guide that also absorbs Siri AI ramp costs, under a new CEO.","words":9562,"qaWords":5511,"ret1":-0.018976131496446,"ret5":0.0365629795408828,"mkt1":0.0029916235514395,"mkt5":0.0007845058830231,"ar1":-0.0219677550478856,"ar5":0.0357784736578596,"quotes":[{"q":"Yes. Let me give you an overall view on memory. What we're seeing with memory pricing right now is unprecedented. And as we said earlier in the September quarter, we did see higher memory costs","who":"John Ternus"},{"q":"This includes primarily the impact of higher memory costs as well as some costs related to the ramp of Siri AI. We expect operating expenses to be between $20.4 billion and $20.8 billion.","who":"Kevan Parekh"},{"q":"And so as we talked about, we expect the memory costs to continue to be a challenge for us as we look in the December quarter, and our guide contemplates that right now.","who":"Kevan Parekh"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/11/02/apple-aapl-q4-2026-earnings-call-transcript/","priorCtx":true,"sentW":-0.9000000000000004,"ar1W":-0.005604503793492501,"ar5W":0.01834230355677933,"terc":0,"epsEst":1.98,"epsAct":2.1,"epsSurp":5.8},{"t":"AMZN","label":"Q4-2025","date":"2026-02-05","slot":0,"time":"17:00","timing":"after_close","day0":"2026-02-06","day5":"2026-02-12","sent":6.8,"def":4.0,"pos":55.0,"caut":15.0,"neu":30,"hedge":0,"hedge10k":0.0,"hedgeWords":{},"guid":"reaffirmed","capex":"accelerating","spec":"quantitative_guidance","shift":"No prior-quarter transcript was supplied, so based only on in-call comparisons, the most material framing change is a commitment to roughly $200 billion of 2026 capex justified by AWS re-accelerating to 24% (fastest in thirteen quarters) and capacity being monetized as fast as it is installed.","words":9132,"qaWords":4765,"ret1":-0.0555480487744045,"ret5":-0.1036867218319153,"mkt1":0.0191847683064843,"mkt5":0.0053865788774467,"ar1":-0.0747328170808888,"ar5":-0.109073300709362,"quotes":[{"q":"It certainly has a headwind from the investments in AI and the depreciation on that CapEx. But we also work very hard to offset that with efficiencies.","who":"Brian T. Olsavsky"},{"q":"This operating income includes three special charges, which reduced operating income by $2.4 billion. The first charge of $1.1 billion is for the resolution of tax disputes","who":"Brian T. Olsavsky"},{"q":"I think every provider would tell you, including us, that we could actually grow faster if we had all the supply that we could take.","who":"Andrew Jassy"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/02/05/amazon-amzn-q4-2025-earnings-call-transcript/","priorCtx":false,"sentW":-0.6000000000000005,"ar1W":-0.0928881927912166,"ar5W":-0.14396503512521955,"terc":0,"epsEst":1.95,"epsAct":1.95,"epsSurp":0.22},{"t":"AMZN","label":"Q1-2026","date":"2026-04-29","slot":1,"time":"17:30","timing":"after_close","day0":"2026-04-30","day5":"2026-05-06","sent":7.3,"def":3.0,"pos":60.0,"caut":12.0,"neu":28,"hedge":0,"hedge10k":0.0,"hedgeWords":{},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"Versus the prior quarter (Q4-2025), the framing shifted from defending the roughly $200 billion capex plan's ROIC to showcasing the custom chips business (over $20 billion run rate, $50 billion if standalone, over $225 billion in Trainium commitments) while openly conceding early-years free cash flow is challenged and memory costs have skyrocketed.","words":8328,"qaWords":4116,"ret1":0.0076793983730687,"ret5":0.0454302817109752,"mkt1":0.0099496851832503,"mkt5":0.0312684809794405,"ar1":-0.0022702868101815,"ar5":0.0141618007315347,"quotes":[{"q":"where the CapEx growth meaningfully outpaces the revenue growth, the early years’ free cash flow is challenged until these initial tranches of capacity are being monetized","who":"Andrew R. Jassy"},{"q":"I think everybody knows that the cost of components, particularly memory, has skyrocketed. We are in a stage where there is just not enough capacity for the amount of demand.","who":"Andrew R. Jassy"},{"q":"Third, our guidance anticipates higher transportation costs related to fuel inflation, which is partially offset by the recently implemented fuel- and logistics-related FBA surcharge.","who":"Brian T. Olsavsky"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/04/29/amazon-amzn-q1-2026-earnings-call-transcript/","priorCtx":true,"sentW":-0.10000000000000053,"ar1W":-0.0204256625205093,"ar5W":-0.02072993368432285,"terc":1,"epsEst":1.65,"epsAct":2.78,"epsSurp":68.18},{"t":"AMZN","label":"Q2-2026","date":"2026-07-30","slot":2,"time":"17:00","timing":"after_close","day0":"2026-07-31","day5":"2026-08-06","sent":7.7,"def":3.5,"pos":60.0,"caut":13.0,"neu":27,"hedge":1,"hedge10k":1.2470382840753211,"hedgeWords":{"headwinds":1},"guid":"raised","capex":"accelerating","spec":"quantitative_guidance","shift":"Versus the prior quarter (Q1-2026), management raised 2026 cash capex from about $200 billion to about $220 billion on higher memory costs and reframed AWS from a few-hundred-billion-dollar opportunity to a potential trillion-dollar revenue business, backed by explicit server break-even and useful-life math.","words":8019,"qaWords":7982,"ret1":0.153205887780321,"ret5":0.1560934597266454,"mkt1":0.0071998691937829,"mkt5":0.0362281083553295,"ar1":0.1460060185865381,"ar5":0.1198653513713159,"quotes":[{"q":"we'll spend a lot of CapEx and encounter free cash flow headwinds until these data centers come online, can be monetized, and we get a few years into these servers being utilized.","who":"Andy Jassy"},{"q":"The higher cost of memory pushing this number up from our prior estimate of about $200 billion. Even at that amount, we will still not have enough capacity to meet all the demand we have in 2026","who":"Andy Jassy"},{"q":"even as we face heightened transportation costs driven by fuel inflation from the conflict in the Middle East and higher line haul rates from driver capacity limitations.","who":"Brian Olsavsky"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/08/07/amazon-amzn-q2-2026-earnings-call-transcript/","priorCtx":true,"sentW":0.2999999999999998,"ar1W":0.1278506428762103,"ar5W":0.08497361695545835,"terc":1,"epsEst":1.82,"epsAct":5.75,"epsSurp":215.14},{"t":"AMZN","label":"Q3-2026","date":"2026-10-29","slot":3,"time":"17:00","timing":"after_close","day0":"2026-10-30","day5":"2026-11-05","sent":7.8,"def":3.5,"pos":60.0,"caut":14.0,"neu":26,"hedge":2,"hedge10k":2.389771776795316,"hedgeWords":{"headwinds":2},"guid":"reaffirmed","capex":"accelerating","spec":"quantitative_guidance","shift":"Versus the prior quarter (Q2-2026), management moved from justifying capex to issuing explicit multi-year AWS targets (growth north of 40% in each of 2027 and 2028 and a trillion-dollar business in five to ten years) with meaningfully higher 2027 capex and external Trainium sales from late 2027, while adding a defensive explanation for ads growth decelerating to 12%.","words":8369,"qaWords":8333,"ret1":-0.0141104527558673,"ret5":0.0673530441000234,"mkt1":-0.0177290409017107,"mkt5":-0.0472600421699181,"ar1":0.0036185881458434,"ar5":0.1146130862699416,"quotes":[{"q":"In fact, the outsized growth of AI puts margin pressure on the business as a whole because the margins are lower there.","who":"Brian Olsavsky"},{"q":"we expect to begin capitalizing certain costs in Q1 of next year, including production and launch costs. This is later than I've been predicting in earlier earnings calls.","who":"Brian Olsavsky"},{"q":"we generated $19.6 billion of revenue in Q3, up 12% year-over-year. Though there were some timing anomalies in this past quarter, we continue to be pleased","who":"Andy Jassy"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/10/30/amazon-amzn-q3-2026-earnings-call-transcript/","priorCtx":true,"sentW":0.39999999999999947,"ar1W":-0.0145367875644844,"ar5W":0.07972135185408405,"terc":2,"epsEst":1.96,"epsAct":1.89,"epsSurp":-3.47},{"t":"CAT","label":"Q4-2025","date":"2026-01-29","slot":0,"time":"08:30","timing":"before_close","day0":"2026-01-29","day5":"2026-02-04","sent":6.5,"def":2.5,"pos":50.0,"caut":17.0,"neu":33,"hedge":6,"hedge10k":6.623247599072745,"hedgeWords":{"challenging":1,"headwinds":2,"uncertainty":1,"mixed":2},"guid":"reaffirmed","capex":"accelerating","spec":"quantitative_guidance","shift":"No prior-quarter transcript was supplied, so based only on management's in-call comparisons the framing shifted from absorbing tariff-driven margin compression in 2025 to a record $51 billion backlog (up $11 billion versus Q3) with multiyear power-and-energy visibility, alongside a switch to reporting gross incremental tariff cost, now expected to rise to about $2.6 billion in 2026.","words":9059,"qaWords":4151,"ret1":0.034137489329439,"ret5":0.0754569749430122,"mkt1":-0.0019843514508082,"mkt5":-0.0132724400260865,"ar1":0.0361218407802472,"ar5":0.0887294149690988,"quotes":[{"q":"As a reminder, the incremental tariffs we report are measured against the 2024 baseline year. For the full year, incremental tariff costs are expected to be around $2.6 billion, which is $800 million higher than incurred in 2025. If we did not take the actions we plan to take in 2026, this bill would be around 20% higher.","who":"Andrew Bonfield"},{"q":"We also expect all three segments to benefit from positive price realization, about 2% of total sales and revenues, and continued growth in services revenues. Full-year adjusted operating profit margin should exceed 2025 levels but remain near the bottom of the target range for our expected sales and revenue. Our adjusted operating profit margin expectation reflects the ongoing impact of tariffs","who":"Joe Creed"},{"q":"Overall, you know, just to remind you that in power and energy, we are capacity constrained. Obviously, we are basing our estimates based on the capacity we have today. As Joe mentioned, we are obviously trying and we managed to bring it a little bit earlier online. But, obviously, that is not certain at this stage.","who":"Andrew Bonfield"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/01/29/caterpillar-cat-q4-2025-earnings-call-transcript/","priorCtx":false,"sentW":-0.5500000000000007,"ar1W":0.01754005877892638,"ar5W":0.08208836580729452,"terc":0,"epsEst":4.71,"epsAct":5.16,"epsSurp":9.51},{"t":"CAT","label":"Q1-2026","date":"2026-04-30","slot":1,"time":"08:30","timing":"before_close","day0":"2026-04-30","day5":"2026-05-06","sent":7.3,"def":2.5,"pos":55.0,"caut":13.0,"neu":32,"hedge":2,"hedge10k":2.0544427324088343,"hedgeWords":{"headwinds":1,"uncertainty":1},"guid":"raised","capex":"accelerating","spec":"quantitative_guidance","shift":"Versus the Q4-2025 call's 2026 guide of growth around the top of the 5% to 7% range with large-engine capacity doubling, management raised 2026 growth to low double digits, lifted 2030 targets (6% to 9% CAGR, power generation more than 3x) and expanded large reciprocating engine capacity to nearly 3x 2024 levels, while adding a new caveat about geopolitical uncertainty and elevated energy prices.","words":9735,"qaWords":4305,"ret1":0.0988334237676524,"ret5":0.1442873948431478,"mkt1":0.0099496851832503,"mkt5":0.0312684809794405,"ar1":0.0888837385844021,"ar5":0.1130189138637072,"quotes":[{"q":"Now on Slide 5, I'll provide an update on our outlook. While there is increased uncertainty due to geopolitical events and elevated energy prices, our end markets have been resilient. We are closely monitoring the environment, and we are not forecasting material impact to our 2026 outlook at this time.","who":"Joseph Creed"},{"q":"The year began a bit slower than we had anticipated, primarily due to timing as volume was affected by some short-term production delays. First quarter profit for Resource Industries decreased by 39% versus the prior year to $378 million. The segment's margin of 10.0% was a decrease of 700 basis points versus the prior year","who":"Andrew R. Bonfield"},{"q":"In EAME, Europe is expected to remain stable, supported by nonresidential construction and construction activity in Africa is projected to remain strong. While softening in the Middle East is anticipated, as of now, we expect the impact on EAME sales to users to be limited. In Asia/Pacific, outside of China, softer conditions are expected.","who":"Joseph Creed"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/04/30/caterpillar-cat-q1-2026-earnings-transcript/","priorCtx":true,"sentW":0.2499999999999991,"ar1W":0.07030195658308128,"ar5W":0.10637786470190293,"terc":1,"epsEst":4.64,"epsAct":5.54,"epsSurp":19.3},{"t":"CAT","label":"Q2-2026","date":"2026-08-04","slot":2,"time":"08:30","timing":"before_close","day0":"2026-08-04","day5":"2026-08-10","sent":7.8,"def":2.0,"pos":58.0,"caut":11.0,"neu":31,"hedge":3,"hedge10k":3.2743942370661427,"hedgeWords":{"softness":2,"uncertainty":1},"guid":"raised","capex":"maintained","spec":"quantitative_guidance","shift":"Versus the Q1-2026 call's power-generation-led story, management framed 'broadening momentum' across all three segments, with Construction Industries sales to users accelerating to 22% on rental fleet loading and the new Major Projects fleet, full-year growth raised again to mid-to-high teens, and margins lifted by $392 million of IEEPA tariff recoveries.","words":9162,"qaWords":0,"ret1":0.0560340551219118,"ret5":0.0090960780709232,"mkt1":0.018028952146651,"mkt5":0.0202726885977422,"ar1":0.0380051029752608,"ar5":-0.0111766105268189,"quotes":[{"q":"Sales to users increased in EAME due to strength in Europe and Africa, but were lower than we anticipated due to softness in the Middle East. In Asia Pacific, growth was driven by China, but softness outside of China kept the overall region below our expectations.","who":"Joseph Creed"},{"q":"Due to the increased sales and revenues outlook, full year adjusted operating profit margin will be higher than we expected in April. Excluding the expected IEEPA tariff recoveries, our full year adjusted operating margin would be near the bottom of the range at the higher sales level.","who":"Kyle Epley"},{"q":"As far as the margins on your other question, I think tariffs were a little better than maybe we expected. So you would expect that to continue. We might see a little pressure on freight in the back half and some of the costs, just everything going on in the world. But we're also installing capacity that puts pressure on depreciation","who":"Joseph Creed"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/08/11/caterpillar-cat-q2-2026-earnings-call-transcript/","priorCtx":true,"sentW":0.7499999999999991,"ar1W":0.019423320973939978,"ar5W":-0.017817659688623172,"terc":2,"epsEst":6.2,"epsAct":8.17,"epsSurp":31.83},{"t":"CAT","label":"Q3-2026","date":"2026-10-29","slot":3,"time":"08:30","timing":"before_close","day0":"2026-10-29","day5":"2026-11-04","sent":6.6,"def":4.0,"pos":48.0,"caut":18.0,"neu":34,"hedge":4,"hedge10k":4.369674459252786,"hedgeWords":{"headwinds":1,"softness":2,"uncertainty":1},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"Versus the Q2-2026 beat-and-raise, management shifted to an in-line-and-reaffirm posture, emphasizing execution constraints (capacity 'hand to mouth' with 'no slack in the system', Resource Industries ramp inefficiencies and commissioning delays), higher freight and cost inflation, only moderate fourth-quarter growth, and deferral of any 2027 commentary to January.","words":9154,"qaWords":4497,"ret1":-0.092503279854634,"ret5":-0.1711290143461449,"mkt1":-0.0038197255200072,"mkt5":-0.0071214926873748,"ar1":-0.0886835543346268,"ar5":-0.16400752165877,"quotes":[{"q":"So we're not seeing anything different in the business that we would say would impact the fourth quarter, but it is hand to mouth, right? The teams are working really hard. We had a test cell go down for a little bit in the third quarter that we were able to overcome, but there's no slack in the system.","who":"Joseph Creed"},{"q":"At the same time, we are aware of potential headwinds presented by higher cost inflation, which we continue to monitor closely. For the fourth quarter, we anticipate moderate sales growth versus the prior year. As a reminder, we are lapping a strong quarter last year, which creates a tougher comparison this year.","who":"Kyle Epley"},{"q":"The sales are growing at a really good clip, which is a good thing, and we've been able to, as best we can keep up with customer demand, and it's a progressive target. So as our margins are going up, the target continues to increase. So we're kind of skipping along the bottom.","who":"Joseph Creed"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/10/29/caterpillar-cat-q3-2026-earnings-call-transcript/","priorCtx":true,"sentW":-0.45000000000000107,"ar1W":-0.10726533633594762,"ar5W":-0.17064857082057427,"terc":0,"epsEst":7.03,"epsAct":7.2,"epsSurp":2.37},{"t":"JNJ","label":"Q4-2025","date":"2026-01-21","slot":0,"time":"08:30","timing":"before_close","day0":"2026-01-21","day5":"2026-01-27","sent":7.3,"def":3.2,"pos":66.0,"caut":8.0,"neu":26,"hedge":1,"hedge10k":0.9378223764419019,"hedgeWords":{"softness":1},"guid":"reaffirmed","capex":"accelerating","spec":"quantitative_guidance","shift":"No prior-quarter transcript was supplied, so based only on within-call comparisons, management shifted from absorbing the Stellara loss of exclusivity (now 'firmly placing the Stellara LOE in the rearview mirror') to framing a 'new era of accelerated growth' with a $100B 2026 revenue midpoint, growth faster than 2025, and line of sight to double-digit growth by the end of the decade.","words":10663,"qaWords":6301,"ret1":-0.0009164978030472,"ret5":0.0285504596484618,"mkt1":0.0115409898094791,"mkt5":0.0264322791487179,"ar1":-0.0124574876125264,"ar5":0.0021181804997438,"quotes":[{"q":"the court did not uphold its proper gatekeeping duty with respect to the reliability of plaintiff's experts' opinions and we will appeal","who":"Joe Wolk"},{"q":"our EPS and margin outlooks absorb the previously referenced incremental tariffs the impact of the voluntary U.S. Government agreement and a higher share count","who":"Joe Wolk"},{"q":"We anticipate Stellara to continue to follow the HUMIRA erosion curve which accelerated","who":"Joe Wolk"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/01/21/johnson-johnson-jnj-earnings-call-transcript/","priorCtx":false,"sentW":0.4500000000000002,"ar1W":0.0223791691286864,"ar5W":0.0124372613293245,"terc":2,"epsEst":2.46,"epsAct":2.46,"epsSurp":-0.11},{"t":"JNJ","label":"Q3-2026","date":"2026-10-13","slot":3,"time":"08:30","timing":"before_close","day0":"2026-10-13","day5":"2026-10-19","sent":6.4,"def":2.8,"pos":56.0,"caut":15.0,"neu":29,"hedge":6,"hedge10k":6.195786864931846,"hedgeWords":{"headwinds":5,"cautious":1},"guid":"raised","capex":"maintained","spec":"quantitative_guidance","shift":"Versus the supplied prior transcript (Q4-2025, three quarters back; the Q1 and Q2 2026 transcripts were unavailable), MedTech moved from being framed as a broad-based accelerating growth engine ('our strategy is working') to an explicit admission that it fell short of expectations and needs corrective action in Abiomed and ex-U.S. surgery and EP, leaving Innovative Medicine to carry the growth story, while talc shifted from 'litigating every single one' to a proposed $5.5B resolution.","words":9684,"qaWords":9659,"ret1":-0.0573314483132039,"ret5":-0.0376901494867324,"mkt1":-0.0001156224433046,"mkt5":-0.0149338073278272,"ar1":-0.0572158258698992,"ar5":-0.0227563421589052,"quotes":[{"q":"While we fell short of our expectations for the segment, our conviction in our future direction has not changed","who":"Joaquin Duato"},{"q":"our performance is below the standard. We have set internally and below the expectations we previously communicated to investors","who":"Timothy Schmid"},{"q":"We have seen increased disruption to ordering patterns, tender timing in spending decisions across a wider group of countries, unfortunately","who":"Timothy Schmid"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/10/13/jj-jnj-q3-2026-earnings-call-transcript/","priorCtx":true,"sentW":-0.4499999999999993,"ar1W":-0.0223791691286864,"ar5W":-0.0124372613293245,"terc":0,"epsEst":2.52,"epsAct":2.59,"epsSurp":2.69},{"t":"JPM","label":"Q4-2025","date":"2026-01-13","slot":0,"time":"08:30","timing":"before_close","day0":"2026-01-13","day5":"2026-01-20","sent":5.8,"def":4.5,"pos":36.0,"caut":26.0,"neu":38,"hedge":5,"hedge10k":4.445234708392603,"hedgeWords":{"challenging":1,"cautious":1,"normalization":3},"guid":"reaffirmed","capex":"accelerating","spec":"quantitative_guidance","shift":"No prior-quarter transcript was supplied, but judging from management's own comparisons within this call, the framing moved toward defending a sharply higher 2026 expense base (about $105 billion) and fielding new policy risk from a proposed credit card APR cap, while consumer deposit growth expectations stayed below earlier Investor Day levels.","words":11248,"qaWords":9794,"ret1":-0.0418811784720088,"ret5":-0.0670282651242334,"mkt1":-0.001999339894861,"mkt5":-0.0252890172131705,"ar1":-0.0398818385771478,"ar5":-0.0417392479110628,"quotes":[{"q":"that would present a significant challenge, clearly.","who":"Jeremy Barnum"},{"q":"Geopolitical is an enormous amount of risk.","who":"Jamie Dimon"},{"q":"it's more negative than positive, meaning downgrades are exceeding upgrades.","who":"Jeremy Barnum"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/01/15/j-p-morgan-chase-jpm-q4-2025-earnings-call-transcript/","priorCtx":false,"sentW":-0.5,"ar1W":-0.028067392244106898,"ar5W":-0.034463836098556425,"terc":0,"epsEst":4.82,"epsAct":4.63,"epsSurp":-3.91},{"t":"JPM","label":"Q1-2026","date":"2026-04-14","slot":1,"time":"08:30","timing":"before_close","day0":"2026-04-14","day5":"2026-04-20","sent":6.2,"def":3.0,"pos":40.0,"caut":24.0,"neu":36,"hedge":1,"hedge10k":0.8640801866413204,"hedgeWords":{"headwinds":1},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"Versus the Q4-2025 call, which centered on justifying a large expense step-up and the threat of a credit card APR cap, management now leads with pointed criticism of the Basel III endgame and G-SIB reproposals (about $20 billion of added G-SIB capital) and adds Middle East/energy-price and private-credit-cycle risk as explicit caveats on otherwise reaffirmed guidance.","words":11573,"qaWords":10284,"ret1":-0.0081612505012633,"ret5":0.0105521896824845,"mkt1":0.0121849150106625,"mkt5":0.0329689479179173,"ar1":-0.0203461655119259,"ar5":-0.0224167582354328,"quotes":[{"q":"we do have some concerns with elements of what's been put forward primarily with the G-SIB proposals","who":"Jeremy Barnum"},{"q":"And I think when there's a credit cycle, losses will be worse than people expect relative to the scenario.","who":"James Dimon"},{"q":"But if things start getting derailed, I would be surprised if you don't see some impact on sentiment and on deal decision-making.","who":"Jeremy Barnum"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/04/21/jpmorgan-jpm-q1-2026-earnings-call-transcript/","priorCtx":true,"sentW":-0.09999999999999964,"ar1W":-0.008531719178885002,"ar5W":-0.015141346422926423,"terc":1,"epsEst":5.51,"epsAct":5.94,"epsSurp":7.78},{"t":"JPM","label":"Q2-2026","date":"2026-07-14","slot":2,"time":"08:30","timing":"before_close","day0":"2026-07-14","day5":"2026-07-20","sent":7.2,"def":2.5,"pos":50.0,"caut":17.0,"neu":33,"hedge":2,"hedge10k":1.7429193899782134,"hedgeWords":{"headwinds":1,"cautious":1},"guid":"raised","capex":"accelerating","spec":"quantitative_guidance","shift":"Versus Q1-2026's emphasis on regulatory-capital complaints and geopolitical/energy caveats around unchanged guidance, management now raises NII ex-Markets (to about $96.5 billion) and expense guidance and lowers the card charge-off outlook on revenue outperformance, framing conditions as 'close to as good as it gets' while succession and leadership changes take a prominent place.","words":11475,"qaWords":10559,"ret1":0.0249903231384165,"ret5":0.0129734121466569,"mkt1":0.0035506379166867,"mkt5":-0.0094504270133356,"ar1":0.0214396852217297,"ar5":0.0224238391599925,"quotes":[{"q":"It's getting close to as good as it gets. We just don't know how long it's going to last.","who":"Jamie Dimon"},{"q":"yield-seeking flows are still a factor and probably a little bit of a risk.","who":"Jeremy Barnum"},{"q":"a cohort of consumers who are experiencing negative real wage growth and that potentially creating some distress for those folks.","who":"Jeremy Barnum"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/07/22/jpmorgan-chase-jpm-q2-2026-earnings-call-transcript/","priorCtx":true,"sentW":0.9000000000000004,"ar1W":0.0332541315547706,"ar5W":0.029699250972498877,"terc":2,"epsEst":5.8,"epsAct":6.14,"epsSurp":5.86},{"t":"JPM","label":"Q3-2026","date":"2026-10-13","slot":3,"time":"08:30","timing":"before_close","day0":"2026-10-13","day5":"2026-10-19","sent":6.0,"def":3.5,"pos":37.0,"caut":27.0,"neu":36,"hedge":4,"hedge10k":3.943217665615142,"hedgeWords":{"headwinds":1,"uncertainty":2,"cautious":1},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"Versus Q2-2026's raise-everything 'close to as good as it gets' framing, management now positions for a rising-rate environment (hikes in the forward curve, deposit migration pressure, a 2027 NII central case flagged as unusually uncertain), says it is tightening credit, and cuts buybacks to keep dry powder.","words":10144,"qaWords":9272,"ret1":-0.0085850889081242,"ret5":-0.0023032875913495,"mkt1":-0.0001156224433046,"mkt5":-0.0149338073278272,"ar1":-0.0084694664648196,"ar5":0.0126305197364776,"quotes":[{"q":"evolving market conditions have recently slowed activity a bit, so we will have to see how the quarter develops.","who":"Jeremy Barnum"},{"q":"we are tightening up a little bit credit. I think some of the credit terms have got a little bit loose.","who":"James Dimon"},{"q":"that is not the same as saying that we would be immune to a major change in sentiment in the AI space.","who":"Jeremy Barnum"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/10/13/jpmorgan-chase-jpm-q3-2026-earnings-call-transcript/","priorCtx":true,"sentW":-0.2999999999999998,"ar1W":0.0033449798682212983,"ar5W":0.019905931548983978,"terc":0,"epsEst":5.94,"epsAct":5.75,"epsSurp":-3.24},{"t":"KO","label":"Q4-2025","date":"2026-02-10","slot":0,"time":"08:30","timing":"before_close","day0":"2026-02-10","day5":"2026-02-17","sent":6.0,"def":3.0,"pos":55.0,"caut":20.0,"neu":25,"hedge":9,"hedge10k":10.422698320787491,"hedgeWords":{"challenging":3,"headwinds":5,"uncertainty":1},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"No prior transcript supplied; within the call, management reframed Q4's weak 1% price/mix as a one-off (three unusual mix drags in one quarter) while pivoting the 2026 narrative from price-led growth toward a more balanced ~50-50 volume/price algorithm that depends on India, China and Mexico recovering under a new CEO.","words":8635,"qaWords":6019,"ret1":-0.0148776533582196,"ret5":0.0203923273420763,"mkt1":-0.0026370466495768,"mkt5":-0.0159953942539861,"ar1":-0.0122406067086427,"ar5":0.0363877215960624,"quotes":[{"q":"being a degree of prudence, some of the weaknesses would need to resolve themselves and bounce back","who":"James Quincey"},{"q":"driven primarily by softer consumer spending, weaker industry performance","who":"Henrique Braun"},{"q":"I think we're being prudent going into '26 given the dynamics at the top line level","who":"John Murphy"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/02/10/coca-cola-ko-q4-2025-earnings-call-transcript/","priorCtx":false,"sentW":-0.5,"ar1W":-0.015306236230505399,"ar5W":-0.003603121255172037,"terc":0,"epsEst":0.56,"epsAct":0.58,"epsSurp":2.69},{"t":"KO","label":"Q1-2026","date":"2026-04-28","slot":1,"time":"08:30","timing":"before_close","day0":"2026-04-28","day5":"2026-05-04","sent":6.5,"def":3.5,"pos":58.0,"caut":20.0,"neu":22,"hedge":10,"hedge10k":12.431626056688215,"hedgeWords":{"challenging":1,"headwinds":4,"softness":1,"uncertainty":3,"cautious":1},"guid":"raised","capex":"maintained","spec":"quantitative_guidance","shift":"Versus Q4-2025's prudent framing that 2026 volume depended on weak markets (India, China, Mexico) bouncing back, management now says volume grew 3% across all segments and raised EPS guidance, while the risk narrative shifted to the Middle East conflict, persistent inflation and rising commodity/packaging cost pressure on bottlers.","words":8044,"qaWords":5942,"ret1":0.0385735283882109,"ret5":0.036452839933067,"mkt1":-0.004865980739709,"mkt5":0.0039709950527038,"ar1":0.0434395091279199,"ar5":0.0324818448803632,"quotes":[{"q":"uncertainty stemming from geopolitical tensions may cause this outlook to change","who":"John Murphy"},{"q":"It's difficult at this stage to say exactly how it's going to play out.","who":"John Murphy"},{"q":"others are under pressure due to persistent inflation, greater macroeconomic uncertainty and volatility driven by the conflict in the Middle East","who":"Henrique Braun"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/04/28/coca-cola-ko-q1-2026-earnings-transcript/","priorCtx":true,"sentW":0.0,"ar1W":0.0403738796060572,"ar5W":-0.007508997970871234,"terc":1,"epsEst":0.81,"epsAct":0.86,"epsSurp":5.88},{"t":"KO","label":"Q3-2026","date":"2026-10-27","slot":3,"time":"08:30","timing":"before_close","day0":"2026-10-27","day5":"2026-11-02","sent":7.0,"def":3.0,"pos":60.0,"caut":18.0,"neu":22,"hedge":8,"hedge10k":10.059097196026656,"hedgeWords":{"challenging":4,"headwinds":3,"cautious":1},"guid":"raised","capex":"maintained","spec":"quantitative_guidance","shift":"Compared with Q1-2026 (two quarters back; the Q2-2026 transcript was unavailable), when commodity costs were called manageable and the main risk was Middle East-driven uncertainty that might change the outlook, management now cites accelerated, elevated logistics and transportation cost pressures, expected Q4 destocking and a 2027 currency headwind, even as 5% volume growth let it move guidance to 'at least' floors.","words":7953,"qaWords":7924,"ret1":-0.0163969103681691,"ret5":0.0337649169279925,"mkt1":0.00560510348552,"mkt5":-0.0173380451492851,"ar1":-0.0220020138536891,"ar5":0.0511029620772777,"quotes":[{"q":"Cost pressures have accelerated, and all of this has an impact on many consumers.","who":"Henrique Braun"},{"q":"I think the underlying pressure across the consumer landscape is there, and I think it will be there for the rest of the year as we go into 2027.","who":"John Murphy"},{"q":"we lost value share in a few key markets in Western Europe","who":"Henrique Braun"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/10/27/coca-cola-ko-q3-2026-earnings-call-transcript/","priorCtx":true,"sentW":0.5,"ar1W":-0.0250676433755518,"ar5W":0.011112119226043264,"terc":2,"epsEst":0.88,"epsAct":0.91,"epsSurp":3.3},{"t":"MSFT","label":"FQ2-2026","date":"2026-01-28","slot":0,"time":"17:30","timing":"after_close","day0":"2026-01-29","day5":"2026-02-04","sent":6.6,"def":4.5,"pos":50.0,"caut":18.0,"neu":32,"hedge":0,"hedge10k":0.0,"hedgeWords":{},"guid":"raised","capex":"maintained","spec":"quantitative_guidance","shift":"No prior-quarter transcript was supplied, so based only on in-call comparisons: management reframed Azure guidance as an 'allocated capacity guide', explicitly prioritizing scarce GPUs for first-party Copilot and R&D over Azure (saying Azure would have exceeded 40% otherwise) while newly disclosing that roughly 45% of commercial RPO comes from OpenAI.","words":8599,"qaWords":3566,"ret1":-0.099931498981429,"ret5":-0.1400244641018757,"mkt1":-0.0019843514508082,"mkt5":-0.0132724400260865,"ar1":-0.0979471475306208,"ar5":-0.1267520240757892,"quotes":[{"q":"Search and news advertising revenue ex-TAC increased 10% in constant currency, slightly below expectations driven by some execution challenges.","who":"Amy Hood"},{"q":"Xbox content and services revenue decreased 5% in constant currency, and was below expectations driven by first-party content with impact across the platform.","who":"Amy Hood"},{"q":"The range of potential outcomes remains wider than normal, in part due to the potential impact on the PC market from increased memory pricing.","who":"Amy Hood"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/01/28/microsoft-msft-q2-2026-earnings-call-transcript/","priorCtx":false,"sentW":-0.4250000000000007,"ar1W":-0.09626939539676767,"ar5W":-0.14273448407114486,"terc":0,"epsEst":3.92,"epsAct":4.14,"epsSurp":5.69},{"t":"MSFT","label":"FQ3-2026","date":"2026-04-29","slot":1,"time":"17:30","timing":"after_close","day0":"2026-04-30","day5":"2026-05-06","sent":7.0,"def":3.5,"pos":52.0,"caut":17.0,"neu":31,"hedge":0,"hedge10k":0.0,"hedgeWords":{},"guid":"raised","capex":"accelerating","spec":"quantitative_guidance","shift":"Versus the prior quarter's defense of CapEx ROI through first-party capacity allocation, management now framed the story as a business-model transition from per-seat to seats-plus-usage pricing (GitHub Copilot usage-based billing, consumption credits), backed by a quantified ~$190B calendar-2026 CapEx plan including ~$25B of component inflation and an admission that capacity stays constrained through 2026.","words":8583,"qaWords":3627,"ret1":-0.0392970129887038,"ret5":-0.0247374123562656,"mkt1":0.0099496851832503,"mkt5":0.0312684809794405,"ar1":-0.0492466981719541,"ar5":-0.0560058933357062,"quotes":[{"q":"Bookings growth was impacted by weaker renewals, as customers balance spend between the traditional per-seat and the emerging seats-plus-consumption model.","who":"Amy Hood"},{"q":"Even with these additional investments and continued efforts to bring GPU, CPU, and storage capacity online faster, we expect to remain constrained at least through 2026.","who":"Amy Hood"},{"q":"In More Personal Computing, we are lapping strong prior-year comparables, navigating complex PC market dynamics impacted by memory prices, and refocusing on delivering quality and value to consumers.","who":"Amy Hood"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/04/29/microsoft-msft-q3-2026-earnings-transcript/","priorCtx":true,"sentW":-0.025000000000000355,"ar1W":-0.047568946038100975,"ar5W":-0.07198835333106185,"terc":1,"epsEst":4.07,"epsAct":4.27,"epsSurp":4.85},{"t":"MSFT","label":"FQ4-2026","date":"2026-07-29","slot":2,"time":"17:30","timing":"after_close","day0":"2026-07-30","day5":"2026-08-05","sent":7.4,"def":3.0,"pos":56.0,"caut":14.0,"neu":30,"hedge":0,"hedge10k":0.0,"hedgeWords":{},"guid":"reaffirmed","capex":"accelerating","spec":"quantitative_guidance","shift":"Where the prior quarter centered on the seats-plus-consumption transition and supply constraints, this call pivoted to model independence (first-party MAI models and a harness that makes 'every model substitutable') and an accounting change extending data center useful lives to 25 years that cuts the calendar-2026 CapEx figure to ~$175B via lease reclassification.","words":9510,"qaWords":3956,"ret1":0.1550672888658728,"ret5":0.2481690652806363,"mkt1":0.0167657436933756,"mkt5":0.0552873882442426,"ar1":0.1383015451724971,"ar5":0.1928816770363937,"quotes":[{"q":"Bookings growth in ERP remains healthy, while CRM continued to moderate with longer sales cycles.","who":"Amy Hood"},{"q":"When it comes to Xbox, we are making the necessary decisions required across our content portfolio, platform, and operations to reset the business for long-term growth.","who":"Satya Nadella"},{"q":"Even as we invest to meet growing demand, full fiscal year operating margins should be down less than 1 point.","who":"Amy Hood"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/","priorCtx":true,"sentW":0.375,"ar1W":0.13997929730635023,"ar5W":0.17689921704103803,"terc":2,"epsEst":4.24,"epsAct":4.74,"epsSurp":11.81},{"t":"MSFT","label":"FQ1-2027","date":"2026-10-28","slot":3,"time":"17:30","timing":"after_close","day0":"2026-10-29","day5":"2026-11-04","sent":7.1,"def":3.5,"pos":53.0,"caut":16.0,"neu":31,"hedge":0,"hedge10k":0.0,"hedgeWords":{},"guid":"reaffirmed","capex":"accelerating","spec":"quantitative_guidance","shift":"Versus the prior quarter's model-substitutability and accounting-driven CapEx framing, management reorganized reporting into Agents and Infra versus Devices and Consumer, recast Copilot as 'the new OS for work' without updating the paid-seat count, and for the first time flagged third-party capacity delays (cutting calendar-2026 CapEx to ~$170B) and a willingness to tap external funding sources.","words":8231,"qaWords":3566,"ret1":-0.0016384335253418,"ret5":0.0466845876691495,"mkt1":-0.0038197255200072,"mkt5":-0.0071214926873748,"ar1":0.0021812919946653,"ar5":0.0538060803565243,"quotes":[{"q":"Capital expenditures were $45.2 billion as some third-party capacity deliveries we expected in Q1 were delayed.","who":"Amy Hood"},{"q":"Results were ahead of expectations, driven by stronger GitHub Copilot adoption and usage, partially offset by weaker sales execution in our M365 E3 and stand-alone SKUs.","who":"Amy Hood"},{"q":"To complement cash generated by the business and preserve financial flexibility, we will access additional sources of funding when we believe it is attractive to do so.","who":"Amy Hood"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/10/29/microsoft-msft-q1-2027-earnings-call-transcript/","priorCtx":true,"sentW":0.07499999999999929,"ar1W":0.0038590441285184266,"ar5W":0.03782362036116865,"terc":1,"epsEst":4.72,"epsAct":4.89,"epsSurp":3.59},{"t":"NKE","label":"FQ3-2026","date":"2026-03-31","slot":1,"time":"17:00","timing":"after_close","day0":"2026-04-01","day5":"2026-04-08","sent":4.6,"def":5.0,"pos":38.0,"caut":32.0,"neu":30,"hedge":8,"hedge10k":9.489916963226571,"hedgeWords":{"challenging":1,"headwinds":3,"softness":1,"mixed":1,"transitory":2},"guid":"lowered","capex":"decelerating","spec":"quantitative_guidance","shift":"No prior-quarter transcript was supplied, so based only on within-call comparisons, management moved from last quarter's 'middle innings of our comeback' framing to repeatedly conceding the comeback is 'taking longer than we would like,' while replacing 90-day guidance with a nine-month outlook (revenue down low single digits, earnings flattish) tied to finishing Win Now actions by calendar year-end.","words":8430,"qaWords":4146,"ret1":-0.1550549083951402,"ret5":-0.1834532751868396,"mkt1":0.0075344296722736,"mkt5":0.0394716164726651,"ar1":-0.1625893380674139,"ar5":-0.2229248916595048,"quotes":[{"q":"sell-through trends are not yet where we want them to be. Despite making progress versus a year ago, digital is still too promotional","who":"Matthew Friend"},{"q":"we anticipate ending the fourth quarter with elevated inventory","who":"Matthew Friend"},{"q":"we could experience unplanned volatility due to the disruption in the Middle East, rising oil prices, and other factors","who":"Matthew Friend"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/04/01/nike-nke-q3-2026-earnings-call-transcript/","priorCtx":false,"sentW":0.5,"ar1W":-0.05938924141614085,"ar5W":-0.09912498048885304,"terc":2,"epsEst":0.28,"epsAct":0.35,"epsSurp":24.31},{"t":"NKE","label":"FQ1-2027","date":"2026-10-01","slot":3,"time":"17:00","timing":"after_close","day0":"2026-10-02","day5":"2026-10-08","sent":3.6,"def":5.5,"pos":30.0,"caut":40.0,"neu":30,"hedge":2,"hedge10k":2.471271469170888,"hedgeWords":{"headwinds":1,"cautious":1},"guid":"lowered","capex":"decelerating","spec":"quantitative_guidance","shift":"Versus the supplied prior transcript (FQ3-2026, two quarters back; the FQ4-2026 transcript was unavailable), the framing shifted from completing Win Now actions by calendar year-end with gross margin and earnings inflecting to a new CFO's 'pain before gain' reset, with FY27 revenue now expected to decline high single digits, EBIT to fall faster, China to get worse, Jordan Brand added as a problem area, and a new $2.5B Pace cost program whose savings land mostly in FY29-FY30.","words":8093,"qaWords":3706,"ret1":-0.0364154384282587,"ret5":-0.0116642858193484,"mkt1":0.0073954168068735,"mkt5":0.0130106448624502,"ar1":-0.0438108552351322,"ar5":-0.0246749306817987,"quotes":[{"q":"our NIKE Performance business is not yet large enough to offset the pressure we're seeing in NIKE Sportswear, Jordan Brand and Greater China","who":"Elliott Hill"},{"q":"the guidance range that I just provided to you assumes that China actually gets worse from a revenue perspective for the balance of this year","who":"David Denton"},{"q":"we're going to experience some -- as you described it, some additional pain","who":"David Denton"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/10/02/nike-nke-q1-2027-earnings-call-transcript/","priorCtx":true,"sentW":-0.49999999999999956,"ar1W":0.05938924141614085,"ar5W":0.09912498048885306,"terc":0,"epsEst":0.44,"epsAct":0.48,"epsSurp":9.87},{"t":"WMT","label":"FQ4-2026","date":"2026-02-19","slot":0,"time":"08:00","timing":"before_close","day0":"2026-02-19","day5":"2026-02-25","sent":6.7,"def":2.5,"pos":55.0,"caut":13.0,"neu":32,"hedge":6,"hedge10k":6.009615384615385,"hedgeWords":{"challenging":2,"headwinds":2,"uncertainty":1,"cautious":1},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"No prior-quarter transcript was supplied, so based only on in-call comparisons: management pivoted from a year framed by absorbing one-off profit headwinds (claims expense, tariffs) to framing FY27 around platform-driven margin expansion, citing the first SG&A leverage 'in a while' in Q4 while deliberately guiding conservatively against a 'somewhat unstable' backdrop.","words":9984,"qaWords":7247,"ret1":-0.0138209086744915,"ret5":-0.0068709487016137,"mkt1":-0.0026373503847035,"mkt5":0.0099959388837407,"ar1":-0.011183558289788,"ar5":-0.0168668875853544,"quotes":[{"q":"but there are certainly indicators out there, whether it be a hiring recession or maybe subdued consumer sentiment, student loan delinquencies, things like that, that make you wanna be more balanced","who":"John David Rainey"},{"q":"Our goal is to outperform this guidance. But we believe it's prudent to start the year with a level of conservatism given the backdrop is still somewhat unstable.","who":"John David Rainey"},{"q":"For households earning below $50,000, we continue to see that wallets are stretched. And in some cases, people are managing spending paycheck to paycheck.","who":"John Furner"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/02/19/walmart-wmt-q4-2026-earnings-call-transcript/","priorCtx":false,"sentW":0.12499999999999911,"ar1W":0.028741114921590566,"ar5W":0.021341292403724295,"terc":1,"epsEst":0.73,"epsAct":0.74,"epsSurp":1.79},{"t":"WMT","label":"FQ1-2027","date":"2026-05-21","slot":1,"time":"08:00","timing":"before_close","day0":"2026-05-21","day5":"2026-05-28","sent":6.4,"def":3.0,"pos":50.0,"caut":17.0,"neu":33,"hedge":3,"hedge10k":3.2619332390997062,"hedgeWords":{"challenging":1,"headwinds":2},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"Versus the prior quarter (FQ4-2026), the framing shifted from generic 'somewhat unstable' macro conservatism to a specific external fuel-cost shock (about $175 million absorbed) and explicit consumer stress, with management responding by leaning into price investment (about 7,200 rollbacks) while still reiterating full-year guidance.","words":9197,"qaWords":6415,"ret1":-0.0726786562796431,"ret5":-0.0913259118599213,"mkt1":0.0019831294549137,"mkt5":0.0180101224594644,"ar1":-0.0746617857345568,"ar5":-0.1093360343193857,"quotes":[{"q":"the number of gallons that customers fill up with when they come to our fuel stations fell below 10 for the first time since 2022. That's an indication of stress.","who":"John Rainey"},{"q":"That said, these are real impacts to cost of goods sold for us and our suppliers. And if the current elevated cost environment persists, we'd expect somewhat higher retail price inflation in Q2 and the second half of the year.","who":"John Rainey"},{"q":"But we're not immune. We're not bulletproof to some of these things that are happening in the economy. I mean, fuel prices certainly weren't where they are right now when we gave our guidance","who":"John Rainey"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/05/21/walmart-wmt-q1-2027-earnings-transcript/","priorCtx":true,"sentW":-0.1750000000000007,"ar1W":-0.03473711252317823,"ar5W":-0.071127854330307,"terc":1,"epsEst":0.66,"epsAct":0.66,"epsSurp":0.19},{"t":"WMT","label":"FQ2-2027","date":"2026-08-20","slot":2,"time":"08:00","timing":"before_close","day0":"2026-08-20","day5":"2026-08-26","sent":6.3,"def":4.0,"pos":47.0,"caut":20.0,"neu":33,"hedge":4,"hedge10k":3.8395085429065077,"hedgeWords":{"headwinds":1,"cautious":1,"transitory":2},"guid":"raised","capex":"accelerating","spec":"quantitative_guidance","shift":"Versus the prior quarter (FQ1-2027), management moved from reiterating guidance despite fuel costs to raising it on the back of roughly $2.9 billion of tariff refunds being recycled into price (rollbacks up from 7,200 to over 11,000), while asking investors to judge Q2 and Q3 together and conceding a softer consumer, a below-plan U.S. comp and declining in-store comps.","words":10418,"qaWords":10339,"ret1":-0.0915136410016225,"ret5":-0.0849537828479668,"mkt1":-0.0083998279267665,"mkt5":-0.0038748301683808,"ar1":-0.0831138130748559,"ar5":-0.0810789526795859,"quotes":[{"q":"Importantly, we're raising in the face of more than $2 billion of incremental costs tied to higher fuel prices and arguably a softer consumer environment than in February when we introduced our initial outlook. As such, we feel it's prudent to remain cautious by only raising the guide modestly.","who":"John Rainey"},{"q":"Walmart U.S. net sales increased 3.5%, including a comp sales increase ex fuel of 2.6%, slightly below our initial expectation due to lower health and wellness sales that were impacted by a larger headwind from maximum fair pricing.","who":"John Rainey"},{"q":"As you go through month by month in the last quarter, you can tell when fuel prices increase and got above $4, and perhaps there's a psychological impact to that, that there are choices that consumers are making. So June was a little more obvious as we look at the quarter in terms of customers making trade-offs.","who":"John Rainey"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/08/27/walmart-wmt-q2-2027-earnings-call-transcript/","priorCtx":true,"sentW":-0.27500000000000124,"ar1W":-0.043189139863477326,"ar5W":-0.0428707726905072,"terc":1,"epsEst":0.74,"epsAct":0.81,"epsSurp":9.27},{"t":"WMT","label":"FQ3-2027","date":"2026-11-19","slot":3,"time":"08:00","timing":"before_close","day0":"2026-11-19","day5":"2026-11-25","sent":6.9,"def":3.0,"pos":56.0,"caut":11.0,"neu":33,"hedge":4,"hedge10k":3.871842028845223,"hedgeWords":{"headwinds":3,"softness":1},"guid":"raised","capex":"maintained","spec":"quantitative_guidance","shift":"Versus the prior quarter (FQ2-2027), the framing shifted from defending a tariff-refund-driven quarter amid a pressured consumer to describing the customer as 'stable, resilient', raising guidance on a clean sales beat, and spotlighting new offensive initiatives (the bundled Walmart+/Sam's Club Plus membership, agentic commerce controls and restaurant delivery).","words":10331,"qaWords":10225,"ret1":-0.0103643191622042,"ret5":0.0359610694810441,"mkt1":-0.0196247834158906,"mkt5":-0.018488085146967,"ar1":0.0092604642536864,"ar5":0.0544491546280112,"quotes":[{"q":"We have noted a couple times this year that we did see some pressure in the first quarter in April, and then again in the second quarter, we saw some softness in June.","who":"John Furner"},{"q":"We've had some cost pressures throughout the year on fuel and transportation. I think some of those will remain true as long as diesel fuel remains elevated.","who":"John Furner"},{"q":"As far as looking ahead, it is hard to call. Diesel prices are coming down, but it is a real cost. We've noted that it was a significant impact over the course of the year","who":"John Furner"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/11/19/walmart-wmt-q3-2027-earnings-call-transcript/","priorCtx":true,"sentW":0.3249999999999993,"ar1W":0.04918513746506497,"ar5W":0.09265733461708989,"terc":2,"epsEst":0.64,"epsAct":0.65,"epsSurp":2.16},{"t":"XOM","label":"Q4-2025","date":"2026-01-30","slot":0,"time":"09:30","timing":"before_close","day0":"2026-01-30","day5":"2026-02-05","sent":6.3,"def":3.5,"pos":62.0,"caut":12.0,"neu":26,"hedge":1,"hedge10k":1.0835410120273052,"hedgeWords":{"challenging":1},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"No prior transcript supplied; within the call, management framed Q4 as the culmination of its 2018 transformation (record 1.8 Moebd Permian, Guyana near 875 kbd, all 10 2025 project startups) and shifted emphasis toward upside not yet in the 2030 plan (Venezuela, Libya, Iraq, data-center CCS) and the enterprise data/ERP overhaul, while cautioning against extrapolating the strong quarter.","words":9229,"qaWords":7832,"ret1":0.0063340335724624,"ret5":0.0396413006946467,"mkt1":-0.002982534024791,"mkt5":-0.0236585532086569,"ar1":0.0093165675972535,"ar5":0.0632998539033037,"quotes":[{"q":"I'd caution extrapolating, you know, a quarter result to an annual result","who":"Darren Woods"},{"q":"there continues to be a lot of capacity that comes on that expresses the margin","who":"Darren Woods"},{"q":"I can't give you an answer specifically what that's gonna look like because we haven't gotten to the end of that journey","who":"Darren Woods"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/01/30/exxon-mobil-xom-q4-2025-earnings-call-transcript/","priorCtx":false,"sentW":0.09999999999999964,"ar1W":-0.002564730698077066,"ar5W":0.08189502666049764,"terc":1,"epsEst":1.69,"epsAct":1.71,"epsSurp":1.12},{"t":"XOM","label":"Q1-2026","date":"2026-05-01","slot":1,"time":"09:30","timing":"before_close","day0":"2026-05-01","day5":"2026-05-07","sent":5.5,"def":4.5,"pos":45.0,"caut":30.0,"neu":25,"hedge":3,"hedge10k":4.079967360261118,"hedgeWords":{"challenging":1,"uncertainty":2},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"Versus Q4-2025's confident transformation-and-growth narrative, management shifted to crisis framing around the Middle East conflict and Strait closure, disclosing damaged Qatar LNG trains (about 3% of global production, three-to-five-year repair) and leaning on portfolio diversity, refinery flexibility and trading to argue resilience.","words":7353,"qaWords":5976,"ret1":-0.0102377850750704,"ret5":-0.0502170284210293,"mkt1":0.0027690573715568,"mkt5":0.0179779598739344,"ar1":-0.0130068424466273,"ar5":-0.0681949882949638,"quotes":[{"q":"While the financial impact in the region is real","who":"Darren Woods"},{"q":"the repair time will be anywhere between three and five years","who":"Darren Woods"},{"q":"Part of the challenge in the early numbers is the unknown variables we are working through with Cutter Energy","who":"Darren Woods"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/05/01/exxonmobil-xom-q1-2026-earnings-transcript/","priorCtx":true,"sentW":-0.7000000000000002,"ar1W":-0.024888140741957866,"ar5W":-0.04959981553776986,"terc":0,"epsEst":1.01,"epsAct":2.09,"epsSurp":107.46},{"t":"XOM","label":"Q3-2026","date":"2026-10-30","slot":3,"time":"09:30","timing":"before_close","day0":"2026-10-30","day5":"2026-11-05","sent":6.8,"def":3.5,"pos":55.0,"caut":20.0,"neu":25,"hedge":3,"hedge10k":3.2365951019527457,"hedgeWords":{"challenging":1,"uncertainty":1,"normalization":1},"guid":"reaffirmed","capex":"maintained","spec":"quantitative_guidance","shift":"Compared with Q1-2026 (two quarters back; the Q2-2026 transcript was unavailable), when the Middle East conflict was framed as an acute disruption requiring damage assessment, management now treats the prolonged disruption as a backdrop its refining and trading scale is monetizing, and pivots to shareholder-return certainty (4% dividend increase, $20B 2027 buyback) and taking operatorship in Papua and Rovuma LNG.","words":9269,"qaWords":7739,"ret1":0.0216051288336547,"ret5":-0.0981504260498399,"mkt1":-0.0177290409017107,"mkt5":-0.0472600421699181,"ar1":0.0393341697353655,"ar5":-0.0508903838799217,"quotes":[{"q":"conflict in the Middle East continued to create uncertainty across the region and beyond","who":"Darren Woods"},{"q":"it will take certainly well through next year before we see things getting back closer to normal, but it could be longer than that, frankly","who":"Darren Woods"},{"q":"that today is certainly impacting us in the short-term","who":"Darren Woods"}],"url":"https://www.fool.com/earnings/call-transcripts/2026/10/30/exxonmobil-xom-q3-2026-earnings-call-transcript/","priorCtx":true,"sentW":0.5999999999999996,"ar1W":0.027452871440034936,"ar5W":-0.03229521112272776,"terc":2,"epsEst":4.03,"epsAct":4.23,"epsSurp":4.91}],"missing":[{"t":"JNJ","label":"Q1-2026","slot":1},{"t":"JNJ","label":"Q2-2026","slot":2},{"t":"XOM","label":"Q2-2026","slot":2},{"t":"KO","label":"Q2-2026","slot":2},{"t":"NKE","label":"FQ2-2026","slot":0},{"t":"NKE","label":"FQ4-2026","slot":2}],"fits":{"pooled1":{"slope":0.039086052916492864,"intercept":-0.26750672958123434},"within1":{"slope":0.05205594470056014,"intercept":0.0},"pooled5":{"slope":0.049532027502010544,"intercept":-0.3279892538287486},"within5":{"slope":0.061483120818776806,"intercept":0.0}},"regs":{"fe1":{"n":34.0,"coef":0.05205594470056014,"se":0.019147304936975418,"p":0.006553729496010946,"ci_lo":0.014527916623082351,"ci_hi":0.08958397277803792,"r2":0.3961592877543746,"perm_p":0.009499050094990502},"fe5":{"n":34.0,"coef":0.061483120818776806,"se":0.031124278964683626,"p":0.048221970749181324,"ci_lo":0.00048065500321929633,"ci_hi":0.12248558663433431,"r2":0.3064536381976545,"perm_p":0.050094990500949906},"pool1":{"n":34.0,"coef":0.03908605291649285,"se":0.013947774277385708,"p":0.005073735362773197,"ci_lo":0.011748917668322686,"ci_hi":0.06642318816466301,"r2":0.2946098956034596,"perm_p":null},"pool5":{"n":34.0,"coef":0.049532027502010516,"se":0.02030058938416722,"p":0.014690087199623296,"ci_lo":0.009743603444106609,"ci_hi":0.08932045155991442,"r2":0.2407194339581632,"perm_p":null},"def1":{"n":34.0,"coef":-0.03741624929479685,"se":0.01932590162650498,"p":0.052859439139211546,"ci_lo":-0.07529432045151066,"ci_hi":0.0004618218619169556,"r2":0.3500811643787405,"perm_p":null},"hedge1":{"n":34.0,"coef":-0.00790519443810655,"se":0.0033815878308500074,"p":0.01940194783830148,"ci_lo":-0.014532984797131488,"ci_hi":-0.0012774040790816113,"r2":0.28883760729143837,"perm_p":null}},"terciles":[{"name":"Most nervous","n":12,"ar1":-0.04188111390247504,"ar5":-0.040245168558034776,"neg":0.9166666666666666},{"name":"Middle","n":11,"ar1":0.004454983481592429,"ar5":0.01008448354102582,"neg":0.5454545454545454},{"name":"Most confident","n":11,"ar1":0.008196724028611225,"ar5":0.025984819774258237,"neg":0.2727272727272727}],"corr":[{"x":"sentiment","y":"ar_1d","rho":0.5624671231904836,"p":0.0005353994995913878,"rhoW":0.4776394372614148,"pW":0.004280584865009957},{"x":"sentiment","y":"ar_5d","rho":0.5314059626878537,"p":0.0012207907501308101,"rhoW":0.34508073300224484,"pW":0.04563452695744805},{"x":"defensiveness","y":"ar_1d","rho":-0.43301408390308943,"p":0.010527962966101341,"rhoW":-0.32259587136253026,"pW":0.06277529688071189},{"x":"defensiveness","y":"ar_5d","rho":-0.33787514718889805,"p":0.05066010391377875,"rhoW":-0.23689677840094728,"pW":0.17734990624883434},{"x":"hedge_per_10k","y":"ar_1d","rho":-0.17047878692810287,"p":0.33506956032387875,"rhoW":-0.28733093731304155,"pW":0.09941433355965776},{"x":"hedge_per_10k","y":"ar_5d","rho":-0.1560548391592085,"p":0.37813954754590434,"rhoW":-0.2643933957499994,"pW":0.1307795159119998},{"x":"pct_cautious","y":"ar_1d","rho":-0.47186333996588165,"p":0.004841865634785277,"rhoW":-0.37571179165304197,"pW":0.02854275927496779},{"x":"pct_cautious","y":"ar_5d","rho":-0.5097412226345761,"p":0.0020740787648695076,"rhoW":-0.391200318574249,"pW":0.022150451452966083},{"x":"guidance_num","y":"ar_1d","rho":0.2963305069273724,"p":0.08880808066258118,"rhoW":0.19154314052825563,"pW":0.2778376577778319},{"x":"guidance_num","y":"ar_5d","rho":0.20549210813333288,"p":0.24365883488731038,"rhoW":0.08981774262781436,"pW":0.6134489391072658}],"robust":[{"model":"all calls","y":"ar_1d","n":34,"coef":0.05205594470056014,"lo":0.014527916623082351,"hi":0.08958397277803792,"p":0.006553729496010946,"perm":0.009798040391921616},{"model":"post-cutoff calls only (Jul-Nov 2026)","y":"ar_1d","n":12,"coef":0.07040884937023473,"lo":0.007905940674660078,"hi":0.13291175806580938,"p":0.02725276553854809,"perm":0.15076984603079385},{"model":"pre-cutoff calls only (Jan-Jun 2026)","y":"ar_1d","n":16,"coef":0.06879961808886065,"lo":0.030938263007509403,"hi":0.10666097317021189,"p":0.0003686843283541692,"perm":0.022795440911817635},{"model":"winsorized 5/95","y":"ar_1d","n":34,"coef":0.053174325690619015,"lo":0.021460536754366433,"hi":0.0848881146268716,"p":0.0010152716810591903,"perm":0.0023995200959808036},{"model":"drop AAPL","y":"ar_1d","n":30,"coef":0.05703679849420717,"lo":0.008719915181824328,"hi":0.10535368180659001,"p":0.020684981527958585,"perm":0.020795840831833633},{"model":"drop AMZN","y":"ar_1d","n":30,"coef":0.04402810596618925,"lo":0.008334093583042247,"hi":0.07972211834933626,"p":0.01562365222270587,"perm":0.023395320935812838},{"model":"drop CAT","y":"ar_1d","n":30,"coef":0.050278841815536574,"lo":0.010174093393793895,"hi":0.09038359023727925,"p":0.014003120694727459,"perm":0.01279744051189762},{"model":"drop JNJ","y":"ar_1d","n":32,"coef":0.0521823927043087,"lo":0.012911652636813584,"hi":0.09145313277180382,"p":0.009204283205043703,"perm":0.01219756048790242},{"model":"drop JPM","y":"ar_1d","n":30,"coef":0.05453319483118517,"lo":0.010036143978189555,"hi":0.09903024568418078,"p":0.016304524730313113,"perm":0.01779644071185763},{"model":"drop KO","y":"ar_1d","n":31,"coef":0.056261206730873516,"lo":0.016412567096412298,"hi":0.09610984636533473,"p":0.005653664751051471,"perm":0.007198560287942412},{"model":"drop MSFT","y":"ar_1d","n":30,"coef":0.04170871178535051,"lo":0.008136763823945188,"hi":0.07528065974675582,"p":0.01489193723081161,"perm":0.03239352129574085},{"model":"drop NKE","y":"ar_1d","n":32,"coef":0.06367733432864446,"lo":0.026914258985318663,"hi":0.10044040967197027,"p":0.0006866514867006671,"perm":0.0009998000399920016},{"model":"drop WMT","y":"ar_1d","n":30,"coef":0.04868551639278987,"lo":0.010524208200867906,"hi":0.08684682458471182,"p":0.012402265116545835,"perm":0.016196760647870425},{"model":"drop XOM","y":"ar_1d","n":31,"coef":0.053648385920717086,"lo":0.011364208175374944,"hi":0.09593256366605923,"p":0.012892688036649015,"perm":0.013397320535892822},{"model":"controls for guidance direction","y":"ar_1d","n":34,"coef":0.0501327488948219,"lo":0.0013497976864416325,"hi":0.09891570010320216,"p":0.04398905181292997,"perm":null},{"model":"all calls","y":"ar_5d","n":34,"coef":0.061483120818776806,"lo":0.00048065500321929633,"hi":0.12248558663433431,"p":0.048221970749181324,"perm":0.05018996200759848},{"model":"post-cutoff calls only (Jul-Nov 2026)","y":"ar_5d","n":12,"coef":0.07532688149019778,"lo":-0.018699677255743855,"hi":0.1693534402361394,"p":0.11637484203088025,"perm":0.3139372125574885},{"model":"pre-cutoff calls only (Jan-Jun 2026)","y":"ar_5d","n":16,"coef":0.11417025451524382,"lo":0.04254291506371026,"hi":0.18579759396677736,"p":0.0017836154642120602,"perm":0.017196560687862426},{"model":"winsorized 5/95","y":"ar_5d","n":34,"coef":0.06160846288682548,"lo":0.0072796604260574466,"hi":0.11593726534759351,"p":0.026243812767376622,"perm":0.026194761047790442},{"model":"drop AAPL","y":"ar_5d","n":30,"coef":0.0631453949485023,"lo":-0.014124044429740482,"hi":0.14041483432674506,"p":0.109221281337982,"perm":0.09558088382323535},{"model":"drop AMZN","y":"ar_5d","n":30,"coef":0.046585042621792964,"lo":-0.013470347751749726,"hi":0.10664043299533565,"p":0.12842389960554085,"perm":0.15836832633473305},{"model":"drop CAT","y":"ar_5d","n":30,"coef":0.06514405079511065,"lo":0.003482132401607628,"hi":0.12680596918861367,"p":0.03839190719483802,"perm":0.032993401319736056},{"model":"drop JNJ","y":"ar_5d","n":32,"coef":0.0633242395206185,"lo":-0.0006546992513894179,"hi":0.1273031782926264,"p":0.05239092172495856,"perm":0.0637872425514897},{"model":"drop JPM","y":"ar_5d","n":30,"coef":0.06623899840437569,"lo":-0.005889317050129073,"hi":0.13836731385888046,"p":0.07187140204501055,"perm":0.07018596280743851},{"model":"drop KO","y":"ar_5d","n":31,"coef":0.06466460927711425,"lo":-0.0006531466713059486,"hi":0.12998236522553444,"p":0.052335314032540645,"perm":0.05578884223155369},{"model":"drop MSFT","y":"ar_5d","n":30,"coef":0.04666090474528524,"lo":-0.010698642788839044,"hi":0.10402045227940952,"p":0.11084791552243624,"perm":0.13537292541491702},{"model":"drop NKE","y":"ar_5d","n":32,"coef":0.07915203794778902,"lo":0.01907092399771232,"hi":0.13923315189786573,"p":0.009820254963318375,"perm":0.008598280343931213},{"model":"drop WMT","y":"ar_5d","n":30,"coef":0.05583789650753499,"lo":-0.006165964706309299,"hi":0.11784175772137928,"p":0.07755441180472859,"perm":0.08398320335932813},{"model":"drop XOM","y":"ar_5d","n":31,"coef":0.06568100880665874,"lo":-0.0018123752334950616,"hi":0.13317439284681254,"p":0.05647737771707305,"perm":0.047590481903619274},{"model":"controls for guidance direction","y":"ar_5d","n":34,"coef":0.06716874759144931,"lo":-0.004931459862275014,"hi":0.13926895504517361,"p":0.06786416154838475,"perm":null}],"summary":{"n_calls":34,"n_companies":10,"min_detectable_spearman_80pct_power":0.465,"confident_minus_nervous_ar_1d":0.050077837931086264,"welch_t":2.0678682447019776,"welch_p":0.0557850459196978,"sentiment_sd_between_company":0.9056151991264774,"sentiment_sd_within_company":0.48772819057215455,"hedge_llm_vs_code_spearman":1.0},"surprise":[{"model":"tone only (baseline)","y":"ar_1d","n":34,"coef":0.05205594470056014,"lo":0.014527916623082351,"hi":0.08958397277803792,"p":0.006553729496010946,"perm":0.009499050094990502},{"model":"surprise only","y":"ar_1d","n":34,"coef":0.0015843291514194377,"lo":-0.000529081804165067,"hi":0.0036977401070039427,"p":0.1417522887080055,"perm":null},{"model":"tone, controlling for surprise","y":"ar_1d","n":34,"coef":0.050074476718077104,"lo":0.013456973060377936,"hi":0.08669198037577627,"p":0.0073566553265925335,"perm":0.0112988701129887},{"model":"tone, controlling for surprise rank","y":"ar_1d","n":34,"coef":0.04762307723044895,"lo":0.012988305619353775,"hi":0.08225784884154413,"p":0.007039590963438613,"perm":0.020097990200979902},{"model":"tone, controlling for surprise and guidance","y":"ar_1d","n":34,"coef":0.05302968789715397,"lo":0.005200026756073631,"hi":0.1008593490382343,"p":0.029776501987164646,"perm":0.036096390360963904},{"model":"tone, controlling for surprise, one-off EPS calls dropped","y":"ar_1d","n":32,"coef":0.04279836561995571,"lo":0.005217135924921117,"hi":0.08037959531499031,"p":0.02561153282428605,"perm":0.037696230376962306},{"model":"tone only (baseline)","y":"ar_5d","n":34,"coef":0.061483120818776806,"lo":0.00048065500321929633,"hi":0.12248558663433431,"p":0.048221970749181324,"perm":0.050094990500949906},{"model":"surprise only","y":"ar_5d","n":34,"coef":0.0005978637875113052,"lo":-0.002343493586721904,"hi":0.003539221161744515,"p":0.6903467053628443,"perm":null},{"model":"tone, controlling for surprise","y":"ar_5d","n":34,"coef":0.06086751181838817,"lo":-0.0003368862984261395,"hi":0.12207190993520248,"p":0.05127443523717265,"perm":0.05369463053694631},{"model":"tone, controlling for surprise rank","y":"ar_5d","n":34,"coef":0.06250316310819158,"lo":0.005770801879211251,"hi":0.11923552433717191,"p":0.030824493622200348,"perm":0.0415958404159584},{"model":"tone, controlling for surprise and guidance","y":"ar_5d","n":34,"coef":0.06833364364946881,"lo":-0.0060941972572233355,"hi":0.14276148455616094,"p":0.07194263760143892,"perm":0.07749225077492251},{"model":"tone, controlling for surprise, one-off EPS calls dropped","y":"ar_5d","n":32,"coef":0.056885591378635046,"lo":-0.009775372112047424,"hi":0.12354655486931751,"p":0.09441616565781553,"perm":0.11228877112288771}],"surpSummary":{"n":34,"sentiment_on_surprise_coef_per_bp":0.002331465493481538,"sentiment_on_surprise_p":0.796681785611229,"within_r_sentiment_surprise":0.05610567638359698,"r2_fe_only":0.23497741562371655,"r2_fe_surprise":0.3214387588040102,"r2_fe_surprise_tone":0.47011416080293256,"partial_r2_tone_given_surprise":0.2191038818204181,"share_beat":0.8235294117647058},"hedgeWords":["challenging","headwinds","softness","uncertainty","cautious","normalization","elongated","mixed","choppy","transitory"]};
+// Set to the public repository URL once it is live.
+const REPO_URL = "https://github.com/guild-sketch/earnings-call-sentiment";
+
+const NS = "http://www.w3.org/2000/svg";
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Entrance animations play once, the first time each chart is drawn.
+const ANIM = { tape: !REDUCED, scatter: !REDUCED };
+const $ = (s) => document.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const isSvg = ["svg","g","rect","circle","line","path","text","polyline","title"].includes(tag);
+  const e = isSvg ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+    else if (k === "html") e.innerHTML = v;
+    else if (k === "style" && typeof v === "object") Object.assign(e.style, v);
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+const MINUS = "−";
+const pct = (x, d = 1) => (x == null ? "n/a" : (x > 0 ? "+" : x < 0 ? MINUS : "") + Math.abs(x * 100).toFixed(d) + "%");
+const pp = (x, d = 1) => (x > 0 ? "+" : x < 0 ? MINUS : "") + Math.abs(x * 100).toFixed(d) + " pp";
+const fmt = (x, d = 1) => (x < 0 ? MINUS : "") + Math.abs(x).toFixed(d);
+const pfmt = (p) => p == null ? "n/a" : p < 0.001 ? "< 0.001" : p.toFixed(3);
+const pEq = (p) => (p < 0.01 ? "p < 0.01" : "p = " + p.toFixed(2));
+const permfmt = (p) => (p < 0.01 ? "< 0.01" : "= " + p.toFixed(2)).replace(/^= /, "");
+const fdate = (s) => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const callId = (c) => `call-${c.t}-${c.label}`;
+const CALLS = D.calls;
+const GLOSS = {
+  excess: ["Excess return", "The stock's move minus the S&P 500's move over the same days, so a market-wide rally or selloff doesn't count as a reaction to the call."],
+  fe: ["Fixed effects", "Each company gets its own baseline. The test compares a call only with that company's other calls, so Nike's naturally gloomy tone isn't held against it."],
+  perm: ["Permutation p-value", "Shuffle the tone scores within each company 10,000 times and count how often chance alone produces a slope this large. Below 0.05 is the usual bar."],
+  pval: ["p-value", "The chance of a result at least this strong if tone had no real link to returns. Smaller means stronger evidence; 0.05 is the usual cutoff."],
+  ci: ["95% confidence interval", "The range the true effect plausibly falls in. If the whole range is above zero, the effect is statistically significant."],
+  r2: ["R²", "The share of the variation in returns that the model explains, from 0 (none) to 1 (all)."],
+  spearman: ["Spearman correlation", "Do higher scores go with higher returns, by rank? Runs from −1 to +1; 0 means no relationship."],
+  tercile: ["Tercile", "One of three equal-sized groups. Here calls are sorted by how nervous they sounded compared with that company's norm."],
+  surprise: ["Earnings surprise", "Reported EPS minus the analysts' consensus estimate, scaled by the share price before the call. Positive means the company beat expectations."],
+  pp: ["Percentage points", "+5.2 pp means a call scoring one point higher on sentiment was followed by a next-day return about 5.2 percentage points higher."],
+  sent: ["Sentiment score", "The model's 0 to 10 rating of management's tone: 0 is dire, 10 is exuberant. It is told to score conservatively and ignore boilerplate optimism."],
+  def: ["Q&A defensiveness", "0 to 10: how often management deflects, redirects or gives non-answers to analysts' questions."],
+};
+function T(label, key) { return h("span", { class: "term", "data-term": key, tabindex: 0 }, label); }
+(function glossary() {
+  const box = h("div", { class: "gloss", hidden: true, role: "tooltip" }); document.body.append(box);
+  const show = (el) => {
+    const g = GLOSS[el.dataset.term]; if (!g) return;
+    box.replaceChildren(h("b", {}, g[0]), g[1]); box.hidden = false;
+    const r = el.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
+    const x = Math.min(Math.max(8, r.left), innerWidth - bw - 8);
+    let y = r.bottom + 8; if (y + bh > innerHeight - 8) y = r.top - bh - 8;
+    box.style.left = x + "px"; box.style.top = y + "px";
+  };
+  const hide = () => { box.hidden = true; };
+  for (const ev of ["mouseover", "focusin"]) document.addEventListener(ev, (e) => { const t = e.target.closest && e.target.closest(".term"); if (t) show(t); });
+  for (const ev of ["mouseout", "focusout"]) document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest(".term")) hide(); });
+  document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest(".term"); t ? show(t) : hide(); });
+  addEventListener("scroll", hide, { passive: true });
+})();
+const TICKERS = Object.keys(D.companies);
+const TERC = ["Most nervous", "Middle", "Most confident"];
+const GUIDE = { raised: "Guidance raised", reaffirmed: "Guidance reaffirmed", lowered: "Guidance lowered", withdrawn: "Guidance withdrawn", not_provided: "No guidance" };
+const SPEC = { quantitative_guidance: "Numeric outlook", qualitative_only: "Qualitative outlook", refused_to_guide: "Declined to guide" };
+const CAPEX = { accelerating: "Capex accelerating", maintained: "Capex maintained", decelerating: "Capex slowing", paused: "Capex paused" };
+
+function niceTicks(lo, hi, n = 5) {
+  const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+/* ---------- Tooltip ---------- */
+function tipFor(host) {
+  let t = host.querySelector(":scope > .tip");
+  if (!t) { t = h("div", { class: "tip", hidden: true }); host.append(t); }
+  return {
+    show(html, x, y) { t.innerHTML = html; t.hidden = false; const w = host.clientWidth; t.style.left = Math.min(Math.max(x, 120), w - 120) + "px"; t.style.top = y + "px"; },
+    hide() { t.hidden = true; },
+  };
+}
+function callTip(c) {
+  return `<b>${c.t} ${c.label}</b> · ${fdate(c.date)}<br>Sentiment ${c.sent.toFixed(1)} (${fmt(c.sentW)} vs. norm)<br>Next day ${pct(c.ar1)} · 5 days ${pct(c.ar5)}`;
+}
+
+/* ---------- Hero tape ---------- */
+function drawTape() {
+  const host = $("#tapeChart"); host.innerHTML = "";
+  const W = Math.max(340, Math.min(1080, host.clientWidth || 1080)), narrow = W < 640, H = narrow ? 240 : 300, m = { l: 40, r: 6, t: 26, b: 34 };
+  const sorted = [...CALLS].sort((a, b) => a.sentW - b.sentW || CALLS.indexOf(a) - CALLS.indexOf(b));
+  const ymax = Math.max(...CALLS.map((c) => Math.abs(c.ar1))) * 1.08;
+  const y = (v) => m.t + (H - m.t - m.b) * (1 - (v + ymax) / (2 * ymax));
+  const bw = (W - m.l - m.r) / sorted.length;
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Next-day market-adjusted return for each call, ordered from most nervous to most confident relative to the company's norm" });
+  // tercile bands
+  let start = 0;
+  [0, 1, 2].forEach((k) => {
+    const n = sorted.filter((c) => c.terc === k).length;
+    const x0 = m.l + start * bw, x1 = m.l + (start + n) * bw;
+    if (k === 1) svg.append(h("rect", { x: x0, y: m.t - 18, width: x1 - x0, height: H - m.t - m.b + 18, fill: cssv("--sunk"), opacity: 0.6 }));
+    const tr = D.terciles[k];
+    svg.append(h("text", { x: (x0 + x1) / 2, y: m.t - 6, "text-anchor": "middle", style: "font-size:12px" }, narrow ? pct(tr.ar1) : `${TERC[k]} · avg ${pct(tr.ar1)}`));
+    start += n;
+  });
+  niceTicks(-ymax, ymax, 6).forEach((v) => {
+    svg.append(h("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: cssv("--line"), "stroke-width": v === 0 ? 0 : 1 }));
+    svg.append(h("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, pct(v, 0)));
+  });
+  const tip = tipFor($("#tape"));
+  sorted.forEach((c, i) => {
+    const x = m.l + i * bw + bw * 0.16, w = bw * 0.68, y0 = y(0), y1 = y(c.ar1);
+    const r = h("rect", {
+      class: "bar" + (ANIM.tape ? ` grow ${c.ar1 < 0 ? "dn" : "up"}` : ""), style: ANIM.tape ? `--d:${(i * 0.025).toFixed(3)}s` : null,
+      x, y: Math.min(y0, y1), width: w, height: Math.max(1.5, Math.abs(y1 - y0)), rx: 2,
+      fill: c.ar1 < 0 ? cssv("--nerv") : cssv("--conf"), tabindex: 0, role: "button", "aria-label": `${c.t} ${c.label}: ${pct(c.ar1)} next day`,
+      on: {
+        mouseenter: (ev) => { const b = $("#tape").getBoundingClientRect(), rb = ev.target.getBoundingClientRect(); tip.show(callTip(c), rb.left - b.left + rb.width / 2, rb.top - b.top); },
+        mouseleave: () => tip.hide(),
+        click: () => openCall(c, true),
+        keydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openCall(c, true); } },
+      },
+    });
+    svg.append(r);
+    if (bw > 22) svg.append(h("text", { x: x + w / 2, y: c.ar1 < 0 ? y(0) - 6 : y(0) + 14, "text-anchor": "middle", style: "font-size:9.5px" }, c.t));
+  });
+  svg.append(h("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: cssv("--mid"), "stroke-width": 1 }));
+  svg.append(h("text", { x: m.l, y: H - 8 }, narrow ? "← more nervous" : "← more nervous than the company's norm"));
+  svg.append(h("text", { x: W - m.r, y: H - 8, "text-anchor": "end" }, "more confident →"));
+  host.append(svg);
+  ANIM.tape = false;
+}
+
+function drawStats() {
+  const t = D.terciles[0], fe = D.regs.fe1;
+  const fell = Math.round(t.neg * t.n);
+  $("#stats").replaceChildren(
+    h("div", { class: "stat" }, h("b", { class: "nerv" }, pct(t.ar1)), h("span", {}, "Average next-day ", T("excess return", "excess"), ` after the most nervous third of calls. ${fell} of ${t.n} fell.`)),
+    h("div", { class: "stat" }, h("b", {}, pp(fe.coef)), h("span", {}, "Extra next-day return per ", T("sentiment", "sent"), " point, within company. ", T("Permutation p", "perm"), ` ${fe.perm_p < 0.01 ? "< 0.01" : "= " + fe.perm_p.toFixed(2)}.`)),
+    h("div", { class: "stat" }, h("b", {}, "1 day"), h("span", {}, "The gap opens on the reaction day and stops there. The next four trading days show no further drift, so this reads the call rather than offering a trade.")),
+  );
+}
+
+/* ---------- Scatter ---------- */
+const S = { view: "within", h: "1", hi: null };
+function drawScatter() {
+  const host = $("#scatter"); host.innerHTML = "";
+  const W = Math.max(320, Math.min(680, host.clientWidth || 640)), H = Math.round(W * (W < 500 ? 0.9 : 0.66)), m = { l: 48, r: 12, t: 14, b: 44 };
+  const xk = S.view === "within" ? "sentW" : "sent", yk = "ar" + S.h + (S.view === "within" ? "W" : "");
+  const xs = CALLS.map((c) => c[xk]), ys = CALLS.map((c) => c[yk]);
+  const xpad = (Math.max(...xs) - Math.min(...xs)) * 0.08, ypad = (Math.max(...ys) - Math.min(...ys)) * 0.08;
+  const x0 = Math.min(...xs) - xpad, x1 = Math.max(...xs) + xpad, y0 = Math.min(...ys) - ypad, y1 = Math.max(...ys) + ypad;
+  const X = (v) => m.l + (W - m.l - m.r) * (v - x0) / (x1 - x0), Y = (v) => m.t + (H - m.t - m.b) * (1 - (v - y0) / (y1 - y0));
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Scatter of sentiment against market-adjusted return" });
+  niceTicks(y0, y1, 6).forEach((v) => {
+    svg.append(h("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: cssv("--line") }));
+    svg.append(h("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, pct(v, 0)));
+  });
+  niceTicks(x0, x1, 6).forEach((v) => {
+    svg.append(h("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: cssv("--line"), "stroke-dasharray": "2 4" }));
+    svg.append(h("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, S.view === "within" ? fmt(v, 1) : v.toFixed(0)));
+  });
+  svg.append(h("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: cssv("--mid") }));
+  svg.append(h("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, S.view === "within" ? "Sentiment minus the company's average (points)" : "Sentiment score (0 dire, 10 exuberant)"));
+  // fit line
+  const f = D.fits[S.view + S.h];
+  svg.append(h("line", { x1: X(x0), y1: Y(f.intercept + f.slope * x0), x2: X(x1), y2: Y(f.intercept + f.slope * x1), stroke: cssv("--accent"), "stroke-width": 2, "stroke-dasharray": "6 4" }));
+  // highlighted company path
+  if (S.hi) {
+    const cs = CALLS.filter((c) => c.t === S.hi).sort((a, b) => a.date.localeCompare(b.date));
+    svg.append(h("polyline", { points: cs.map((c) => `${X(c[xk])},${Y(c[yk])}`).join(" "), fill: "none", stroke: cssv("--ink"), "stroke-width": 1.2, opacity: 0.5 }));
+  }
+  const tip = tipFor($("#scatter").parentElement);
+  CALLS.forEach((c) => {
+    const on = !S.hi || c.t === S.hi;
+    const col = c[yk] < 0 ? cssv("--nerv") : cssv("--conf");
+    const pt = h("circle", {
+      class: "pt" + (ANIM.scatter ? " pop" : ""), style: ANIM.scatter ? `--d:${(CALLS.indexOf(c) * 0.02).toFixed(3)}s` : null, cx: X(c[xk]), cy: Y(c[yk]), r: S.hi && on ? 7 : 5.5, fill: col, "fill-opacity": on ? 0.85 : 0.12,
+      stroke: on ? cssv("--surface") : "none", "stroke-width": 1.5, tabindex: on ? 0 : -1, role: "button", "aria-label": `${c.t} ${c.label}`,
+      on: {
+        mouseenter: (ev) => { const b = $("#scatter").parentElement.getBoundingClientRect(), r = ev.target.getBoundingClientRect(); tip.show(callTip(c), r.left - b.left + r.width / 2, r.top - b.top); },
+        mouseleave: () => tip.hide(),
+        click: () => openCall(c, true),
+        keydown: (ev) => { if (ev.key === "Enter") openCall(c, true); },
+      },
+    });
+    svg.append(pt);
+    if (S.hi && on) svg.append(h("text", { x: X(c[xk]) + 9, y: Y(c[yk]) + 4, style: "font-size:10px" }, c.label));
+  });
+  host.append(svg);
+  ANIM.scatter = false;
+
+  const r = D.regs[(S.view === "within" ? "fe" : "pool") + S.h];
+  $("#fitTitle").textContent = S.view === "within" ? "Within-company fit" : "Pooled fit";
+  $("#fitNote").replaceChildren(...[].concat(S.view === "within"
+    ? ["Company ", T("fixed effects", "fe"), ": each call compared with its own company's average tone and return. The headline test."]
+    : `Every call on one line. Mixes up "Nike is always gloomy" with "this Nike call was gloomy", so treat it as context.`));
+  const rows = [
+    [["Slope per ", T("sentiment", "sent"), " point"], pp(r.coef, 1)],
+    [T("95% interval", "ci"), `${pp(r.ci_lo, 1)} to ${pp(r.ci_hi, 1)}`],
+    [[T("p-value", "pval"), " (robust SE)"], pfmt(r.p)],
+  ];
+  if (r.perm_p != null) rows.push([[T("p-value", "perm"), " (permutation)"], permfmt(r.perm_p)]);
+  rows.push([T("R²", "r2"), r.r2.toFixed(2)], ["Calls", String(r.n)]);
+  $("#fitKv").replaceChildren(...rows.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+}
+function drawChips() {
+  $("#coChips").replaceChildren(...["All", ...TICKERS].map((t) => h("button", {
+    class: "chip", "aria-pressed": String((t === "All" && !S.hi) || S.hi === t),
+    on: { click: () => { S.hi = t === "All" ? null : t; drawChips(); drawScatter(); } },
+  }, t)));
+}
+function bindSeg(ids, key, state, redraw) {
+  ids.forEach(([id, val]) => $("#" + id).addEventListener("click", () => {
+    state[key] = val; ids.forEach(([i, v]) => $("#" + i).setAttribute("aria-pressed", String(v === val))); redraw();
+  }));
+}
+
+/* ---------- Terciles ---------- */
+function drawTerciles() {
+  const W = 360, H = 190, m = { l: 8, r: 8, t: 18, b: 40 };
+  const vals = D.terciles.flatMap((t) => [t.ar1, t.ar5]);
+  const ymax = Math.max(...vals.map(Math.abs)) * 1.25;
+  const Y = (v) => m.t + (H - m.t - m.b) * (1 - (v + ymax) / (2 * ymax));
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Average return by tone tercile" });
+  const gw = (W - m.l - m.r) / 3;
+  svg.append(h("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: cssv("--mid") }));
+  D.terciles.forEach((t, i) => {
+    [["ar1", "1d"], ["ar5", "5d"]].forEach(([k, lab], j) => {
+      const v = t[k], bx = m.l + i * gw + gw * 0.18 + j * gw * 0.34, bw = gw * 0.28;
+      const col = v < 0 ? cssv("--nerv") : cssv("--conf");
+      svg.append(h("rect", { x: bx, y: Math.min(Y(0), Y(v)), width: bw, height: Math.abs(Y(v) - Y(0)), rx: 2, fill: col, "fill-opacity": j ? 0.45 : 1 }));
+      svg.append(h("text", { x: bx + bw / 2, y: v < 0 ? Y(v) + 13 : Y(v) - 5, "text-anchor": "middle", style: "font-size:10.5px" }, pct(v)));
+      svg.append(h("text", { x: bx + bw / 2, y: v < 0 ? Y(0) - 5 : Y(0) + 13, "text-anchor": "middle", style: "font-size:9.5px;opacity:.8" }, lab));
+    });
+    svg.append(h("text", { x: m.l + i * gw + gw / 2, y: H - 20, "text-anchor": "middle", style: "font-size:11px" }, TERC[i]));
+    svg.append(h("text", { x: m.l + i * gw + gw / 2, y: H - 6, "text-anchor": "middle", style: "font-size:10px;opacity:.8" }, `${Math.round(t.neg * t.n)} of ${t.n} fell`));
+  });
+  $("#terc").replaceChildren(h("div", { class: "chart" }, svg));
+}
+
+/* ---------- Correlations ---------- */
+function drawCorr() {
+  const names = { sentiment: "Sentiment score", pct_cautious: "Cautious share of tone", defensiveness: "Q&A defensiveness", hedge_per_10k: "Hedge words per 10k", guidance_num: "Guidance direction" };
+  const rows = D.corr.filter((r) => r.y === "ar_1d").sort((a, b) => Math.abs(b.rhoW) - Math.abs(a.rhoW));
+  $("#corr").replaceChildren(...rows.map((r) => {
+    const v = r.rhoW, sig = r.pW < 0.05, col = v < 0 ? "var(--nerv)" : "var(--conf)";
+    const fill = h("div", { class: "corr-fill", style: { left: v < 0 ? 50 + v * 50 + "%" : "50%", width: Math.abs(v) * 50 + "%", background: sig ? col : "transparent", border: `1.5px solid ${col}` } });
+    return h("div", { class: "corr-row" }, h("span", {}, names[r.x] || r.x), h("div", { class: "corr-track", title: `rho ${v.toFixed(2)}, p ${pfmt(r.pW)}` }, fill), h("span", { class: "mono", style: { textAlign: "right" } }, (v < 0 ? MINUS : "+") + Math.abs(v).toFixed(2)));
+  }));
+}
+
+/* ---------- Explorer ---------- */
+const E = { t: "NKE", call: null };
+function spark(t) {
+  const cs = CALLS.filter((c) => c.t === t), W = 100, H = 22;
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", height: H, "aria-hidden": "true" });
+  D.slots[t].forEach((lab, i) => {
+    const c = cs.find((x) => x.label === lab), x = 4 + i * 26;
+    if (!c) { svg.append(h("rect", { x, y: H - 3, width: 18, height: 2, fill: cssv("--line") })); return; }
+    const bh = Math.max(2, (c.sent / 10) * H);
+    svg.append(h("rect", { x, y: H - bh, width: 18, height: bh, rx: 2, fill: c.ar1 < 0 ? cssv("--nerv") : cssv("--conf"), "fill-opacity": 0.8 }));
+  });
+  return svg;
+}
+function drawPicker() {
+  $("#picker").replaceChildren(...TICKERS.map((t) => {
+    const cs = CALLS.filter((c) => c.t === t), avg = cs.reduce((s, c) => s + c.sent, 0) / cs.length;
+    return h("button", { class: "co", "aria-pressed": String(E.t === t), on: { click: () => { E.t = t; E.call = null; renderExplorer(); } } },
+      h("span", { class: "tk" }, t, h("span", { class: "note" }, avg.toFixed(1))),
+      h("span", { class: "nm" }, `${D.companies[t].name} · ${D.companies[t].sector}`), spark(t));
+  }));
+}
+function drawTimeline() {
+  const cs = CALLS.filter((c) => c.t === E.t);
+  $("#timeline").replaceChildren(...D.slots[E.t].map((lab) => {
+    const c = cs.find((x) => x.label === lab);
+    if (!c) return h("div", { class: "qcard missing" }, h("span", { class: "lab" }, lab), h("span", { class: "dt" }, "Transcript not available from the source, so not scored."));
+    const up = c.ar1 >= 0;
+    return h("button", { class: "qcard", style: { "--edge": up ? "var(--conf)" : "var(--nerv)" }, "aria-pressed": String(E.call === c), on: { click: () => openCall(c, false) } },
+      h("div", { class: "row" }, h("span", { class: "lab" }, c.label), h("span", { class: "dt" }, fdate(c.date))),
+      h("div", { class: "row" }, h("span", { class: "big" }, c.sent.toFixed(1)), h("span", { class: "pill " + (up ? "up" : "down") }, pct(c.ar1) + " day 1")),
+      h("span", { class: "dt" }, GUIDE[c.guid] || c.guid));
+  }));
+}
+function meter(v, max, color) { return h("div", { class: "meter" }, h("i", { style: { width: (v / max) * 100 + "%", background: color } })); }
+function drawDetail() {
+  const c = E.call, co = D.companies[c.t];
+  const left = h("div", {},
+    h("p", { class: "eyebrow" }, `${co.name} · ${c.label} · ${fdate(c.date)}`),
+    h("h3", { style: { marginTop: "6px" } }, `${c.sent >= 6.5 ? "Confident" : c.sent >= 5.5 ? "Measured" : "Nervous"} call, ${fmt(c.sentW)} vs. ${c.t}'s norm`),
+    h("div", { class: "metrics" },
+      h("div", { class: "metric" }, h("span", { class: "k" }, T("Sentiment", "sent"), " (0 to 10)"), h("span", { class: "v" }, c.sent.toFixed(1)), meter(c.sent, 10, "var(--accent)")),
+      h("div", { class: "metric" }, h("span", { class: "k" }, T("Q&A defensiveness", "def"), " (0 to 10)"), h("span", { class: "v" }, c.def.toFixed(1)), meter(c.def, 10, "var(--nerv)")),
+      h("div", { class: "metric", style: { gridColumn: "1 / -1" } }, h("span", { class: "k" }, "Tone mix"),
+        h("div", { class: "tone" },
+          h("span", { style: { width: c.pos + "%", background: "var(--conf)" } }, c.pos >= 12 ? `${c.pos}% positive` : ""),
+          h("span", { style: { width: c.neu + "%", background: "var(--mid)" } }, c.neu >= 12 ? `${c.neu}% neutral` : ""),
+          h("span", { style: { width: c.caut + "%", background: "var(--nerv)" } }, c.caut >= 10 ? `${c.caut}% cautious` : ""))),
+      h("div", { class: "metric" }, h("span", { class: "k" }, "Hedge words"), h("span", { class: "v" }, `${c.hedge}`), h("span", { class: "note" }, c.hedge ? Object.entries(c.hedgeWords).map(([w, n]) => `${w}${n > 1 ? " ×" + n : ""}`).join(", ") : "none of the ten tracked words")),
+      h("div", { class: "metric" }, h("span", { class: "k" }, "Transcript length"), h("span", { class: "v" }, c.words.toLocaleString()), h("span", { class: "note" }, "words")),
+    ),
+    h("div", { class: "tags" },
+      h("span", { class: "pill " + (c.guid === "raised" ? "up" : c.guid === "lowered" || c.guid === "withdrawn" ? "down" : "") }, GUIDE[c.guid] || c.guid),
+      h("span", { class: "pill" }, CAPEX[c.capex] || c.capex), h("span", { class: "pill" }, SPEC[c.spec] || c.spec)),
+    h("div", { class: "reaction" },
+      h("p", { class: "eyebrow", style: { marginBottom: "8px" } }, `Market reaction · ${c.timing === "after_close" ? "after-close call, day 1 = " : "pre-market call, day 1 = "}${fdate(c.day0)}`),
+      h("table", {},
+        h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", {}, "Day 1"), h("th", {}, "Days 1 to 5"))),
+        h("tbody", {},
+          h("tr", {}, h("td", {}, c.t), h("td", {}, pct(c.ret1)), h("td", {}, pct(c.ret5))),
+          h("tr", {}, h("td", {}, "S&P 500 (SPY)"), h("td", {}, pct(c.mkt1)), h("td", {}, pct(c.mkt5))),
+          c.epsAct != null ? h("tr", {}, h("td", {}, T("EPS vs. consensus", "surprise")), h("td", {}, `${c.epsAct.toFixed(2)} vs ${c.epsEst.toFixed(2)}`), h("td", { class: c.epsSurp < 0 ? "nerv" : "conf" }, (c.epsSurp >= 0 ? "beat " : "miss ") + Math.abs(c.epsSurp).toFixed(1) + "%")) : null,
+          h("tr", { class: "ex" }, h("td", {}, "Excess return"), h("td", { class: c.ar1 < 0 ? "nerv" : "conf" }, pct(c.ar1)), h("td", { class: c.ar5 < 0 ? "nerv" : "conf" }, pct(c.ar5)))))),
+  );
+  const right = h("div", {},
+    h("p", { class: "eyebrow" }, "Most cautious passages, as quoted by the model"),
+    h("div", { class: "quotes" }, ...c.quotes.map((q) => h("blockquote", {}, "“" + q.q + "”", h("footer", {}, q.who || "Speaker not identified")))),
+    h("div", { class: "shift" }, h("p", { class: "eyebrow" }, "Biggest shift in framing vs. the prior quarter"), h("p", {}, c.shift)),
+    c.url ? h("p", { class: "src" }, "Full transcript: ", h("a", { href: c.url, target: "_blank", rel: "noopener" }, "The Motley Fool")) : null,
+  );
+  $("#detail").replaceChildren(h("div", { class: "detail" }, left, right));
+}
+function renderExplorer() {
+  if (!E.call || E.call.t !== E.t) {
+    const cs = CALLS.filter((c) => c.t === E.t).sort((a, b) => a.date.localeCompare(b.date));
+    E.call = cs[cs.length - 1];
+  }
+  drawPicker(); drawTimeline(); drawDetail();
+}
+function openCall(c, scroll) {
+  E.t = c.t; E.call = c; renderExplorer();
+  try { history.replaceState(null, "", "#" + callId(c)); } catch (e) { location.hash = callId(c); }
+  if (scroll) $("#explorer").scrollIntoView({ block: "start" });
+}
+
+/* ---------- Heatmap ---------- */
+function drawHeat() {
+  const seasons = ["Dec to Feb", "Mar to May", "Jun to Aug", "Sep to Nov"];
+  const all = CALLS.map((c) => c.sent), lo = Math.min(...all), hi = Math.max(...all);
+  const mid = [...all].sort((a, b) => a - b)[Math.floor(all.length / 2)];
+  const kids = [h("div", { class: "h" }, ""), ...seasons.map((s, i) => h("div", { class: "h" }, `Season ${i + 1} · ${s}`))];
+  TICKERS.forEach((t) => {
+    kids.push(h("div", { class: "rowlab" }, t));
+    D.slots[t].forEach((lab) => {
+      const c = CALLS.find((x) => x.t === t && x.label === lab);
+      if (!c) { kids.push(h("div", { class: "cell empty" }, `${lab} · no transcript`)); return; }
+      const k = c.sent >= mid ? (c.sent - mid) / (hi - mid) : (mid - c.sent) / (mid - lo);
+      const col = c.sent >= mid ? "var(--conf)" : "var(--nerv)";
+      kids.push(h("button", { class: "cell", style: { background: `color-mix(in oklab, ${col} ${Math.round(10 + k * 62)}%, var(--surface))` }, title: `${t} ${lab}`, on: { click: () => openCall(c, true) } },
+        h("span", { class: "s" }, c.sent.toFixed(1)), h("span", { class: "r" }, `${lab} · ${pct(c.ar1)}`)));
+    });
+  });
+  $("#heat").replaceChildren(...kids);
+}
+
+/* ---------- Forest plot ---------- */
+const R = { h: "1" };
+function drawForest() {
+  const rows = D.robust.filter((r) => r.y === "ar_" + R.h + "d");
+  const W = 760, rh = 26, m = { l: 230, r: 120, t: 26, b: 34 }, H = m.t + m.b + rows.length * rh;
+  const lo = Math.min(0, ...rows.map((r) => r.lo)), hi = Math.max(...rows.map((r) => r.hi));
+  const X = (v) => m.l + (W - m.l - m.r) * (v - lo) / (hi - lo);
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, style: "min-width:600px", role: "img", "aria-label": "Robustness of the within-company slope" });
+  niceTicks(lo, hi, 6).forEach((v) => {
+    svg.append(h("line", { x1: X(v), x2: X(v), y1: m.t - 6, y2: H - m.b, stroke: cssv("--line") }));
+    svg.append(h("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, pp(v, Number.isInteger(+(v * 100).toFixed(6)) ? 0 : 1)));
+  });
+  svg.append(h("line", { x1: X(0), x2: X(0), y1: m.t - 6, y2: H - m.b, stroke: cssv("--mid"), "stroke-width": 1.5 }));
+  svg.append(h("text", { x: W - m.r + 10, y: m.t - 10 }, "p (perm.)"));
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, main = r.model === "all calls";
+    const crosses = r.lo <= 0;
+    const col = main ? cssv("--accent") : crosses ? cssv("--mid") : cssv("--ink");
+    if (main) svg.append(h("rect", { x: 0, y: y - rh / 2, width: W, height: rh, fill: cssv("--sunk") }));
+    svg.append(h("text", { x: 8, y: y + 4, style: `font-size:11.5px;${main ? "font-weight:600" : ""}` }, `${r.model} (n=${r.n})`));
+    svg.append(h("line", { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: col, "stroke-width": 2 }));
+    svg.append(h("circle", { cx: X(r.coef), cy: y, r: main ? 6 : 4.5, fill: col }));
+    svg.append(h("text", { x: W - m.r + 10, y: y + 4 }, r.perm != null ? permfmt(r.perm) : `${pfmt(r.p)}*`));
+  });
+  $("#forest").replaceChildren(h("div", { class: "chart" }, svg));
+  const n = rows.filter((r) => r.lo > 0).length;
+  $("#robNote").textContent = `${n} of ${rows.length} intervals stay above zero. * guidance control reports the regression p, not a permutation p.`;
+}
+
+/* ---------- Earnings-surprise control ---------- */
+const SU = { h: "1" };
+function drawSurprise() {
+  const NAMES = {
+    "tone only (baseline)": "Tone only (headline test)",
+    "tone, controlling for surprise": "+ EPS surprise",
+    "tone, controlling for surprise rank": "+ EPS surprise (rank)",
+    "tone, controlling for surprise and guidance": "+ EPS surprise + guidance",
+    "tone, controlling for surprise, one-off EPS calls dropped": "+ EPS surprise, 2 one-offs dropped",
+  };
+  const rows = D.surprise.filter((r) => r.y === "ar_" + SU.h + "d" && NAMES[r.model]);
+  const W = 660, rh = 40, m = { l: 262, r: 74, t: 26, b: 34 }, H = m.t + m.b + rows.length * rh;
+  const lo = Math.min(0, ...rows.map((r) => r.lo)), hi = Math.max(...rows.map((r) => r.hi));
+  const X = (v) => m.l + (W - m.l - m.r) * (v - lo) / (hi - lo);
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, style: "min-width:520px", role: "img", "aria-label": "Tone slope with and without an earnings-surprise control" });
+  niceTicks(lo, hi, 5).forEach((v) => {
+    svg.append(h("line", { x1: X(v), x2: X(v), y1: m.t - 6, y2: H - m.b, stroke: cssv("--line") }));
+    svg.append(h("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, pp(v, Number.isInteger(+(v * 100).toFixed(6)) ? 0 : 1)));
+  });
+  svg.append(h("line", { x1: X(0), x2: X(0), y1: m.t - 6, y2: H - m.b, stroke: cssv("--mid"), "stroke-width": 1.5 }));
+  svg.append(h("text", { x: W - m.r + 8, y: m.t - 10 }, "perm. p"));
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, base = i === 0;
+    const col = base ? cssv("--accent") : r.lo > 0 ? cssv("--conf") : cssv("--mid");
+    svg.append(h("text", { x: 4, y: y + 4, style: `font-size:12px;${base ? "font-weight:700" : ""}` }, NAMES[r.model]));
+    svg.append(h("line", { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: col, "stroke-width": 2.5 }));
+    svg.append(h("circle", { cx: X(r.coef), cy: y, r: 6, fill: col }));
+    svg.append(h("text", { x: X(r.coef), y: y - 10, "text-anchor": "middle", style: "font-size:10.5px" }, pp(r.coef, 1)));
+    svg.append(h("text", { x: W - m.r + 8, y: y + 4 }, permfmt(r.perm)));
+  });
+  $("#surpChart").replaceChildren(h("div", { class: "chart" }, svg));
+}
+function drawSurpriseSide() {
+  const S2 = D.surpSummary, so = D.surprise.find((r) => r.y === "ar_1d" && r.model === "surprise only");
+  const ctl = D.surprise.find((r) => r.y === "ar_1d" && r.model === "tone, controlling for surprise");
+  const rows = [
+    [["Tone slope, ", T("controlled", "surprise")], `${pp(ctl.coef)}, ${pEq(ctl.perm)}`],
+    ["Tone vs. surprise correlation", (S2.within_r_sentiment_surprise < 0 ? MINUS : "") + Math.abs(S2.within_r_sentiment_surprise).toFixed(2)],
+    ["Surprise alone, p-value", pfmt(so.p)],
+    [[T("R²", "r2"), ": company only"], S2.r2_fe_only.toFixed(2)],
+    [["+ EPS surprise"], S2.r2_fe_surprise.toFixed(2)],
+    [["+ EPS surprise + tone"], S2.r2_fe_surprise_tone.toFixed(2)],
+    ["Calls that beat consensus", `${Math.round(S2.share_beat * S2.n)} of ${S2.n}`],
+  ];
+  $("#surpKv").replaceChildren(...rows.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+  $("#surpNote").textContent = `Tone and the EPS surprise are almost unrelated within each company (r = ${S2.within_r_sentiment_surprise.toFixed(2)}), so the slope barely moves when the surprise is added. Tone explains about ${Math.round(S2.partial_r2_tone_given_surprise * 100)}% of the next-day variation the surprise leaves unexplained.`;
+}
+
+/* ---------- Ticker ---------- */
+function drawTicker() {
+  const items = [...CALLS].sort((a, b) => b.date.localeCompare(a.date)).map((c) =>
+    h("a", { href: "#" + callId(c), on: { click: (e) => { e.preventDefault(); openCall(c, true); } } },
+      h("b", {}, c.t), c.label.replace("-20", "-"), h("span", {}, "tone " + c.sent.toFixed(1)),
+      h("span", { class: c.ar1 < 0 ? "nerv" : "conf" }, (c.ar1 < 0 ? "▼ " : "▲ ") + pct(c.ar1))));
+  const clones = items.map((n) => { const k = n.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.tabIndex = -1;
+    const c = CALLS.find((x) => "#" + callId(x) === n.getAttribute("href")); k.addEventListener("click", (e) => { e.preventDefault(); openCall(c, true); }); return k; });
+  $("#ticker").replaceChildren(...items, ...clones);
+}
+
+/* ---------- 3D space (canvas, no library) ---------- */
+function initCube() {
+  const cv = $("#cube"), ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const tip = tipFor(cv.parentElement);
+  const xs = CALLS.map((c) => c.sentW), ys = CALLS.map((c) => c.ar1), zs = CALLS.map((c) => c.def);
+  const rng = (a) => [Math.min(...a), Math.max(...a)];
+  const [x0, x1] = rng(xs), [y0, y1] = [-Math.max(...ys.map(Math.abs)), Math.max(...ys.map(Math.abs))], [z0, z1] = rng(zs);
+  const nx = (v) => ((v - x0) / (x1 - x0)) * 2 - 1, ny = (v) => ((v - y0) / (y1 - y0)) * 2 - 1, nz = (v) => ((v - z0) / (z1 - z0)) * 2 - 1;
+  const amax = Math.max(...ys.map(Math.abs));
+  const pts = CALLS.map((c) => ({ c, p: [nx(c.sentW), ny(c.ar1), nz(c.def)], r: 4 + 9 * Math.abs(c.ar1) / amax }));
+  const slope = D.fits.within1.slope;
+  let yaw = -0.6, pitch = -0.38, auto = !REDUCED, drag = null, hover = null, W = 0, H = 0, dpr = 1, last = 0;
+  const col = { ink: cssv("--ink"), mid: cssv("--mid"), line: cssv("--line"), conf: cssv("--conf"), nerv: cssv("--nerv"), acc: cssv("--accent"), muted: cssv("--muted"), bg: cssv("--surface") };
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
+  function proj([x, y, z]) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1_ = x * cy - z * sy, z1_ = x * sy + z * cy;
+    const y2 = y * cp - z1_ * sp, z2 = y * sp + z1_ * cp;
+    const s = Math.min(W * 0.85, H) * 0.29, f = 3.4 / (3.4 + z2);
+    return [W / 2 + x1_ * s * f, H / 2 - y2 * s * f - H * 0.07, z2, f];
+  }
+  const line = (a, b, c, w = 1, dash = null) => { const p = proj(a), q = proj(b); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+  const label = (a, t, c = col.muted, align = "center") => {
+    const p = proj(a), w = ctx.measureText(t).width;
+    let x = align === "center" ? p[0] - w / 2 : align === "right" ? p[0] - w : p[0];
+    x = Math.max(4, Math.min(W - w - 4, x));
+    ctx.fillStyle = c; ctx.textAlign = "left"; ctx.fillText(t, x, Math.max(12, Math.min(H - 4, p[1])));
+  };
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.font = "11px " + getComputedStyle(document.body).getPropertyValue("--mono");
+    // floor grid
+    for (let i = -1; i <= 1.001; i += 0.5) { line([i, -1, -1], [i, -1, 1], col.line); line([-1, -1, i], [1, -1, i], col.line); }
+    // box edges
+    [[[-1, -1, -1], [-1, 1, -1]], [[1, -1, -1], [1, 1, -1]], [[-1, -1, 1], [-1, 1, 1]], [[1, -1, 1], [1, 1, 1]],
+     [[-1, 1, -1], [1, 1, -1]], [[-1, 1, 1], [1, 1, 1]], [[-1, 1, -1], [-1, 1, 1]], [[1, 1, -1], [1, 1, 1]]].forEach(([a, b]) => line(a, b, col.line, 1, [2, 4]));
+    // zero-return plane outline
+    const yz = ny(0);
+    [[[-1, yz, -1], [1, yz, -1]], [[1, yz, -1], [1, yz, 1]], [[1, yz, 1], [-1, yz, 1]], [[-1, yz, 1], [-1, yz, -1]]].forEach(([a, b]) => line(a, b, col.mid, 1));
+    // fitted sheet: ar = slope * sentW (flat in depth)
+    const fy = (xn) => ny(slope * (x0 + (xn + 1) / 2 * (x1 - x0)));
+    const corners = [[-1, fy(-1), -1], [1, fy(1), -1], [1, fy(1), 1], [-1, fy(-1), 1]].map(proj);
+    ctx.fillStyle = col.acc; ctx.globalAlpha = 0.09; ctx.beginPath(); corners.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 0.7; ctx.strokeStyle = col.acc; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.globalAlpha = 1; ctx.setLineDash([]);
+    // axis labels
+    label([0, -1.1, -1.34], "tone vs. company norm →", col.muted);
+    label([-1.08, -1.1, -1.18], "nervous", col.nerv, "right"); label([1.08, -1.1, -1.18], "confident", col.conf, "left");
+    label([-1.12, 1.08, -1], "+" + Math.round(y1 * 100) + "%", col.muted, "right"); label([-1.12, ny(0), -1], "0%", col.muted, "right"); label([-1.12, -1, -1], MINUS + Math.round(-y0 * 100) + "%", col.muted, "right");
+    label([1.2, -1.12, 0], "Q&A defensiveness →", col.muted, "left");
+    // points, far to near, with drop lines to the floor
+    const order = pts.map((o) => ({ o, q: proj(o.p) })).sort((a, b) => b.q[2] - a.q[2]);
+    order.forEach(({ o, q }) => {
+      const fl = proj([o.p[0], -1, o.p[2]]);
+      ctx.strokeStyle = o.c.ar1 < 0 ? col.nerv : col.conf; ctx.globalAlpha = 0.28; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(fl[0], fl[1]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = 0.35; ctx.fillStyle = col.mid; ctx.beginPath(); ctx.ellipse(fl[0], fl[1], 3 * fl[3], 1.4 * fl[3], 0, 0, 7); ctx.fill();
+      const r = o.r * q[3], c = o.c.ar1 < 0 ? col.nerv : col.conf, on = hover === o;
+      ctx.globalAlpha = 1;
+      const g = ctx.createRadialGradient(q[0] - r * 0.35, q[1] - r * 0.35, r * 0.1, q[0], q[1], r);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(0.25, c); g.addColorStop(1, c);
+      ctx.shadowColor = c; ctx.shadowBlur = on ? 22 : 10;
+      ctx.fillStyle = g; ctx.globalAlpha = 0.55 + 0.45 * Math.min(1, (q[3] - 0.6) * 1.6);
+      ctx.beginPath(); ctx.arc(q[0], q[1], on ? r * 1.35 : r, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+      if (on) { ctx.strokeStyle = col.acc; ctx.lineWidth = 2; ctx.stroke(); }
+      o.screen = [q[0], q[1], (on ? r * 1.35 : r)];
+    });
+  }
+  function frame(t) {
+    const dt = Math.min(50, t - (last || t)); last = t;
+    if (auto && !drag && !hover) yaw += dt * 0.00018;
+    draw();
+    if (visible) requestAnimationFrame(frame); else running = false;
+  }
+  let visible = true, running = false;
+  const start = () => { if (!running) { running = true; last = 0; requestAnimationFrame(frame); } };
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
+  function pick(ev) {
+    const b = cv.getBoundingClientRect(), mx = ev.clientX - b.left, my = ev.clientY - b.top;
+    let best = null, bd = 1e9;
+    pts.forEach((o) => { if (!o.screen) return; const d = Math.hypot(o.screen[0] - mx, o.screen[1] - my); if (d < Math.max(10, o.screen[2] + 4) && d < bd) { bd = d; best = o; } });
+    return best;
+  }
+  cv.addEventListener("pointerdown", (ev) => { drag = { x: ev.clientX, y: ev.clientY, yaw, pitch, moved: false }; cv.classList.add("drag"); cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener("pointermove", (ev) => {
+    if (drag) {
+      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      yaw = drag.yaw + dx * 0.008; pitch = Math.max(-1.25, Math.min(0.2, drag.pitch - dy * 0.006)); tip.hide(); if (!running) draw(); return;
+    }
+    const o = pick(ev); hover = o;
+    if (o) { const b = cv.getBoundingClientRect(), pb = cv.parentElement.getBoundingClientRect(); tip.show(callTip(o.c) + `<br>Defensiveness ${o.c.def.toFixed(1)}`, o.screen[0] + b.left - pb.left, o.screen[1] + b.top - pb.top - o.screen[2]); cv.style.cursor = "pointer"; }
+    else { tip.hide(); cv.style.cursor = ""; }
+    if (!running) draw();
+  });
+  cv.addEventListener("pointerup", (ev) => {
+    const d = drag; drag = null; cv.classList.remove("drag");
+    if (d && !d.moved) { const o = pick(ev); if (o) openCall(o.c, true); }
+    auto = false; // the reader has taken control
+  });
+  cv.addEventListener("pointerleave", () => { hover = null; tip.hide(); if (!running) draw(); });
+  addEventListener("resize", () => { size(); draw(); });
+  size(); draw();
+  if (!REDUCED) start();
+}
+
+/* ---------- Boot ---------- */
+function drawAll() { drawTape(); drawScatter(); drawTerciles(); drawSurprise(); drawHeat(); drawForest(); renderExplorer(); }
+function fromHash() {
+  const id = location.hash.slice(1);
+  const c = CALLS.find((x) => callId(x) === id);
+  if (c) { E.t = c.t; E.call = c; renderExplorer(); }
+}
+drawStats(); drawChips(); drawCorr(); drawTicker();
+bindSeg([["v-within", "within"], ["v-pooled", "pooled"]], "view", S, drawScatter);
+bindSeg([["h-1", "1"], ["h-5", "5"]], "h", S, drawScatter);
+bindSeg([["r-1", "1"], ["r-5", "5"]], "h", R, drawForest);
+bindSeg([["s-1", "1"], ["s-5", "5"]], "h", SU, drawSurprise);
+drawSurpriseSide();
+try { initCube(); } catch (e) { $("#space").hidden = true; }
+drawAll();
+fromHash();
+window.addEventListener("hashchange", fromHash);
+let rz, lastW = innerWidth; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== lastW) { lastW = innerWidth; drawTape(); drawScatter(); } }, 150); });
+// Colors come from CSS variables, so redraw the SVG charts when the theme changes.
+const mq = matchMedia("(prefers-color-scheme: dark)");
+(mq.addEventListener ? mq.addEventListener("change", drawAll) : mq.addListener(drawAll));
+new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+{ const t0 = D.terciles[0], t2 = D.terciles[2];
+  const ctl = D.surprise.find((r) => r.y === "ar_1d" && r.model === "tone, controlling for surprise");
+  $("#tldrBut").replaceChildren(`It holds after controlling for the EPS surprise (${pp(ctl.coef)} per point, permutation ${pEq(ctl.perm)}), so tone is not just a proxy for the beat. Still, it is 34 calls, so treat it as a promising first result, not a trading signal.`);
+  $("#tldrAns").replaceChildren(h("b", {}, "Yes, in this sample. "), `Calls in the most nervous third were followed by an average next-day move of ${pct(t0.ar1)} against the S&P 500, and ${Math.round(t0.neg * t0.n)} of ${t0.n} fell. The most confident third averaged ${pct(t2.ar1)}.`); }
+$("#cavN").textContent = `${D.summary.n_calls} calls is small. The smallest correlation this sample can reliably detect is about ${D.summary.min_detectable_spearman_80pct_power.toFixed(2)}, far larger than effects in published research, so the result needs a bigger sample before anyone trades on it.`;
+if (REPO_URL) {
+  $("#ghLink").href = REPO_URL;
+  $("#ghFoot").replaceChildren(h("a", { href: REPO_URL, target: "_blank", rel: "noopener" }, "Code and data on GitHub"));
+} else {
+  $("#ghFoot").textContent = "Code and data: repository link coming soon.";
+}
+</script>
+
+</body>
+</html>
